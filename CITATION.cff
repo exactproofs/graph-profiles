@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these proofs or scripts, please cite the accompanying manuscript."
+type: software
+title: "Lean proofs and verification scripts for Exact realization and enumeration of induced subgraph profiles"
+authors:
+  - family-names: Bogdanov
+    given-names: Alexander
+date-released: "2026-12-28"
+repository-code: "https://github.com/exactproofs/graph-profiles"
+url: "https://github.com/exactproofs/graph-profiles"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Exact realization and enumeration of induced subgraph profiles"
+  authors:
+    - family-names: Bogdanov
+      given-names: Alexander
+  year: 2026
+  status: submitted
+  notes: "Manuscript, 28 December 2026"
+  url: "https://github.com/exactproofs/graph-profiles/blob/main/graph-profiles-submission.pdf"
+  license: CC-BY-4.0
