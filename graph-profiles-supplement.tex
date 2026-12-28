@@ -1,0 +1,712 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=20mm,right=20mm,headheight=16pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\renewcommand*{\HyperDestNameFilter}[1]{supplement-#1}
+\definecolor{ink}{HTML}{193451}
+\definecolor{sea}{HTML}{096861}
+\definecolor{muted}{HTML}{4B5D6A}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,
+pdftitle={Supplement to Exact realization and enumeration of induced subgraph profiles},
+pdfsubject={Formal statements, proof dependencies and finite checks},pdfauthor={Alexander Bogdanov}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Exact realization of induced subgraph profiles}
+\fancyhead[R]{\small\color{muted}Supplementary proofs and Lean}
+\renewcommand{\thepage}{S\arabic{page}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{supp.#1}\section*{\color{ink}#2}\label{#1}\vspace{-3pt}{\color{sea}\rule{28mm}{1.2pt}}\par\medskip}
+\newcommand{\id}[1]{{\small\mdseries\ttfamily\detokenize{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\topic{models}{Supplementary proofs and Lean statements}
+{\large\bfseries Exact realization and enumeration of induced subgraph profiles\par}
+{\small\color{muted}Alexander Bogdanov\quad\textperiodcentered\quad Formal statements and finite checks\par}
+
+All theorem and equation numbers refer to the paper. Names in typewriter
+font identify declarations or files in the accompanying source archive.
+For the main counting theorem, start with
+\hyperref[area]{area calculation}. The mathematical proofs are in
+\hyperref[intervals]{Part I (Proposition 10)},
+\hyperref[triangle]{Part II (Theorem 15)} and
+\hyperref[examples]{Part III (Theorem 17)}.
+The \hyperref[replay]{verification guide} describes the formal statements.
+
+\lead{The finite graph model}
+In \id{GraphCounts.lean}, vertices are positions in a list of labels.
+Equal labels give independent twins. Distinct labels can represent
+any simple graph. The copy count ranges over subsets of positions.
+A permutation identifies the induced adjacency table with that of the
+specified graph. Thus a copy contributes once even if it admits
+several isomorphisms.
+
+\lead{Theorem 1 at fixed margin}
+For each positive integer $L$, \id{GP.Family.lattice} gives a single
+threshold for all larger orders $n$ and all natural target vectors $a$
+satisfying \id{Inside} at radius $1/L$. Each normalized coordinate
+lies between $1/L$ and $1$. Every nonnegative rational vector in the
+closed cube must satisfy \id{LimitPoint}, which requires arbitrarily
+accurate approximation at unbounded orders. At a rational point this
+is membership in the limit region by a diagonal choice of graphs.
+Closedness and density of rational points identify the whole cube.
+
+The proof uses a finite rational grid and blow-ups. It also gives
+\id{exactCorrection}, an interior cube via \id{rationalCube}, and
+eligible targets at arbitrarily large orders via \id{nonvacuous}.
+No quantitative rounding estimate enters this fixed-margin argument.
+
+\lead{The quantitative threshold}
+\id{GP.Family.effective} gives a sufficient threshold $CL^k$
+under the hypothesis \id{Rounding}. The predicate \id{Feasible}
+tests approximation at every sufficiently large order.
+The equivalence with \id{LimitPoint} is \id{iffLimit}.
+
+To see how Lemma~5 supplies the hypothesis, put
+$B_*=\ceil{(2r+3)/4}$. Given a feasible rational vector $p/q$ with
+$q>0$ and $m\ge B_*q$, choose an approximant of order $N\ge m$
+within $1/(4m)$. Rounding it to $m$ vertices gives error at most
+\[
+  \frac{1}{4m}+\frac{2r+3}{4m}\le\frac{B_*}{m}\le\frac1q .
+\]
+This translation, the quantitative rounding argument, enumeration for
+general families in Theorem~2 and the arbitrary-$H$ case of Theorem~3
+are paper proofs.
+
+\clearpage
+\topic{area}{From the limiting region to pair counts}
+The main entry point is \id{GP.Joint.area_count} in
+\id{AreaCounts.lean}. For each fixed $d\ge3$ its conclusion is
+equation~(18), with the geometric coefficient in the statement itself.
+Write $\mathcal P_d(n)$ for the set of attainable pairs and
+$\alpha_d=d+1-\min\{1/3,1/(d-1)\}$. The theorem gives
+\[
+ |\mathcal P_d(n)|=
+ \frac{\operatorname{area}(\Omega_d)}{2\,d!}\,n^{d+2}
+ -\frac{d-2}{2\,d!}\,n^{d+1}+O_d(n^{\alpha_d}).
+\]
+Here $\Omega_d$ uses binomial densities. The powers $n^2$ and $n^d$
+in the count coordinates account for the factor $1/(2\,d!)$.
+
+\lead{Weighted bound and limiting profiles}
+In \id{WeightedCliques.lean}, the namespace \id{GP.Affine} contains
+\id{density} and \id{densityFractional}. They prove (A) in
+Proposition~9A for binary and fractional edge weights, with order
+parameter $d-1$. The declarations \id{linearMM} and \id{pairStep}
+give (B) and the reduction using (C).
+
+The function \id{GP.Affine.Boundary.lower} in \id{ProfileRegion.lean}
+takes the infimum over weighted models of mass one at a given density.
+The declarations \id{least_on_strip}, \id{lower_curve} and
+\id{lower_attained} identify a minimum. The arcs in
+\id{GP.Affine.stripCover} cover $0\le x<1$. For $k=d-2$,
+$j=s-1$ and $u=sA=1-b$, the functions \id{abscissa} and
+\id{curve} give $2E$ and $d!R_d(b)$, respectively. At $x=1$,
+\id{bottom} gives $1$.
+
+In \id{GP.Profiles} the type is \id{SimpleGraph (Fin n)}.
+The results \id{identification}, \id{profiles_band} and \id{all_sizes}
+give the closure of the strict band, its closed description and
+realization along every order. Theorems \id{profile_area} and
+\id{profile_zeta} evaluate its Lebesgue measure. For the path on
+three vertices the binomial profile is $(2/3,0)$ and $g_3(2/3)=2/9$.
+The power-normalized pair $(2e/n^2,6c_3/n^3)=(4/9,0)$ satisfies the
+finite bound. See \id{ProfileChecks.lean}.
+
+\lead{Returning to ordinary graphs}
+In \id{OrdinaryCounts.lean}, \id{unit_counts} identifies clique
+recursions at unit mass. Both translations, \id{to_simple} and
+\id{from_simple}, preserve all clique counts. Theorem \id{row_iff}
+characterizes membership and \id{count_eq} identifies the cardinality
+of \id{attained} with \id{Rows.M} for every $n,d$.
+
+The equalities \id{v3_eq} and \id{v4_eq} identify the constants from
+\id{QCoeff.lean} with \id{Affine.volumeZ} at $1$ and $2$.
+Theorem \id{coefficient_eq} uses index $d-2$ at all orders.
+The limits \id{leading_limit} and \id{second_limit} recover $v_d$
+and $-(d-2)/(2\,d!)$ after the respective normalizations.
+
+\clearpage
+\topic{rows}{Integer rows and finite gaps}
+The predicate \id{GP.Rows.Row} asserts the existence of a graph of
+the prescribed order with the two specified counts. The recursion
+\id{c} skips the first position or takes it and restricts to later
+neighbours. Finite sums give the number of attainable pairs $M_d$,
+the number of integers in the row hulls $F_d$ and the number of holes
+$H_d=F_d-M_d$. Both the lower and upper bounds refer to
+\id{GP.Rows.H}, since \id{FiniteGaps} imports \id{GraphCounts}.
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.36\linewidth}p{.60\linewidth}@{}}
+\toprule
+\textbf{Declaration in GP} & \textbf{Scope of the checked conclusion}\\
+\midrule
+\raggedright \id{Gaps.fullRunner}
+& \raggedright The two largest distinct counts in (24) for
+$k=d-1$, $2\le k\le r<a$ and $n\ge a+2$.\tabularnewline
+\addlinespace
+\raggedright \id{Gaps.finiteAll}, \id{Gaps.finiteExtended}, \id{Gaps.doubled19}
+& \raggedright \id{AllRows.lean} proves the finite sum bound in (25)
+for every $n$. The other two results assume $n\ge2d+2$.
+The integral giving $\kappa_d$ is evaluated in the paper.\tabularnewline
+\addlinespace
+\raggedright \id{Digits.triangleInterval}, \id{Digits.allTargets},
+\id{Digits.Next.}\allowbreak\id{trianglesSevenHalves}
+& \raggedright Rational form of (27), simultaneous realization in
+(23) under capacity hypotheses and a low-density triangle bound
+in integer upper-root units.\tabularnewline
+\addlinespace
+\raggedright \id{Q.holes3}, \id{Q.holes4}, \id{Q.pairs3}, \id{Q.pairs4},
+\id{Q.hulls3}, \id{Q.hulls4}
+& \raggedright For $d=3,4$ the exponents in the bounds on pair
+errors and holes are $11/3,14/3$. The hull errors are
+$O(n^3)$ and $O(n^4\log n)$.\tabularnewline
+\addlinespace
+\raggedright \id{All.hulls}, \id{All.formula26}
+& \raggedright The estimate (26) at every $d\ge3$, with a separate
+integer formulation indexed by $j=d-3$.\tabularnewline
+\addlinespace
+\raggedright \id{All.holes}, \id{All.pairs}, \id{All.secondLimit}
+& \raggedright All densities at $d\ge5$, including the signed
+second-coefficient limit.\tabularnewline
+\bottomrule
+\end{tabular}\par}
+
+\lead{Theorem 15 and the rational cuts}
+The \hyperref[cuts]{two rational cuts} below give the precise
+hypotheses of \id{Digits.triangleInterval} and explain their equivalence
+to (27). The real-variable proof in Part~II is independent of this step.
+
+\lead{Scope of the estimates}
+At orders three and four the proofs compare integer multipartite
+reference points with every competitor. For four-cliques a fourth-moment
+argument treats complete support. Larger orders use integer power
+scales and the affine lower bound. The explicit general constant in
+Theorem~11 and the strict shift by one in Theorem~12 are proved
+in the paper.
+
+\clearpage
+\topic{blocks}{Prescribed components and common neighbours}
+The declarations on this page lie in \id{GP.Marked} unless
+otherwise specified. The two applications use different graph classes.
+
+\lead{Proposition 16 for an arbitrary block}
+Let $Q_n$ have order $b_n=o(n)$. Translation by the pair of counts of
+$Q_n$ preserves the number of pairs. For $b_n\le n$,
+\id{translated} and \id{countBlock} identify the translated set and
+give its size $M_d(n-b_n)$. The theorem \id{fixedShare} gives limiting
+share one. For \id{fixedLoss} we require $b_n>0$ eventually.
+
+The two limits in \id{AreaCounts} transfer to the list model in
+\id{BLimit.lean}. The proof applies \id{Joint.count_eq} to the finite
+counts and \id{Joint.coefficient_eq} to the area term in both
+\id{Joint.leading_limit} and \id{Joint.second_limit}.
+Put $m=n-b_n$, $x=m/n$ and $e_n=(M_d(n)-v_dn^{d+2})/n^{d+1}$.
+For $0<b_n<n$, \id{lossIdentity} gives
+\[
+ \frac{M_d(n)-M_d(m)}{b_n n^{d+1}}
+   =v_d\sum_{j=0}^{d+1}x^j+\frac{e_n-e_m x^{d+1}}{b_n}.
+\]
+Both $e_n$ and $e_m$ tend to $-(d-2)/(2\,d!)$, and $x\to1$.
+Hence the last fraction vanishes even for bounded positive $b_n$.
+The limit in \id{loss} is $(d+2)v_d$.
+
+\lead{Theorem 17 and its quantifiers}
+Theorem \id{GP.PaperTargets.article17} prescribes the clique order
+and fixes one vector of all clique counts per pair. Its proof in
+\id{GP.Window} distinguishes the unmarked graphs even after adjoining
+the same free graph. Count vertices by degree and incident triangles.
+Cancel the free part of this histogram and undo the universal vertices.
+The degrees of the remaining vertices on triangles sum to $T-t+6$,
+which determines $t$. For $T\ge5$, \id{Article.sharp} uses the isolate
+and maximum degree instead. In \id{lean/}, \id{Article.minimumOrder}
+and \id{Article.reservation} cover all $T$, and \id{Article.single}
+gives the singleton at $n=r+T$ for zero slack.
+
+\lead{Five realizations of one profile}
+For $r=2$, $T=4$ the diagrams show $F_t$ before the universal
+vertex is added. The ring marks the star centre. Joining one new
+vertex to all eight vertices makes the marked edge with this centre.
+The common neighbours of that edge are exactly the $t$ leaves
+attached to the ring.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,67)
+\put(38,0){\makebox(0,0){\small $t=0$}}
+\put(44,12){\line(1,0){24}}
+\put(56,24){\line(-1,-1){12}}
+\put(56,24){\line(1,-1){12}}
+\qbezier(56,24)(33.5,37.5)(11,51)
+\qbezier(56,24)(42.5,37.5)(29,51)
+\qbezier(56,24)(51.5,37.5)(47,51)
+\qbezier(56,24)(60.5,37.5)(65,51)
+\put(20,24){\circle*{4.6}}
+\put(56,24){\circle*{4.6}}
+\put(44,12){\circle*{4.6}}
+\put(68,12){\circle*{4.6}}
+\put(11,51){\circle*{4.6}}
+\put(29,51){\circle*{4.6}}
+\put(47,51){\circle*{4.6}}
+\put(65,51){\circle*{4.6}}
+\put(20,24){\color{sea}\circle{10}}
+\put(116,0){\makebox(0,0){\small $t=1$}}
+\put(122,12){\line(1,0){24}}
+\put(134,24){\line(-1,-1){12}}
+\put(134,24){\line(1,-1){12}}
+\qbezier(98,24)(93.5,37.5)(89,51)
+\qbezier(134,24)(120.5,37.5)(107,51)
+\qbezier(134,24)(129.5,37.5)(125,51)
+\qbezier(134,24)(138.5,37.5)(143,51)
+\put(98,24){\circle*{4.6}}
+\put(134,24){\circle*{4.6}}
+\put(122,12){\circle*{4.6}}
+\put(146,12){\circle*{4.6}}
+\put(89,51){\circle*{4.6}}
+\put(107,51){\circle*{4.6}}
+\put(125,51){\circle*{4.6}}
+\put(143,51){\circle*{4.6}}
+\put(98,24){\color{sea}\circle{10}}
+\put(194,0){\makebox(0,0){\small $t=2$}}
+\put(200,12){\line(1,0){24}}
+\put(212,24){\line(-1,-1){12}}
+\put(212,24){\line(1,-1){12}}
+\qbezier(176,24)(171.5,37.5)(167,51)
+\qbezier(176,24)(180.5,37.5)(185,51)
+\qbezier(212,24)(207.5,37.5)(203,51)
+\qbezier(212,24)(216.5,37.5)(221,51)
+\put(176,24){\circle*{4.6}}
+\put(212,24){\circle*{4.6}}
+\put(200,12){\circle*{4.6}}
+\put(224,12){\circle*{4.6}}
+\put(167,51){\circle*{4.6}}
+\put(185,51){\circle*{4.6}}
+\put(203,51){\circle*{4.6}}
+\put(221,51){\circle*{4.6}}
+\put(176,24){\color{sea}\circle{10}}
+\put(272,0){\makebox(0,0){\small $t=3$}}
+\put(278,12){\line(1,0){24}}
+\put(290,24){\line(-1,-1){12}}
+\put(290,24){\line(1,-1){12}}
+\qbezier(254,24)(249.5,37.5)(245,51)
+\qbezier(254,24)(258.5,37.5)(263,51)
+\qbezier(254,24)(267.5,37.5)(281,51)
+\qbezier(290,24)(294.5,37.5)(299,51)
+\put(254,24){\circle*{4.6}}
+\put(290,24){\circle*{4.6}}
+\put(278,12){\circle*{4.6}}
+\put(302,12){\circle*{4.6}}
+\put(245,51){\circle*{4.6}}
+\put(263,51){\circle*{4.6}}
+\put(281,51){\circle*{4.6}}
+\put(299,51){\circle*{4.6}}
+\put(254,24){\color{sea}\circle{10}}
+\put(350,0){\makebox(0,0){\small $t=4$}}
+\put(356,12){\line(1,0){24}}
+\put(368,24){\line(-1,-1){12}}
+\put(368,24){\line(1,-1){12}}
+\qbezier(332,24)(327.5,37.5)(323,51)
+\qbezier(332,24)(336.5,37.5)(341,51)
+\qbezier(332,24)(345.5,37.5)(359,51)
+\qbezier(332,24)(354.5,37.5)(377,51)
+\put(332,24){\circle*{4.6}}
+\put(368,24){\circle*{4.6}}
+\put(356,12){\circle*{4.6}}
+\put(380,12){\circle*{4.6}}
+\put(323,51){\circle*{4.6}}
+\put(341,51){\circle*{4.6}}
+\put(359,51){\circle*{4.6}}
+\put(377,51){\circle*{4.6}}
+\put(332,24){\color{sea}\circle{10}}
+\end{picture}
+\end{center}
+
+\lead{A finite check}
+The script \id{check_variation.py} constructs 462 blocks for
+$1\le r\le7$, $0\le T\le10$ and $0\le t\le T$. It recovers $t$ by
+removing universal vertices and finding the component without a
+triangle. It also checks the entire common neighbourhood and the
+coefficient of each degree in the clique polynomial. For $r\le3$
+and $T\le5$, all labelled free graphs on at most four vertices
+give 4,788 unions. The script distinguishes their histograms for
+each fixed free graph and compares pair counts in 270 cases at $d=3,4,5$.
+
+\clearpage
+\topic{intervals}{Part I. Filling rows and checking finite counts}
+\lead{The lower bound in Proposition 10}
+The notation is that of Section~6.1. We prove $F_d(m)\le M_d(n)$
+for $m=n-O_d(n^{1-2/d})$.
+For each positive integer $a$, compare a complete $d$-partite graph
+with $a$ vertices per part to the disjoint union of $\binom d2$
+copies of $K_{a,a}$. Both have $\binom d2 a^2$ edges. Pad the first
+with isolated vertices so that both have $d(d-1)a$ vertices.
+Their clique counts are $a^d$ and zero.
+
+Let $J_0$ be least with $2^{dJ_0}-1\ge 2n^{d-2}$. For each $j=0,\ldots,J_0-1$
+take $2^d-1$ such choices at $a=2^j$. By base-$2^d$ expansion, their
+disjoint union realizes every integer from zero to $2^{dJ_0}-1$ as its
+clique count, with a fixed edge count $e_0$ and order
+\[
+ r=d(d-1)(2^d-1)(2^{J_0}-1)=O_d(n^{1-2/d}).
+\]
+Set $m=n-r$. For each $E$ join a minimizing graph to a maximizing one
+on the same $m$ labels by exchanging one edge at a time. At each step
+delete an edge outside the final edge set and insert a missing final
+edge. The clique count changes by at most
+$2\binom{m-2}{d-2}\le 2n^{d-2}$. Adding the disjoint union above to each
+graph gives intervals of length $2^{dJ_0}-1$. This dominates every
+step size, so consecutive intervals overlap. Their union covers $[L_m(E),U_m(E)]\cap\Z$ at edge count $E+e_0$. These rows are
+distinct, proving the lower bound in~(12). The upper
+bound follows by definition.
+
+\lead{Table 2 and Figure 3}
+For $3\le q\le9$ in Table~2, extend each graph on $q-1$ vertices up
+to isomorphism by all possible neighborhoods of one new vertex.
+Every graph occurs by deleting a vertex and relabelling the rest.
+The added $d$-cliques correspond to $(d-1)$-cliques in the neighborhood.
+As a check, weight each extension
+by the number of labellings of its parent on $q-1$ vertices.
+For each $E$ the total weight is $\binom{N}{E}$, and the weighted sum of
+clique counts is $\binom qd\binom{N-b}{E-b}$ when $q\ge d$, where
+$N=\binom q2$ and $b=\binom d2$. The latter identity counts labelled
+graphs with a marked clique.
+
+For ten vertices, order the vertices first by degree, then by the
+multiset of neighbour degrees, and minimize the adjacency code over
+ties. This gives $12\,346$ representatives on eight vertices.
+Extend twice, each time requiring that the new vertex have minimum
+degree, allowing ties. Reverse deletion proves coverage. The last two
+steps require no isomorphism test. We count $65\,537\,440$
+extensions to order ten with multiplicities.
+
+The scripts \id{rows.mjs}, \id{ten.mjs} and \id{verify_rows.py}
+compare the table and plotted rows to the enumerations. They test
+(24) on 124 triples. The script \id{spotchecks.py} also checks 400
+rational integrals and 99 substitutions.
+
+\clearpage
+\topic{triangle}{Part II. The triangle interval at every order}
+\lead{Theorem 15}
+For integers $n\ge1$ and $0\le E\le\binom n2$ the claim is
+\[
+ [L_n^*(E)+3n^2,\,U^*(E)-3n^2]\cap\Z\subseteq S_n(E).
+\]
+\begin{proof}
+Suppose the real interval is nonempty. With $x=2E/n^2$ we have
+$x^{3/2}-g_3(x)\ge36/n$. For the normalized minimizing multipartition
+write $s_i$ for the $i$th power sum of the masses.
+Then $s_2=1-x$ and $s_3\ge s_2^2$ by Cauchy--Schwarz. Hence
+$g_3(x)=1-3s_2+2s_3\ge x(2x-1)$.
+Using $x^{3/2}\le(x+x^2)/2$, the width is at most
+$3x(1-x)/2\le3/8$. Thus $n\ge96$, $1-x\ge24/n$ and
+$E\ge18n$ since $nE/3\ge U^*(E)\ge6n^2$.
+
+Put $m=n-4$, $t=\ceil{\sqrt n}$, $D=\binom t2$, $P=3t+1$.
+Then $t\le n/8$, $n\le t^2\le n+2t\le5n/4$, $D\le3n/4$
+and $P\le m$. Since $E\le n^2/2-12n$ and
+$\binom m2=(n^2-9n+20)/2$, we have
+$t^2\le E-P\le\binom m2-D$ and $E\le\binom m2$.
+
+In an $m$-vertex core $G$ with $E-P$ edges choose disjoint $t$-sets
+$U,Q$. Require all edges between them and forbid edges inside $U$.
+The inequalities just proved permit free edits to restore the desired
+size. Write $U_i$ for an initial segment of size $i$ and fix $q_1\in Q$.
+Add four mutually nonadjacent vertices with neighbourhoods
+\[
+ \{q_1\}\cup U_i,\qquad U\setminus U_i,\qquad
+ Q\cup U_j,\qquad U\setminus U_j,\qquad 0\le i,j<t.
+\]
+There are always $P$ new edges. With $B(G)=c_3(G)+e(G[Q])$ the
+triangle count is exactly $B(G)+i+tj$. Thus each core gives $t^2$
+consecutive integers. An exchange of free edges destroys and creates
+at most $n-2$ triangles each at the zero setting, so
+$|\Delta B|\le n-2<t^2$. Pairing the two edge set differences
+connects any two allowed cores. The intervals cover all integers
+between the endpoint baselines.
+
+For the upper endpoint take the colex graph with $E$ edges on $m$
+vertices. Its clique has order at least $\floor{\sqrt{2E}}\ge2t$.
+Place both sets there, delete the $D$ forbidden pairs and adjust by
+free edits. The total number of deletions is $\max(D,P)\le m$.
+By Section~6.1 the original count is at least
+$U^*(E)-m^2$. Thus $B_{\rm high}\ge U^*(E)-2m^2$.
+
+\clearpage
+\lead{The lower endpoint in Theorem 15}
+If $2E/m^2\le1/2$, start from a balanced
+complete bipartite graph. Put $U,Q$ on opposite sides and delete
+surplus free edges. This gives $B_{\rm low}=0$. Otherwise take the
+real multipartition $\alpha=(A,\ldots,A,T)$ for $L_m^*(E)$,
+with $s\ge2$, and round cumulative sizes as before to obtain
+$y_i=\alpha_i+\delta_i$. Every rounded size is at most $\ceil{m/2}$.
+Collect whole parts until at least $t$ vertices have been obtained.
+At least $m-(t-1)-\ceil{m/2}\ge t$ vertices remain. Take $U$ in the
+first group and $Q$ in the rest. The required edges are present.
+
+The excess in the number of edges is
+$R=\delta_{\rm last}(A-T)-\sum_i\delta_i^2/2\le m/2$.
+The cube expansion in Proposition~14 gives a triangle
+increase of at most $mR+m$. Indeed the first derivative of
+$\sum_i(\alpha_i+z\delta_i)^3/3$ at zero is nonpositive and the
+second derivative is at most $2m$ for $0\le z\le1$.
+Delete the $d_0\le D$ existing forbidden edges. At most
+$(d_0-P-R)_+$ additions are now needed. Each adds at most $m$
+triangles. If $d_0<P+R$, delete free edges instead, which cannot
+increase the triangle count. Since $e(G[Q])\le D$,
+\[
+ B_{\rm low}\le L_m^*(E)+m+m\max(R,d_0-P)+D\le L_m^*(E)+n^2 .
+\]
+
+Finally let the real order $p$ vary from $m$ to $n$ at fixed $E$.
+Only finitely many arcs occur since $2E/m^2<1$. On each open arc
+differentiate the elementary symmetric functions at
+$(A,\ldots,A,T)$ to get
+\[
+ \mathrm d e_3=(s-1)A\,\mathrm d e_2-\binom s2 A^2\,\mathrm d p .
+\]
+This follows by comparing the coefficients of the small part and of
+each large part separately. At fixed $E$ the derivative with respect
+to $p$ lies between $-p^2/2$ and zero. By continuity at the knots,
+$L_m^*(E)-L_n^*(E)\le(n-m)n^2/2=2n^2$.
+Combining the endpoint bounds proves~(27).
+\end{proof}
+
+For comparison, in the five-vertex construction of
+Section~6.2 with $d=3$, the checks
+$2b\le t$, $17t\le m$ and $2\binom{2b}2\le m$ hold for $m\ge650$.
+Indeed $t=\ceil{\sqrt{2m}}\ge37$ and $b=\ceil{2\sqrt t}$.
+Use $(t-1)^2\ge34t$ and $(t/2-1)^2\ge4t$.
+For $37\le t\le39$ we have $b=13$. For $t\ge40$ use
+$4b^2-2b<16t+6b-4\le19t\le(t-1)^2/2$.
+At $m=649$ the last capacity check fails by one.
+This concerns that choice of parameters only.
+
+\lead{Capacity checks}
+The declarations \id{threshold} and \id{fails649} in
+\id{RowBounds.Digits} check the last two numerical claims.
+
+\lead{Reproducing the proof checks}
+The accompanying archive contains the manuscript, this supplement,
+the Lean sources and the scripts for the finite computations.
+See \id{README.md} for commands and \id{VERIFICATION.md}
+for their scope. Start with \id{lean/Claims.lean} for the statements about
+common neighbourhoods and \id{lean/AreaCounts.lean} for the two terms
+of the asymptotic formula.
+
+\clearpage
+\topic{examples}{Part III. Exceptional orders in Theorem 17}
+Fix $d\ge3$, $r\ge1$ and $T\ge0$. We use the notation of Theorem~17.
+Write $c_*=r+T+\delta$, with the correction given in the theorem.
+The argument below establishes the finite bound for $T\le4$ and
+proves that the stated minimum cannot be reduced.
+
+\noindent\emph{The exceptional orders.}
+For $T=0$ take $K_r$. For $1\le T\le4$ the following small graphs
+give the upper bounds on the minimum order. Each row gives $T+1$
+graphs on $\{0,\ldots,k-1\}$, in increasing order of $t$.
+A two-digit word denotes an edge. The bracketed digits give the $q$ vertices of the mark. Use $q=2$ if $T\in\{2,4\}$ and $r\ge2$.
+Use $q=1$ otherwise.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$q$&$T$&$k$& Edge lists and marks, starting at $t=0$\\
+\midrule
+1&1&4&$01\,02\,[3]\quad 03\,12\,[0]$\\
+1&2&5&$01\,02\,03\,[4]\quad 01\,03\,12\,[2]\quad 03\,04\,12\,[0]$\\
+2&2&5&$01\,02\,03\,04\,12\,13\,[04]\quad 01\,02\,03\,04\,14\,23\,[01]\quad
+ 01\,02\,04\,12\,13\,23\,[12]$\\
+1&3&5&$02\,03\,12\,13\,[4]\quad 01\,02\,03\,04\,[1]\quad
+ 02\,04\,12\,13\,[0]\quad 01\,03\,04\,12\,[0]$\\
+1&4&6&$02\,04\,12\,13\,[5]\quad 03\,04\,05\,12\,[1]\quad 04\,05\,12\,13\,[0]$\\
+&&&$01\,03\,04\,12\,[0]\quad 01\,02\,03\,04\,[0]$\\
+2&4&6&$01\,02\,03\,04\,05\,13\,14\,23\,24\,[05]\quad
+ 01\,03\,04\,05\,12\,13\,14\,23\,24\,[03]$\\
+&&&$01\,02\,04\,05\,12\,13\,15\,23\,24\,[01]\quad
+ 01\,02\,03\,04\,05\,12\,14\,15\,23\,[01]$\\
+&&&$01\,02\,03\,04\,05\,12\,13\,14\,15\,[01]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Within each row the degree multisets are distinct. The edge lists give
+independent common neighbourhoods of the indicated sizes. For $q=1$
+the graphs are triangle-free with respectively $2,3,4,4$ edges for
+$T=1,2,3,4$. For $q=2$ the numbers of edges and triangles are
+$(6,2)$ and $(9,4)$ respectively, with no larger cliques. Join each
+graph to $K_{r-q}$ and include these vertices in the mark. This
+preserves the common neighbourhood, multiplies the clique polynomial
+by $(1+z)^{r-q}$ and gives order $k+r-q=c_*$. For a fixed $n\ge c_*$, choose one free graph of order $n-c_*$
+for each attainable pair at that order. Adjoin the same free graph to
+every block in the family. Cancelling its degree multiset preserves
+the distinction between the witnesses. The common contribution of the
+block translates the pair injectively, giving
+\[
+ |\mathcal W_d(n;r,T)|\ge M_d(n-c_*).
+\]
+
+\clearpage
+\topic{obstructions}{Why smaller orders fail}
+For fixed $r,T$, suppose that a pair has witnesses $G_0,\ldots,G_T$
+as in Theorem~17. We show that the extra vertices in the table
+of corrections are necessary.
+\lead{The order forced by the mark}
+The mark and its neighbours in $G_T$ require $r+T$ vertices.
+At equality $G_T$ must be $K_r$ joined to an independent
+set of size $T$. Thus there is at most one pair at that order,
+and exactly one whenever the construction attains it.
+
+\lead{The cases $1\le T\le3$}Suppose $n=r+T$. Each vertex outside the mark in
+$G_0$ misses at least one edge to the mark. To recover the edge
+count, at least $T$ edges are needed among the $T$ outside vertices.
+This is impossible for $T=1,2$. For $T=3$ these vertices must form
+a triangle, each with $r-1$ neighbours in the mark. Let $s_{ij}$
+be the three pairwise intersection sizes of these neighbourhoods.
+Counting triangles in $G_0$ and $G_3$ gives
+\[
+ \binom r3+3\binom{r-1}2+\sum_{i<j}s_{ij}+1
+ =\binom r3+3\binom r2 .
+\]
+The three deficits $r-1-s_{ij}$ sum to one. Two vanish, which
+forces all three neighbourhoods to agree, a contradiction.
+
+\lead{The additional vertex for $T=1$}Even $n=r+2$ fails. The mark in $G_1$ extends to
+$K_{r+1}$, so $G_0$ also contains $K_{r+1}$. The edge count
+determines the degree of the remaining vertex and hence the
+isomorphism class.
+
+\lead{The two exceptions at $r=1$}For $(r,T)=(1,2)$, order four fails because
+at most two isomorphism classes have the same edge and triangle
+counts. Indeed, by complementation there is only one class at
+each of $0,1,5,6$ edges and two at each of $2,4$. At three edges
+the triangle with an isolate is distinguished from the path and star.
+Finally for $(r,T)=(1,4)$, order five would require five triangle-free
+graphs with four edges. The connected ones are the three trees
+on five vertices. The only disconnected one is a four-cycle with
+an isolate. These cases cover every positive correction in the table, so
+the least order is $c_*$. \hfill\qedsymbol
+
+
+\clearpage
+\topic{cuts}{The rational form of the triangle interval}
+Let $n,E,q$ be integers with $n\ge1$, $0\le E\le\binom n2$ and $q\ge0$.
+In (27) the proposed triangle count is $q$. Write $e_i$ for the
+$i$th elementary symmetric polynomial. The two cuts below
+are the hypotheses of \id{GP.Digits.triangleInterval}, after division
+by the appropriate powers of a common denominator.
+
+\lead{Lower cut}
+In \id{GP.Digits.AboveLower} there is an integer $s\ge1$ such that
+for every integer $h\ge1$ one can choose rational numbers $a\ge b\ge0$
+with $sa+b=n$. Let $u$ consist of $s$ copies of $a$ followed by $b$.
+The required inequalities are
+\[
+ E\le e_2(u)\le E+\frac1h,\qquad
+ e_3(u)+3n^2\le q+\frac1h .
+\]
+The same $s$ works for all $h$. The code writes the two sizes as
+integers divided by $k>0$ and clears $k^2$ and $k^3$, respectively.
+
+\lead{Upper cut}
+The condition \id{GP.Digits.BelowUpper} is
+\[
+ \bigl(6(q+3n^2)\bigr)^2\le (2E)^3 .
+\]
+Since both sides before squaring are nonnegative, this is equivalent
+to $q\le U^*(E)-3n^2$.
+
+\lead{From real to rational sizes}
+For the lower endpoint take the real sizes $A,\ldots,A,T$ with
+$sA+T=n$, $0\le T\le A$ and edge count $E$.
+If $A>T$, let $a=\floor{jA}/j$ and $b=n-sa$.
+Then $0\le b\le a$ for sufficiently large $j$. Along the line
+$sa+b=n$, the derivative of $e_2$ with respect to $a$ is $s(b-a)$.
+Rounding down therefore approaches $E$ from above. Continuity of
+$e_2$ and $e_3$ gives both tolerances for every fixed $h$ whenever
+$L_n^*(E)+3n^2\le q$. If $A=T$, take $j$ divisible by $s+1$.
+
+\lead{From rational to real sizes}
+For fixed $s$ the ordered sizes lie in a compact segment. A
+subsequence as $h\to\infty$ converges to sizes with $e_2=E$ and
+$e_3+3n^2\le q$. The ordered multipartition on that segment gives
+the lower boundary, including the endpoints where consecutive
+arcs meet. Thus $e_3=L_n^*(E)$. This proves the equivalence.
+The limiting argument is a written proof. Lean verifies the conclusion
+from the two rational cuts.
+
+
+\clearpage
+\topic{replay}{Checking the statements and their scope}
+
+\lead{Stating the counting problem independently}
+The file \id{Statements.lean} imports only Mathlib. It starts with a
+simple graph on $\{0,\ldots,n-1\}$, counts cliques as vertex sets and
+takes the cardinality of the range of the resulting pair. Thus neither
+the list representation nor the decomposition into rows enters the
+statement of the asymptotic formula. The set in \id{Scope.lean} is
+specified by its two boundary curves.
+
+\id{ProfileBridge.lean} matches the limiting and zeta statements,
+\id{RegionBridge.lean} identifies the region, and \id{CountBridge.lean}
+derives the two terms and both normalized limits. The six checks
+are collected in \id{StatementsAudit.lean}.
+
+\lead{The finite model}
+The code distinguishes the host graph, its vector of counts and a pair
+of selected counts. In \id{GP.PaperTargets}, the set \id{W} contains
+pairs. Membership requires one vector of all positive-order clique
+counts and a family of witnesses for that vector. Two different indices
+must give nonisomorphic graphs even when the marks are forgotten.
+Counting the witnesses themselves would give a different statistic.
+
+\lead{The minimum order}
+Let $c_*=r+T+\delta$. The file \id{OrderTargets.lean} specifies
+the following correction for $r\ge1$.
+\[
+\begin{array}{c|rrrrrr}
+ T&0&1&2&3&4&\ge5\\ \hline
+ \delta\ (r=1)&0&2&2&1&1&0\\
+ \delta\ (r\ge2)&0&2&1&1&0&0
+\end{array}
+\]
+For $d\ge3$ and $r\ge1$ the following statements hold for all $T\ge0$.
+\medskip
+
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Declaration in \id{Article} & Conclusion\\
+\midrule
+\id{minimumOrder} & $\mathcal W_d(n;r,T)\ne\varnothing$ exactly when $c_*\le n$\\
+\id{reservation} & $|\mathcal W_d(n;r,T)|\ge M_d(n-c_*)$ for $n\ge c_*$\\
+\id{single} & $|\mathcal W_d(r+T;r,T)|=1$ when $\delta=0$\\
+\bottomrule
+\end{tabular*}
+
+\lead{Exceptional orders}
+The independent check in \id{check_certificates.py} reads the
+six rows of marked graphs in \hyperref[examples]{Part III} and compares
+the edges and marks with \id{SeedCases.lean}. It computes the clique
+counts and degree multisets for all 22 examples. In the other direction,
+\id{Tiny4.lean} and \id{Tiny5.lean} check the small obstructions
+by considering all 64 and 1,024 labelled graphs, respectively.
+The link to the list model is in \id{ListModels.lean}.
+
+\lead{Reading the verification report}
+All local imports are supplied in \id{lean/}. The checks use Lean
+4.14.0 and Mathlib v4.14.0. The report lists the declarations inspected
+for axiom dependencies. The allowed set consists of \id{propext},
+\id{Classical.choice} and \id{Quot.sound}. The scripts for numerical
+tables can also be run without Lean. They check finite instances.
+The \hyperref[models]{opening sections} describe how the formal results
+relate to the proofs in the paper.
+
+\end{document}

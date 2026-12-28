@@ -1,0 +1,2643 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=20mm,right=20mm,headheight=16pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193451}
+\definecolor{sea}{HTML}{096861}
+\definecolor{muted}{HTML}{4B5D6A}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Exact realization and enumeration of induced subgraph profiles},
+ pdfsubject={Graph theory. Induced subgraph counts and limiting profiles.},
+ pdfauthor={Alexander Bogdanov}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Exact realization of induced subgraph profiles}
+\fancyhead[R]{\small\color{muted}Graph theory}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{weighted}{Proposition}
+\renewcommand{\theweighted}{9\Alph{weighted}}
+\providecommand{\theHweighted}{weighted.\arabic{weighted}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{exchange}{Exchange path lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{28mm}{1.3pt}}\par
+\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink}Exact realization and enumeration\\[3pt]
+of induced subgraph profiles\par}
+\vspace{7pt}
+\noindent{\normalsize Alexander Bogdanov}\qquad{\small\sffamily\color{muted}28 December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+Which integer vectors of induced subgraph counts can an $n$-vertex graph
+realize? For a fixed list of pairwise nonisomorphic connected graphs of
+orders $2\le d_i\le k$, we count copies by vertex sets and divide each
+count by $n^{d_i}$. A margin of $Cn^{-1/k}$ inside the limit region
+$\K$ suffices for exact realization. The number of distinct profiles
+is $\vol(\K)n^D+O(n^{D-1/k})$, where $D=\sum_i d_i$.
+For edges and a second induced count of order $d\ge3$ the margin improves
+to $C_Hn^{-2/d}$ even when the second graph is disconnected.
+
+For edges and $d$-cliques the optimal order of the margin is $1/n$.
+We evaluate the area $v_d$ of the limiting region in count coordinates
+using $\zeta(2),\ldots,\zeta(d)$. By bounding the missing integers in
+rows of fixed edge count, we obtain the following asymptotic formula for the number of
+attainable pairs at each fixed $d\ge3$.
+\[
+ v_dn^{d+2}-\frac{d-2}{2\,d!}n^{d+1}
+       +O_d\bigl(n^{d+1-\min\{1/3,1/(d-1)\}}\bigr).
+\]
+For a proportion tending to one of these pairs, one can keep every
+clique count fixed and realize all common-neighbourhood sizes from
+$0$ to $T$ at a marked $r$-clique. We require the entire common
+neighbourhood to be independent and the realizations to be pairwise
+nonisomorphic. This is possible precisely when $r+T=o(n)$.
+
+\section{Introduction and results}\label{sec:intro}
+
+Can one prescribe, simultaneously and exactly, the numbers of edges,
+induced paths of length two, triangles and chordless four-cycles in a large
+graph? Knowing that a target density vector is a limit only yields
+approximations. It does not by itself rule out missing lattice points,
+even at a positive distance from the boundary. We give a sufficient
+condition for exact realization that works for an arbitrary fixed finite
+list of connected types.
+
+All graphs are finite, simple and undirected. Fix a nonempty list
+$\F=(H_1,\ldots,H_r)$ of pairwise nonisomorphic connected graphs with
+$2\le d_i=|V(H_i)|\le k$. The host graph may be disconnected.
+For a graph $G$ of order $n$ put
+\[
+ c_i(G)=\#\{U\subseteq V(G):G[U]\cong H_i\},\qquad
+ \rho_n(G)_i=\frac{c_i(G)}{n^{d_i}},\qquad
+ S_n=\{\rho_n(G):|V(G)|=n\}.
+\]
+Thus an induced copy contributes once, regardless of its automorphisms.
+We use the compact limit region
+\[
+ \K=\bigcap_{M\ge1}\overline{\bigcup_{n\ge M}S_n}
+ \ \subseteq\ \prod_{i=1}^r[0,1/d_i!].
+\]
+Write $B_\infty(x,\delta)=x+[-\delta,\delta]^r$.
+Constants may depend on the fixed family and on $k$, but are uniform
+in the order and the target. Normalizing instead by $\binom{n}{d_i}$
+multiplies the limiting coordinates by $d_i!$.
+
+\begin{theorem}[Exact realization]\label{thm:main}
+There are $C>0$ and $n_0$ such that for every $n\ge n_0$ and
+$a\in\Z^r$, setting $x_i=a_i/n^{d_i}$, we have
+\[
+ B_\infty(x,Cn^{-1/k})\subseteq\K
+ \quad\Longrightarrow\quad
+ \exists\,G\quad |V(G)|=n,\qquad c_i(G)=a_i\quad(1\le i\le r).
+\]
+\end{theorem}
+
+In particular every compact subset of the interior has one threshold
+valid for all its lattice targets. There are no additional congruence
+conditions in these connected induced coordinates. A margin is essential
+in general. For the edge alone the limit interval is $[0,1/2]$, yet
+$n^2/2-1$ is an impossible edge count at every even $n\ge4$.
+For edge--clique pairs Theorem~\ref{thm:sharp} determines the optimal order.
+
+\begin{theorem}[Enumeration]\label{thm:count}
+Let $D=\sum_i d_i$. The set $\K$ is the closure of its nonempty
+interior, its boundary has measure zero, and
+\begin{equation}\label{eq:count}
+ |S_n|=\vol_r(\K)n^D+O(n^{D-1/k}).
+\end{equation}
+For the family of all connected graphs of orders $2$ through $k$, the
+left side counts the distinct full $k$-decks of graphs on $n\ge k$ vertices.
+\end{theorem}
+
+A full $k$-deck records the multiplicity of each isomorphism type
+induced on $k$ vertices, including disconnected types.
+For $k=4$ the connected coordinates have orders $2,3,3,4,4,4,4,4,4$.
+Thus $D=32$ and the answer is $V n^{32}+O(n^{127/4})$, with $V>0$
+a nine-dimensional volume. The explicit two-dimensional volumes in
+Section~\ref{sec:cliques} concern a different counting question.
+
+For a fixed graph $H$ on $d\ge3$ vertices write $c_H$ for its induced
+count and $e(G)$ for the number of edges. Let $\K_H$ be the limit
+region of $(e(G)/n^2,c_H(G)/n^d)$ and let $M_H(n)$ count the distinct
+pairs $(e(G),c_H(G))$.
+
+\begin{theorem}[One additional count]\label{thm:pair}
+For every such $H$, including disconnected $H$, the conclusion of
+Theorem~\ref{thm:main} holds for the pair with margin $C_H n^{-2/d}$
+in $\K_H$. Moreover,
+\[
+ M_H(n)=\operatorname{area}(\K_H)n^{d+2}+O_H(n^{d+2-2/d}).
+\]
+\end{theorem}
+
+For the edge and $d$-clique counts we go one term further.
+At each edge count we first include all integers between the finite
+extremes. The difference between this sum and the true count is the
+number of holes. Theorem~\ref{thm:second} shows that the holes contribute
+$o(n^{d+1})$, allowing us to recover the signed second term.
+For example, the number of edge and triangle count pairs is
+\[
+ M_{K_3}(n)=
+ \frac{1+2\zeta(2)-2\zeta(3)}{120}\,n^5-\frac{n^4}{12}+O(n^{11/3}).
+\]
+
+A separate question concerns the information lost in counting.
+Even the vector of all clique counts need not determine the size of
+the common neighbourhood of a given clique.
+Theorem~\ref{thm:window} characterizes the range of variation attainable
+for almost all pairs. Here and below each distinct pair has equal weight,
+irrespective of how many graphs realize it.
+
+\subsection{Context}
+
+Erd\H{o}s, Lov\'asz and Spencer~\cite[Theorems 1--3 and final
+Comment 3]{ELS} established the independence of connected graph counts
+at the density level and observed that one can approximate a limit on
+all sufficiently large orders. Schein~\cite[Theorem 1]{Schein} proved
+exact realization at fixed interior margin for the edge and induced
+three-vertex counts, including projections involving disconnected types,
+subject to integral completion. He also observed that the threshold can
+be chosen polynomial in the reciprocal margin. Our result allows
+connected types of arbitrary fixed orders, gives an explicit sufficient
+exponent, and counts the attainable profiles. Schein's more general
+projections on three vertices involve a separate arithmetic question.
+
+For edges and triangles, Schein's theorem and the known limiting region
+already give the leading term of the formula for $M_{K_3}(n)$ above
+by first fixing the margin and
+then letting it tend to zero. A strip of width $O(1/n)$ can still contain
+order $n^4$ pairs. To extract the second term we bound the number of
+missing values within the finite extremes.
+
+Sah, Sawhney and Zhu~\cite[Theorem 1.2]{SSZ} obtained a joint local
+limit theorem. Among its consequences is exact attainment when
+the associated standardized graph factors stay bounded. Our argument
+works throughout the interior and gives no local probability estimates.
+For the triangle count alone, with no restriction on the number of
+edges, Kittipassorn and Popielarz~\cite{KP} locate the first gaps
+below the maximum on the $n^{3/2}$ scale.
+
+The distinction between the interior and a random graph benchmark
+matters here. For the full family through order four, let $x_F$ denote
+a coordinate of a limit profile. Then
+\begin{equation}\label{eq:c4}
+ 8(x_{C_4}+x_{K_4-e}+3x_{K_4})\ \ge\ (2x_{K_2})^4 .
+\end{equation}
+Indeed, the sum of the squares of all ordered codegrees is the number
+of homomorphisms from $C_4$. Two applications of Cauchy--Schwarz,
+first to the codegrees and then to the degrees, give the inequality
+after division by $n^4$. Noninjective maps contribute $O(n^3)$.
+An induced square or diamond contains one spanning four-cycle and
+a clique contains three. The limiting profile of $G(n,p)$ has equality
+in~\eqref{eq:c4} and lies on the boundary. This explains why the
+interior hypothesis excludes the simultaneous expectation targets
+studied by Naves, Pikhurko and Scott~\cite{NPS}.
+
+\subsection{Proof strategy}
+
+We construct a graph on $O(s)$ vertices with independent adjustments
+of size $s^{d_i}$ in coordinate $i$. Connectedness supplies exact
+additivity under disjoint union. We then choose $m$ vertices of a larger
+graph while approximating several densities to order $1/m$.
+The count error $O(m^{d_i-1})$ fits the adjustment range when
+$s$ has order $n^{1-1/k}$. The relative cost of reserving those vertices
+is the margin in Theorem~\ref{thm:main}. A related use of a short
+correction word appears in Zheng's work on subsequence decks~\cite[Section 3]{Zheng}.
+
+The lower bound in~\eqref{eq:count} uses the image of the entire limit
+region under one affine contraction. For Theorem~\ref{thm:pair} we first
+match the edge count, then cross a single prescribed level along a
+sequence of edge exchanges. The largest possible jump determines the
+improved exponent.
+
+\section{An exact correction on few vertices}\label{sec:box}
+
+For a graph $X$ let $c(X)=(c_i(X))_{i=1}^r$. We write $\sqcup$ for
+disjoint union, and $\mathbf e_i$ for the $i$th standard unit vector. Since
+each $H_i$ is connected,
+\begin{equation}\label{eq:add}
+ c(X\sqcup Y)=c(X)+c(Y).
+\end{equation}
+This elementary identity lets us build a common correction graph before
+we know the errors. Figure~\ref{fig:small} illustrates the principle.
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\vtx}[2]{\put(#1,#2){\circle*{5}}}
+\newcommand{\pairat}[2]{\put(#1,#2){\line(1,0){19}}\vtx{#1}{#2}}
+\begin{picture}(388,113)
+\small\sffamily
+\put(81,100){\makebox(0,0){\color{muted}Initial choice}}
+\put(232,100){\makebox(0,0){\color{muted}Replacement}}
+\put(347,100){\makebox(0,0){\color{muted}Change}}
+\color{ink}
+\linethickness{1.1pt}
+\put(0,78){\makebox(0,0)[l]{$K_2$}}
+\vtx{72}{78}\vtx{91}{78}
+\put(0,47){\makebox(0,0)[l]{$P_3$}}
+\pairat{54}{47}\vtx{73}{47}\pairat{90}{47}\vtx{109}{47}
+\put(0,14){\makebox(0,0)[l]{$K_3$}}
+\pairat{36}{14}\vtx{55}{14}\pairat{72}{14}\vtx{91}{14}\pairat{108}{14}\vtx{127}{14}
+\color{sea}
+\pairat{222}{78}\vtx{241}{78}
+\put(204,41){\line(1,1){12}}\put(216,53){\line(1,-1){12}}
+\vtx{204}{41}\vtx{216}{53}\vtx{228}{41}\vtx{260}{47}
+\put(187,8){\line(1,1){12}}\put(199,20){\line(1,-1){12}}\put(187,8){\line(1,0){24}}
+\vtx{187}{8}\vtx{199}{20}\vtx{211}{8}\vtx{237}{14}\vtx{257}{14}\vtx{277}{14}
+\put(347,78){\makebox(0,0){$(1,0,0)$}}
+\put(347,47){\makebox(0,0){$(0,1,0)$}}
+\put(347,14){\makebox(0,0){$(0,0,1)$}}
+\end{picture}
+\endgroup
+\caption{Take one choice in each row and form their disjoint union.
+All eight profiles $(5+i,j,\ell)$, with $i,j,\ell\in\{0,1\}$, occur
+on twelve vertices. The coordinates count edges, induced three-vertex
+paths and triangles.}\label{fig:small}
+\end{figure}
+
+\begin{lemma}[Exact correction]\label{lem:box}
+There is an integer $A\ge1$ such that for every integer $s\ge1$ there is
+a graph $X_s$ of order $r_s\le As$ with the following property.
+For every $u\in\Z^r$ satisfying $|u_i|\le s^{d_i}$ there is a graph
+$X_s(u)$ of the same order with $c(X_s(u))=c(X_s)+u$.
+\end{lemma}
+
+\begin{proof}
+We first construct two graphs whose difference in the selected counts
+is $t^{d_i}\mathbf e_i$, at a cost of $O(t)$ vertices on each side.
+
+\smallskip\noindent\emph{Cancellation up to a given order.}
+Fix $H=H_i$, write $d=d_i$, and take a positive integer $t$.
+Replace each vertex of $H$ by an independent group of $t$ vertices.
+Two groups are completely joined precisely when their original vertices
+are adjacent. For each $I\subseteq V(H)$ let $G_I$ be the restriction
+to the groups indexed by $I$. Let $X$ be the disjoint union of the
+$G_I$ for which $d-|I|$ is odd, and $Y$ the union for even parity.
+Both orders are $d2^{d-2}t$ since each vertex occurs in equally many
+subsets of either parity.
+
+In $c(Y)-c(X)$, a particular choice of vertices meeting the groups
+indexed by $J$ has total coefficient
+\[
+ \sum_{I\supseteq J}(-1)^{d-|I|}=\one_{\{J=V(H)\}} .
+\]
+Here we used~\eqref{eq:add} to count each summand separately.
+All smaller orders cancel. At order $d$ exactly one vertex must be
+chosen in each group, giving $t^d$ copies of $H$ and no other type.
+Larger orders can change. For instance, for $H=K_2$ and $t=2$, the
+difference also includes four induced copies of $P_3$.
+
+\smallskip\noindent\emph{From pure powers to a full interval.}
+Suppose for one coordinate of order $h$ we already have pairs of equal
+order at most $C_h t$ giving a change of $t^h$ and no other change, for
+every $t\ge1$. We can then realize every increment in $[0,s^h]\cap\Z$
+from a single baseline on at most $3^h C_h s$ vertices. For $s=1$ use
+one pair. For $s\ge2$ set $t=\floor{s/2}$. Use the construction up to
+$t^h$ and $3^h-1$ further pairs with increment $t^h$. Consecutive
+intervals meet at their endpoints, and $s\le3t$. The total order is
+at most $(2\cdot3^h-1)C_h t\le3^h C_h s$. Choosing the lower side throughout
+fixes the baseline.
+
+\smallskip\noindent\emph{Removing changes at larger orders.}
+Proceed in decreasing order of $d$. At the largest order the first
+construction already gives a pure pair. Suppose pure pairs are available
+for every coordinate of order greater than $d$. Put $\sigma_d=d2^{d-2}$.
+For each such coordinate $j$ append to both $X$ and $Y$ a copy of the
+interval construction at scale $\sigma_d t$. On the $X$ side use increment
+$c_j(Y)$ and on the $Y$ side use $c_j(X)$, both at most $(\sigma_d t)^{d_j}$.
+The two augmented counts in coordinate $j$ agree. The appended blocks
+add identical baseline counts to the other coordinates. The two sides
+still have equal order $O(t)$, and their difference is now exactly
+$t^d \mathbf e_i$.
+
+Finally take the disjoint union of the interval constructions for all
+coordinates at scale $2s$. Choose the graph with increment $s^{d_i}$
+in each coordinate as $X_s$. The inequality $(2s)^{d_i}\ge2s^{d_i}$
+allows the full interval of corrections in both directions. The family
+is fixed, so the total order is at most $As$ for some integer $A$.
+\end{proof}
+
+\section{Simultaneous rounding on an induced subset}\label{sec:round}
+
+This step needs only a list of set systems. Its linear algebra is related
+to the cube method of balanced sampling~\cite{DT,CT}. Here the linear
+constraints are recomputed after each step. A deterministic choice of
+sign controls the accumulated nonlinear error.
+
+For a positive integer $p$ set $\beta_p=\floor{p^2/4}/p$. This is
+nondecreasing in $p$, since it is the maximum of $ab/(a+b)$ over
+nonnegative integers $a,b$ with $a+b=p$, and increasing either argument
+cannot decrease the ratio.
+
+\begin{lemma}[Simultaneous rounding]\label{lem:round}
+Let $\A_i\subseteq\binom{[N]}{d_i}$ for $1\le i\le r$, with $d_i\ge2$.
+For any $1\le m\le N$ there is one $m$-element set $U\subseteq[N]$
+such that, simultaneously for all $i$,
+\begin{equation}\label{eq:round}
+ \left|\frac{|\{S\in\A_i:S\subseteq U\}|}{m^{d_i}}-
+          \frac{|\A_i|}{N^{d_i}}\right|
+ \le \frac{\beta_{r+2}}{(d_i-2)!}\left(\frac1m-\frac1N\right)
+     +\frac{\beta_{r+1}}{(d_i-1)!\,m}.
+\end{equation}
+In particular the right side is at most $B/m$ with
+$B=\beta_{r+2}+\beta_{r+1}\le(2r+3)/4$.
+For $r=3$ this gives $B=6/5+1=11/5$.
+\end{lemma}
+
+\begin{proof}
+On the set of weights $0\le w_v\le 1/m$, $\sum_v w_v=1$, consider
+\[
+ f_i(w)=\sum_{S\in\A_i}\prod_{v\in S}w_v.
+\]
+At every nonnegative point of mass at most one, the coefficients
+$\partial_v f_i$ and $\partial_u\partial_v f_i$ for $u\ne v$ lie in
+$[0,1/(d_i-1)!]$ and $[0,1/(d_i-2)!]$, respectively. Indeed, the
+remaining squarefree monomials of degree $j$ are distinct and their
+sum is bounded by $(\sum_v w_v)^j/j!$.
+
+\smallskip\noindent\emph{One step.}
+Write $f=f_i$, $d=d_i$, and suppose that $w$ and $w+h$ are feasible.
+Let $T$ be the sum of the positive entries of $h$, also the sum of
+the absolute values of its negative entries. Change one coordinate at
+a time, decreasing coordinates first. Intermediate masses are at most
+one. Write $w^{<u}$ for the point just before changing $u$ in this order.
+By multilinearity, telescoping twice gives the identity
+\begin{equation}\label{eq:tel}
+ f(w+h)-f(w)-\sum_v h_v\partial_v f(w)
+   =\sum_{u\prec v} h_u h_v\,\partial_u\partial_v f(w^{<u}).
+\end{equation}
+In fact the first telescoping gives $\sum_v h_v\partial_v f(w^{<v})$,
+and the second expands each change in $\partial_v f$.
+
+The sum of $|h_u h_v|$ over opposite signs is $T^2$.
+Over pairs of equal sign it is at most $T^2/2+T^2/2$.
+The mixed derivatives are nonnegative. Equal signs contribute nonnegative
+terms, opposite signs nonpositive ones. Each group has magnitude at
+most $T^2/(d-2)!$.
+The same bound holds for their sum in~\eqref{eq:tel}.
+If there are $a$ positive and $b$ negative entries, then for a nonzero
+step Cauchy--Schwarz gives
+\[
+ T^2\le\frac{ab}{a+b}\sum_v h_v^2\le\beta_{a+b}\sum_v h_v^2 .
+\]
+
+\smallskip\noindent\emph{The iteration.}
+Start with $w_v=1/N$. Whenever at least $r+2$ weights are strictly
+between their bounds, take any $r+2$ such positions. Supported on them
+there is a nonzero vector $z$ satisfying
+\[
+ \sum_v z_v=0,\qquad \sum_v z_v\partial_v f_i(w)=0
+ \quad(1\le i\le r),
+\]
+since there are at most $r+1$ linear constraints. Choose its sign so
+that $\langle w,z\rangle\ge0$. Take $h=\lambda z$ for the largest
+feasible $\lambda>0$. At least one more weight reaches a bound and
+never moves again. As
+\[
+ \|w+h\|_2^2-\|w\|_2^2\ge\|h\|_2^2,\qquad
+ \|w\|_2^2\le \frac1m\sum_v w_v=\frac1m,
+\]
+the sum of the squared step lengths is at most $1/m-1/N$.
+Equation~\eqref{eq:tel} now gives the first term of~\eqref{eq:round}.
+
+\smallskip\noindent\emph{The last choice.}
+If $\ell>0$ fractional positions remain, then $\ell\le r+1$ and their
+total mass is $q/m$ for an integer $q$. Raise the $q$ largest to $1/m$
+and set the others to zero. The sum of those $q$ weights before the
+change was at least $q^2/(\ell m)$, so the transferred mass is at most
+$q(\ell-q)/(\ell m)\le\beta_{r+1}/m$.
+Changing decreasing coordinates first as before, the total positive
+change in $f_i$ and the magnitude of the total negative change are each
+at most the transferred mass divided by $(d_i-1)!$. This gives the
+second term. Exactly $m$ positions now have weight $1/m$, and these
+form the required set $U$.
+\end{proof}
+
+\begin{corollary}[Approximation at every order]\label{cor:approx}
+For every $m\ge1$,
+\[
+ \sup_{x\in\K}\dist_\infty(x,S_m)\le B/m,\qquad
+ \sup_{y\in S_m}\dist_\infty(y,\K)\le \binom{k}{2}/m.
+\]
+\end{corollary}
+\begin{proof}
+For the first assertion take a sequence of graphs with orders tending
+to infinity and profiles tending to $x$. Apply Lemma~\ref{lem:round}
+to their families of induced copies and use finiteness of $S_m$.
+For the second, replace each of the $m$ vertices by $t$ independent
+twins as in Section~\ref{sec:box}. Choices from distinct groups give
+exactly the original normalized counts. The fraction of ordered
+$d_i$-tuples with a repeated group is at most $\binom{d_i}{2}/m$,
+which also bounds the additional normalized count of vertex sets.
+Take a convergent subsequence as $t\to\infty$.
+\end{proof}
+
+\section{Realization and enumeration}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the constants $A$ and $B$ of Lemmas~\ref{lem:box}
+and~\ref{lem:round}. Reserve the graph $X_s$ with
+\[
+ s=\ceil{(B+1)n^{1-1/k}},\qquad m=n-r_s .
+\]
+For all sufficiently large $n$, $m\ge n/2$. The desired profile on the
+other $m$ vertices is
+\[
+ y_i=\frac{a_i-c_i(X_s)}{m^{d_i}}.
+\]
+Since $0\le x_i\le1$ and $c_i(X_s)\le r_s^{d_i}$,
+\begin{equation}\label{eq:shift}
+ |y_i-x_i|\le (n/m)^{d_i}-1+(r_s/m)^{d_i}
+             \le C_1 r_s/n .
+\end{equation}
+The hypothesis with a sufficiently large $C$ gives $y\in\K$.
+By Corollary~\ref{cor:approx} there is a graph $G_0$ of order $m$ with
+\[
+ |a_i-c_i(G_0)-c_i(X_s)|\le Bm^{d_i-1}\le s^{d_i},
+\]
+where the second inequality uses $d_i(1-1/k)\ge d_i-1$.
+Apply Lemma~\ref{lem:box} to this vector of signed integer errors.
+The disjoint union of $G_0$ and the adjusted graph has the required
+order and counts.
+\end{proof}
+
+\begin{corollary}[Prescribing a block]\label{cor:block}
+One may prescribe an arbitrary graph on $b$ specified vertices as a
+union of components if $b+r_s\le n/2$ and the margin in
+Theorem~\ref{thm:main} is increased by $C' b/n$ for a suitable constant
+$C'$. Thus, above any fixed positive margin, each eligible target
+has at least $2^{\Omega(n^2)}$ labelled realizations.
+\end{corollary}
+\begin{proof}
+Subtract the prescribed counts as well and replace $m$ by $n-r_s-b$.
+The bound~\eqref{eq:shift} holds with $r_s+b$ in place of $r_s$.
+For a fixed margin take $b=\floor{cn}$ with $c>0$ sufficiently small.
+The $2^{\binom b2}$ choices on the first $b$ labels give distinct graphs.
+\end{proof}
+
+\subsection{The boundary layer}
+
+For a compact set $K\subset\R^r$, write
+$K_{+\eps}=K+[-\eps,\eps]^r$ and
+$K_{-\eps}=\{x:B_\infty(x,\eps)\subseteq K\}$.
+We use $\vol$ for $r$-dimensional Lebesgue measure.
+
+\begin{lemma}\label{lem:boundary}
+The set $\K$ contains a closed cube of positive radius, is the closure
+of its interior, and satisfies
+\[
+ \vol(\K_{+\eps})-\vol(\K_{-\eps})=O(\eps^{1/k})
+ \qquad(\eps\downarrow0).
+\]
+\end{lemma}
+\begin{proof}
+Pad the graphs from Lemma~\ref{lem:box} with isolated vertices to
+order $As$. This does not change any selected count.
+Along a subsequence the normalized centers converge to $z\in\K$.
+The attainable grids around them have coordinate mesh $(As)^{-d_i}$
+and half-width $A^{-d_i}$. Approximating each point of the limiting
+box gives $B_\infty(z,\xi)\subseteq\K$ with $\xi=A^{-k}$.
+
+For $0<\lambda<1/2$ define
+\[
+ T_\lambda(x)_i=(1-\lambda)^{d_i}x_i+\lambda^{d_i}z_i.
+\]
+Given $x\in\K$ and $z'\in B_\infty(z,\xi)$, use
+Corollary~\ref{cor:approx} to approximate them on orders
+$n-\floor{\lambda n}$ and $\floor{\lambda n}$. Taking disjoint unions
+and passing to the limit yields
+\begin{equation}\label{eq:thick}
+ T_\lambda(\K)+[-\xi\lambda^k,\xi\lambda^k]^r\subseteq\K,
+\end{equation}
+because $\lambda^{d_i}\ge\lambda^k$. In particular $T_\lambda(x)$ is
+interior and tends to $x$ as $\lambda\downarrow0$.
+Put $\eps=\xi\lambda^k$. From~\eqref{eq:thick} and the fact that
+$T_\lambda$ is $1$-Lipschitz in the maximum norm, we obtain
+\[
+ T_\lambda(\K)\subseteq\K_{-\eps},
+ \qquad T_\lambda(\K_{+\eps})\subseteq\K .
+\]
+Its determinant is $(1-\lambda)^D$. Consequently
+\[
+ (1-\lambda)^D\vol(\K)\le\vol(\K_{-\eps})
+ \le\vol(\K_{+\eps})\le (1-\lambda)^{-D}\vol(\K).
+\]
+This proves the estimate and, in particular, $\vol(\partial\K)=0$.
+\end{proof}
+
+\subsection{Counting the cells}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Around each point of $S_n$ take its half-open lattice cell with side
+lengths $n^{-d_i}$ and that point as center. Write $E_n$ for the union
+of these disjoint cells. By Corollary~\ref{cor:approx} and
+Lemma~\ref{lem:boundary},
+\[
+ n^{-D}|S_n|=\vol(E_n)\le\vol(\K_{+C_2/n})
+ \le\vol(\K)+O(n^{-1/k}).
+\]
+
+For the lower bound a direct use of the margin $Cn^{-1/k}$ in the
+boundary estimate would give an error of order $n^{-1/k^2}$.
+Instead, use the same fixed $s,X_s,m$ as in the proof of
+Theorem~\ref{thm:main}. Define
+\[
+ \Phi_n(y)_i=(m/n)^{d_i}y_i+c_i(X_s)/n^{d_i}.
+\]
+We claim $\Phi_n(\K)\subseteq E_n$. For any $y\in\K$, round
+$m^{d_i}y_i+c_i(X_s)$ to an integer $a_i$, breaking ties consistently
+with the half-open cells. Approximate $y$ on $m$ vertices by
+Corollary~\ref{cor:approx}. The count error relative to $a$ after
+including $X_s$ is at most
+\[
+ Bm^{d_i-1}+1\le s^{d_i}
+\]
+in every coordinate. Lemma~\ref{lem:box} realizes the rounded center.
+The claim follows, including for $y$ on the boundary. Hence
+\[
+ \vol(E_n)\ge (m/n)^D\vol(\K)\ge \vol(\K)-O(n^{-1/k}).
+\]
+This proves~\eqref{eq:count}.
+
+It remains to identify the profiles for the full family. The deck
+determines each count on $j<k$ vertices by summing that count over all
+cards and dividing by $\binom{n-j}{k-j}$. Conversely, the one-vertex
+count is $n$. For a disconnected graph $F$ of order $j\le k$ with
+components $F_1,\ldots,F_u$, expand $\prod_{\ell=1}^u c_{F_\ell}(G)$
+according to the induced graph on the union of the chosen sets.
+Overlaps give smaller order. For disjoint sets, any edge between two
+of them decreases the number of components. The remaining term is
+$c_F(G)$ multiplied by the product of the factorials of the
+multiplicities of the component types. This coefficient is positive.
+Induction first on $j$, then on $u$, recovers all counts.
+Thus the two descriptions distinguish exactly the same profiles.
+\end{proof}
+
+\section{An edge count and one more constraint}\label{sec:pair}
+
+Fix a graph $H$ on $d\ge3$ vertices. We first prove the assertion
+on realization in Theorem~\ref{thm:pair} for connected $H$.
+Keep the edge count fixed in the correction graph for $(K_2,H)$.
+Only its $H$-coordinate will need adjustment.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}, realization]
+Take $s=\ceil{2n^{1-2/d}}$ in Lemma~\ref{lem:box}, and let $m=n-r_s$.
+For target counts $(e,h)$ put
+\[
+ E=e-e(X_s),\qquad Q=h-c_H(X_s).
+\]
+By~\eqref{eq:shift} the new center $(E/m^2,Q/m^d)$ has moved by
+$O_H(n^{-2/d})$. Let $B_2$ be the constant of
+Corollary~\ref{cor:approx} for these two coordinates and fix $L>2B_2+1$.
+As $m^{-1}=o(n^{-2/d})$, a sufficiently large initial margin
+$C_H n^{-2/d}$ leaves a cube of radius $L/m$ at the new center in
+$\K_H$. In particular $0\le E\le\binom m2$, since the first coordinate
+is at most $1/2-L/m$.
+
+Approximate the two points
+\[
+ \left(\frac E{m^2},\frac Q{m^d}-\frac Lm\right),\qquad
+ \left(\frac E{m^2},\frac Q{m^d}+\frac Lm\right)
+\]
+by graphs of order $m$. Their edge counts are within $B_2m$ of $E$,
+and their $H$-counts are within $B_2m^{d-1}$ of
+$Q-Lm^{d-1}$ and $Q+Lm^{d-1}$, respectively. Correct the edge count
+of each graph by adding or deleting at most $B_2m$ edges. Each edit
+changes the $H$-count by at most $\binom{m-2}{d-2}$, since every
+affected set contains both endpoints. The total additional error is
+at most $B_2m^{d-1}$. The resulting graphs have $E$ edges and lie on
+opposite sides of the level $Q$.
+
+On a common labelled vertex set transform the first graph into the
+second. At each step delete an edge in the current graph only and add
+one in the second graph only. Every step preserves $E$ and changes the $H$-count by at most
+$2\binom{m-2}{d-2}\le s^d$. At the first crossing of $Q$, the remaining
+error is within this bound. This uses no monotonicity of the counts
+along the path. Correct the error with $X_s$, without changing the
+edge count.
+
+If $H$ is disconnected, its complement $\overline H$ is connected.
+Complementation sends $(e,h)$ to $(\binom n2-e,h)$ for the pair
+$(K_2,\overline H)$. In the limit it reflects $x$ to $1/2-x$ in the
+first coordinate. At finite $n$ the additional shift is $-1/(2n)$,
+absorbed by enlarging $C_H$. Complement the resulting graph back.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}, enumeration]
+The vertical sections of $\K_H$ are nonempty closed intervals on
+$[0,1/2]$ by Liu, Mubayi and Reiher~\cite[Theorem 1.2 and Propositions 2.1--2.2]{LMR},
+after rescaling. For completeness, approximate two points in one
+section on the same order $m$ using Lemma~\ref{lem:round}. Match both
+edge counts to the nearest admissible integer to $xm^2$, at a cost of
+$O(m)$ edge edits and $O_H(1/m)$ in the second density. The exchange
+path just used has normalized jumps $O_H(m^{-2})$, giving every
+intermediate height in the limit. Every $x\in[0,1/2]$ is obtained by
+taking graphs with the nearest admissible edge count and passing to a
+subsequence.
+
+Both endpoint functions are Lipschitz with constant at most
+$1/(d-2)!$ in our normalization. Indeed, approximate an endpoint at
+$x$ and change the edge count to the nearest admissible integer at
+$x'$. This uses $(|x'-x|+o(1))m^2$ edits. Each affects at most
+$\binom{m-2}{d-2}$ copies. Pass to a limit and interchange $x,x'$ to
+obtain the two-sided bound for each endpoint.
+
+It follows that the $\eps$-neighborhood of the boundary has area
+$O_H(\eps)$, by covering the two graphs of Lipschitz functions and
+the vertical ends. Each cell has area $n^{-d-2}$. The blow-up argument
+of Corollary~\ref{cor:approx}, valid also for disconnected types, puts
+the union of attainable cells in an $O_H(1/n)$-neighborhood of $\K_H$.
+The realization just proved covers the inner region with margin
+$C_Hn^{-2/d}+n^{-2}$, allowing for rounding to the cell center.
+The two area estimates give the stated error.
+\end{proof}
+
+\section{The edge--clique region and its area}\label{sec:cliques}
+
+Let $M_d(n)=M_{K_d}(n)$. Write $\Omega_d$ for the limit region using
+binomial denominators. Thus $\Omega_d$ is obtained from $\K_{K_d}$
+by multiplying the coordinates by $2$ and $d!$. Write $g_d$ for its
+lower boundary. The following computation relates a geometric area to
+the leading coefficient of a discrete count.
+
+\begin{theorem}[Clique coefficients]\label{thm:clique}
+For every fixed integer $d\ge3$,
+\[
+ \Omega_d=\{(x,y):0\le x\le1,\ g_d(x)\le y\le x^{d/2}\},
+ \qquad \operatorname{area}(\Omega_d)=2\,d!\,v_d ,
+\]
+where $g_d$ is specified below. In particular
+\begin{align}
+ M_d(n)&=v_d n^{d+2}+O_d(n^{d+2-2/d}),\label{eq:clique-count}\\
+ v_d&=\frac{d-2}{(d+2)!}
+ \left(1+(d-1)\sum_{s=1}^{\infty}\frac1{s^2}
+             \prod_{j=1}^{d-2}\left(1-\frac js\right)\right).
+ \label{eq:vd}
+\end{align}
+The area is unchanged if one takes strict vertical inequalities on
+$0\le x<1$. Every limiting pair can be realized along a sequence
+containing a graph of every order.
+\end{theorem}
+
+The region is known. Its lower boundary is due to
+Razborov~\cite{Raz} for triangles, Nikiforov~\cite{Nik} for
+four-cliques and Reiher~\cite[Theorem 5.1]{Reiher} in general.
+Kruskal--Katona~\cite{Kruskal,Katona} gives the upper boundary.
+See also Hatami and Norin~\cite{HN} and Liu, Mubayi and
+Reiher~\cite[Theorems 1.2 and 1.10, Propositions 2.1--2.2]{LMR}.
+Ma, Wang and Zhu~\cite[Theorems 2.1--2.2]{MWZ} give an inductive proof
+via clique lifting. Higher-order constraints are studied in~\cite{LLZ,BR}.
+
+For triangles the weighted inequality below also follows from
+Hou, Hu and Wang~\cite[Section 3.3, (11)]{HHW}. We give the
+substitution after the area calculation. Our argument uses a finite
+affine move at an arbitrary feasible point. It changes the total mass
+and continues to an endpoint or a smaller support at every clique order.
+This gives an alternative proof of the known bound.
+
+\paragraph{Weighted formulation.}
+Give vertices masses $w_i\ge0$ and unordered vertex pairs weights
+$p_{ij}\in[0,1]$. Write
+\[
+ C_j=\sum_{|S|=j}\prod_{i\in S}w_i
+                  \prod_{\{i,l\}\subseteq S}p_{il},\qquad
+ C_0=1,\quad N=C_1,\quad E=C_2.
+\]
+\begin{weighted}[Weighted clique bound]\label{prop:weighted}
+For integers $d\ge3$, $s\ge1$ and reals $A>0$, $0\le b\le A$,
+\[
+ N=sA+b,\quad E=\binom s2 A^2+sAb
+ \quad\Longrightarrow\quad
+ C_d\ge R_d(b):=\binom sd A^d+\binom{s}{d-1}A^{d-1}b .
+ \tag{A}\label{eq:affine}
+\]
+Equality holds simultaneously at every order on a complete graph
+with masses $A,\ldots,A,b$.
+\end{weighted}
+
+\begin{proof}
+\emph{Edge weights.}
+We may take all edge weights in $\{0,1\}$. Order the vertices.
+Replace vertex $j$ by independent copies indexed by bit strings
+$(\epsilon_i)_{i<j}$, splitting its mass according to independent
+Bernoulli variables of means $p_{ij}$. A copy at $j$ sees all copies
+at $i<j$ exactly when $\epsilon_i=1$. A clique chooses at most one
+copy from each class. Summing over the bits supplies one factor
+$p_{ij}$ for each required edge and a factor $1$ for each unrestricted bit.
+This preserves every $C_j$. The construction uses up to $2^m-1$
+copies on $m$ input vertices and serves only as an existence proof.
+
+\smallskip\noindent\emph{The two ends.}
+We use a division-free form of the Moon--Moser recurrence~\cite{MM}.
+For the convex lower bound and its attribution see
+Reiher~\cite[Section 1 and Proposition 3.1]{Reiher}.
+For $i\ge0$ and real $h$,
+\[
+ 2(i+1)h C_{i+1}-h^2 C_i
+ \le N C_{i+1}+i(i+2) C_{i+2}.
+ \tag{B}\label{eq:mm}
+\]
+Indeed let $\nu(T)$ be the common-neighbour mass of an $i$-clique
+$T$ and let $w_T$ be its weight. Summing $w_T(\nu(T)-h)^2\ge0$
+bounds the left side by $\sum_T w_T\nu(T)^2$. Group this last sum
+by the extended $(i+1)$-clique $S$ to obtain
+$\sum_S w_S\sum_{v\in S}\nu(S\setminus\{v\})$.
+A common neighbour of $S$ occurs $i+1$ times and each other vertex
+at most once. This gives~\eqref{eq:mm}.
+
+For any weighted graph at an endpoint, $N=mA$ and $2E=N(N-A)$ for $m=s$ or $s+1$.
+Then $(N-iA)C_i\le(i+1)C_{i+1}$ for $0\le i\le m$.
+The first two cases are equalities. Given the inequality for $i\ge1$,
+use $h=N-iA\ge0$ in~\eqref{eq:mm}, bounding $h^2C_i$ by
+$h(i+1)C_{i+1}$. Cancel $i$ to obtain the next case.
+Iteration gives $C_d\ge\binom md A^d$ for $d\le m$, and
+nonnegativity suffices otherwise.
+
+\smallskip\noindent\emph{An affine move.}
+Suppose $s\ge d-1$ and $0<b<A$. For smaller $s$ the right side
+of~\eqref{eq:affine} vanishes. Induct on the number of vertices for all $s,A,b$ simultaneously.
+Delete zero masses. For two nonadjacent vertices
+of positive masses $x,y$ write $D_x,D_y$ for their neighbour masses
+and $T_x,T_y$ for the weighted $(d-1)$-clique counts in their
+neighbourhoods. All four quantities are independent of $x,y$.
+Move $x,y,b$ with velocities $u,v,u+v$, respectively, where
+\[
+ (D_x-sA)u+(D_y-sA)v=0,\qquad (u,v)\ne(0,0).
+ \tag{C}\label{eq:direction}
+\]
+Such a choice exists even when both coefficients vanish.
+This preserves $N-b=sA$ and $E-sAN=-\binom{s+1}2 A^2$.
+No clique uses both vertices, so $C_d-R_d(b)$ is affine, with slope
+\[
+ T_xu+T_yv-\binom{s}{d-1}A^{d-1}(u+v).
+\]
+Choose the sign to make this nonpositive. If a velocity of a mass
+is negative, that mass eventually reaches zero. Otherwise $b$ increases
+to $A$. Stop at the first zero of $x,y,b,A-b$. Either induction
+or the endpoint bound proves the assertion there and hence at the
+initial point. This finite step allows the total mass to vary. For fixed-mass variants see~\cite[Section 2]{FM}.
+
+\smallskip\noindent\emph{Complete support.}
+Still assuming $s\ge d-1$ and $0<b<A$, we minimize the elementary symmetric polynomial $e_d$ on
+a complete graph with fixed $e_1=N$ and $e_2=E$. Take a minimum on
+the compact feasible set and omit zero entries. The number $p$ of
+positive entries is at least $s+1\ge d$, since
+$N^2/\sum w_i^2\in(s,s+1)$ and $N^2\le p\sum w_i^2$.
+Use the three-coordinate reduction of Nikiforov~\cite[Claim 2.12]{Nik}.
+Set aside a smallest entry $z$. If two of the remaining entries satisfy
+$x>y\ge z$, put $z'=z-t$ and choose $x',y'$ with
+\[
+ x'+y'=x+y+t,\qquad x'y'=xy+(x+y-z)t+t^2.
+\]
+For small $t>0$ the roots stay real and positive by the positive
+discriminant at $t=0$. The triple keeps its first two elementary
+symmetric functions, whereas
+\[
+ x'y'z'-xyz=-(x-z)(y-z)t+(2z-x-y)t^2-t^3<0.
+\]
+The change in $e_d$ is this difference times $e_{d-3}$ of the
+other entries, positive as a multiplier even when $p=d$.
+This contradicts minimality. Thus $m=p-1$ entries equal $X$ and
+the last is $0<z\le X$. Now $N^2/\sum w_i^2\in(m,m+1]$ forces
+$m=s$. Strict increase of $sX^2+(N-sX)^2$ on $[N/(s+1),N/s]$
+gives $X=A$, $z=b$. This proves~\eqref{eq:affine}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clique}]
+\emph{From weights to limiting profiles.}
+For $N>0$ put $D=N^2-2E\ge\sum_i w_i^2>0$. Choose $s=\floor{N^2/D}$.
+On $[N/(s+1),N/s]$ the function $sA^2+(N-sA)^2$ increases from
+$N^2/(s+1)$ to $N^2/s$. Equate it to $D$ and set $b=N-sA$.
+Then $0\le b\le A$ and Proposition~\ref{prop:weighted} applies.
+At a shared endpoint the two descriptions differ by a zero mass.
+Normalize $N=1$ and put $x=2E$. For $x<1$ define $g_d(x)=d!R_d(b)$
+with the preceding parameters. It is continuous on each closed arc
+and the values agree at the knots. As $x\to1$ the extremal weights
+give a repeated pair in $d$ independent draws with probability at
+most $\binom d2(1-x)$, so $g_d$ extends continuously by $g_d(1)=1$.
+
+For a direct upper bound put $T_j=j!C_j$ and $B=\sqrt{2E}$,
+now allowing arbitrary total mass. Clearly $T_j\le N^j$.
+For $j\ge2$ we have $T_j\le B^j$, starting with equality at $j=2$.
+Indeed, in a neighbourhood of mass $D_v$ the induction bound gives
+$T_j(G[N(v)])\le\min(D_v^j,B^j)\le D_v B^{j-1}$.
+Multiply by $w_v$ and sum over $v$. The left side becomes $T_{j+1}$
+and $\sum_v w_vD_v=B^2$. These bounds apply to a graph of order $n$
+with weights $1/n$. For fixed $j$, the ratio $(n)_j/n^j$ of the
+power and binomial normalization factors tends to one.
+Thus all limits belong to the stated band.
+
+Conversely, replace each vertex of a fixed weighted model of total
+mass at most one by $\floor{nw_i}$ independent copies, joining
+classes according to the original graph and padding by isolates.
+For $j\ge2$ its limiting normalized count is $j!C_j$.
+At $0<x<1$ vary $z$ over $[x,1]$ and scale the minimizing model at $z$
+by $\sqrt{x/z}$. The resulting profile is
+\[
+ \bigl(x,(x/z)^{d/2}g_d(z)\bigr).
+\]
+At $z=1$ take a clique of order $\floor{n\sqrt x}$ and isolates.
+Continuity supplies every height at fixed $x$. Empty and complete
+graphs handle the two endpoints. This realizes each limit along all
+orders. For triangles, this structure can also be read off from
+the permutons $\gamma_{a,b}$ of Kenyon et al.~\cite[Section 9, proof of
+Theorem 15 and Figure 8]{KKRW}. For $b>0$ the initial descending segment
+supplies isolated mass. Each remaining descending segment gives one independent
+class, and pairs from different such classes are comparable.
+In the notation of that figure the $j$th full segment maps
+$1-a+(j-1)b<x\le1-a+jb$ onto $[(j-1)b,jb)$ by
+$y=(2j-1)b+1-a-x$. This corrects the sign of the constant term in
+item 2 on page 30 of the cited preprint.
+
+To see strict separation in the interior, write $u=sA=1-b$ and
+$\tau=(1+1/s)u-1$. Then $x=u(1-\tau)$ and
+$g_d(x)=P_su^{d-1}(1-(d-1)\tau)$ with $P_s$ as below.
+Bernoulli's inequality yields $g_d(x)\le x^{d-1}<x^{d/2}$.
+Hence the closed band is the closure of the strict band.
+The two bands have the same area by their vertical section lengths.
+Theorem~\ref{thm:pair} now gives~\eqref{eq:clique-count} with
+\begin{equation}\label{eq:area}
+ v_d=\frac{1}{2d!}\left(\frac2{d+2}-\int_0^1 g_d(x)\,dx\right).
+\end{equation}
+
+Write $(s)_j=s(s-1)\cdots(s-j+1)$. On
+$1-1/s\le x\le1-1/(s+1)$, $s=1,2,\ldots$, the extremal complete
+multipartite graph has $s$ parts of proportion $a=(1-t)/s$
+and one of proportion $0\le t\le1/(s+1)$. Thus
+\begin{align*}
+ x&=1-sa^2-t^2,& dx&=2(a-t)\,dt,\\
+ g_d(x)&=(s)_d a^d+d(s)_{d-1}a^{d-1}t .
+\end{align*}
+The two terms count ordered selections using distinct large parts,
+without or with the exceptional part. The lower boundary vanishes
+on the intervals $s<d-1$.
+
+Let $I_s$ be the integral over the $s$th interval. Put
+\[
+ P_s=\prod_{j=1}^{d-2}(1-j/s),\qquad
+ W_s=P_s\left(\frac{s}{s+1}\right)^d,\qquad W_0=0 .
+\]
+Substitute $u=1-t$ and $\lambda=(s+1)/s$. Then
+\begin{align*}
+ I_s
+ &=2P_s\int_{1/\lambda}^{1}u^{d-1}
+           \bigl(d-(d-1)\lambda u\bigr)(\lambda u-1)\,du\\
+ &=2P_s\left[-u^d+\frac{2d-1}{d+1}\lambda u^{d+1}
+                    -\frac{d-1}{d+2}\lambda^2 u^{d+2}\right]_{1/\lambda}^{1}.
+\end{align*}
+At $u=1/\lambda$ the bracket equals $-3\lambda^{-d}/((d+1)(d+2))$.
+At $u=1$ the numerator over the same denominator is
+$-3+3d/s-(d^2-1)/s^2$. The product identity
+\[
+ P_s(1-1/s)(1-(d-1)/s)=W_{s-1}
+\]
+holds also at $s=1$ by the convention for $W_0$. Consequently
+\begin{equation}\label{eq:telescope}
+ I_s=\frac{2}{(d+1)(d+2)}
+ \left(3(W_s-W_{s-1})-(d-1)(d-2)\frac{P_s}{s^2}\right).
+\end{equation}
+Put $S=\sum_{s\ge1}P_s/s^2$. The series converges absolutely since
+$0\le P_s\le 1$. Summing~\eqref{eq:telescope} and using $W_s\to1$ gives
+\[
+ \int_0^1 g_d(x)\,dx
+   =\frac{6-2(d-1)(d-2)S}{(d+1)(d+2)}.
+\]
+Substitution in~\eqref{eq:area} gives~\eqref{eq:vd}. Expanding the
+finite product gives the assertion about zeta values.
+\end{proof}
+
+For a direct finite expression write $e_j(1,\ldots,d-2)$ for the
+$j$th elementary symmetric polynomial in $1,\ldots,d-2$, with $e_0=1$.
+Define the signed Stirling numbers of the first kind by
+$(z)_h=\sum_i\mathrm{s}(h,i)z^i$. Expanding $(z)_{d-1}$ gives
+\[
+ S=\sum_{j=0}^{d-2}(-1)^j e_j(1,\ldots,d-2)\zeta(j+2)
+   =\sum_{i=1}^{d-1}\mathrm{s}(d-1,i)\zeta(d+1-i).
+\]
+
+Figure~\ref{fig:area} shows the two regions of areas $12v_3$ and $48v_4$.
+
+The positive series avoids cancellation in numerical evaluation.
+For $J=\binom{d-1}{2}$ and $N\ge J$ its tail satisfies
+\[
+ \frac{1-J/(N+1)}{N+1}\ \le\
+ \sum_{s>N}\frac{P_s}{s^2}\ \le\ \frac{1}{N}.
+\]
+Indeed $1-J/(N+1)\le P_s\le1$ for $s>N$, and the integral test
+bounds the remaining sum of inverse squares. For Table~\ref{tab:values}
+these bounds with $N=400\,000$ certify the displayed decimals.
+
+\begin{table}[!ht]
+\centering
+\caption{Leading coefficients for distinct edge--clique count pairs.
+Here $Z_j=\zeta(j)$ and the deficit in~\eqref{eq:sharp} is $\Theta(n^\eta)$.}
+\label{tab:values}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$d$ & $v_d$ & Approximate value & $\eta$\\
+\midrule
+3 & $(1+2Z_2-2Z_3)/120$ & $0.0157146194$ & $4$\\
+4 & $(1+3Z_2-9Z_3+6Z_4)/360$ & $0.0044728597$ & $5$\\
+5 & $(1+4Z_2-24Z_3+44Z_4-24Z_5)/1680$ & $0.0008728135$ & $6$\\
+6 & $(1+5Z_2-50Z_3+175Z_4-250Z_5+120Z_6)/10080$ & $0.0001366686$ & $7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering\small
+\setlength{\unitlength}{1pt}
+\newcommand{\bandbar}[3]{\put(#1,#2){\rule{1.55pt}{#3pt}}}
+\begin{picture}(192,142)(-16,-20)%
+\put(81,115){\makebox(0,0){\small $d=3\qquad A_3\approx 0.188575$}}%
+{\color{sea!16}%
+\bandbar{0}{0}{0.03}%
+\bandbar{1.5}{0}{0.17}%
+\bandbar{3}{0}{0.36}%
+\bandbar{4.5}{0}{0.6}%
+\bandbar{6}{0}{0.87}%
+\bandbar{7.5}{0}{1.17}%
+\bandbar{9}{0}{1.51}%
+\bandbar{10.5}{0}{1.87}%
+\bandbar{12}{0}{2.25}%
+\bandbar{13.5}{0}{2.66}%
+\bandbar{15}{0}{3.09}%
+\bandbar{16.5}{0}{3.54}%
+\bandbar{18}{0}{4.02}%
+\bandbar{19.5}{0}{4.51}%
+\bandbar{21}{0}{5.02}%
+\bandbar{22.5}{0}{5.55}%
+\bandbar{24}{0}{6.09}%
+\bandbar{25.5}{0}{6.65}%
+\bandbar{27}{0}{7.23}%
+\bandbar{28.5}{0}{7.83}%
+\bandbar{30}{0}{8.44}%
+\bandbar{31.5}{0}{9.06}%
+\bandbar{33}{0}{9.7}%
+\bandbar{34.5}{0}{10.35}%
+\bandbar{36}{0}{11.02}%
+\bandbar{37.5}{0}{11.7}%
+\bandbar{39}{0}{12.4}%
+\bandbar{40.5}{0}{13.11}%
+\bandbar{42}{0}{13.83}%
+\bandbar{43.5}{0}{14.56}%
+\bandbar{45}{0}{15.31}%
+\bandbar{46.5}{0}{16.07}%
+\bandbar{48}{0}{16.84}%
+\bandbar{49.5}{0}{17.62}%
+\bandbar{51}{0}{18.42}%
+\bandbar{52.5}{0}{19.22}%
+\bandbar{54}{0}{20.04}%
+\bandbar{55.5}{0}{20.87}%
+\bandbar{57}{0}{21.71}%
+\bandbar{58.5}{0}{22.56}%
+\bandbar{60}{0}{23.42}%
+\bandbar{61.5}{0}{24.3}%
+\bandbar{63}{0}{25.18}%
+\bandbar{64.5}{0}{26.07}%
+\bandbar{66}{0}{26.98}%
+\bandbar{67.5}{0}{27.89}%
+\bandbar{69}{0}{28.82}%
+\bandbar{70.5}{0}{29.75}%
+\bandbar{72}{0}{30.7}%
+\bandbar{73.5}{0}{31.65}%
+\bandbar{75}{0}{32.61}%
+\bandbar{76.5}{0}{33.59}%
+\bandbar{78}{0}{34.57}%
+\bandbar{79.5}{0}{35.56}%
+\bandbar{81}{0.71}{35.86}%
+\bandbar{82.5}{2.11}{35.47}%
+\bandbar{84}{3.5}{35.1}%
+\bandbar{85.5}{4.88}{34.75}%
+\bandbar{87}{6.24}{34.43}%
+\bandbar{88.5}{7.58}{34.13}%
+\bandbar{90}{8.91}{33.85}%
+\bandbar{91.5}{10.23}{33.61}%
+\bandbar{93}{11.52}{33.38}%
+\bandbar{94.5}{12.8}{33.19}%
+\bandbar{96}{14.06}{33.02}%
+\bandbar{97.5}{15.3}{32.88}%
+\bandbar{99}{16.52}{32.77}%
+\bandbar{100.5}{17.71}{32.69}%
+\bandbar{102}{18.88}{32.65}%
+\bandbar{103.5}{20.01}{32.64}%
+\bandbar{105}{21.11}{32.68}%
+\bandbar{106.5}{22.17}{32.78}%
+\bandbar{108}{23.61}{32.49}%
+\bandbar{109.5}{25.47}{31.8}%
+\bandbar{111}{27.3}{31.14}%
+\bandbar{112.5}{29.1}{30.51}%
+\bandbar{114}{30.87}{29.93}%
+\bandbar{115.5}{32.6}{29.4}%
+\bandbar{117}{34.29}{28.91}%
+\bandbar{118.5}{35.93}{28.49}%
+\bandbar{120}{37.5}{28.13}%
+\bandbar{121.5}{39.31}{27.56}%
+\bandbar{123}{41.39}{26.71}%
+\bandbar{124.5}{43.43}{25.91}%
+\bandbar{126}{45.41}{25.18}%
+\bandbar{127.5}{47.33}{24.52}%
+\bandbar{129}{49.19}{23.93}%
+\bandbar{130.5}{51.42}{22.96}%
+\bandbar{132}{53.59}{22.07}%
+\bandbar{133.5}{55.68}{21.27}%
+\bandbar{135}{57.84}{20.4}%
+\bandbar{136.5}{60.13}{19.42}%
+\bandbar{138}{62.3}{18.55}%
+\bandbar{139.5}{64.67}{17.5}%
+\bandbar{141}{66.94}{16.55}%
+\bandbar{142.5}{69.36}{15.45}%
+\bandbar{144}{71.76}{14.39}%
+\bandbar{145.5}{74.2}{13.29}%
+\bandbar{147}{76.68}{12.16}%
+\bandbar{148.5}{79.19}{11}%
+\bandbar{150}{81.74}{9.82}%
+\bandbar{151.5}{84.33}{8.6}%
+\bandbar{153}{86.95}{7.36}%
+\bandbar{154.5}{89.6}{6.09}%
+\bandbar{156}{92.3}{4.78}%
+\bandbar{157.5}{95.03}{3.45}%
+\bandbar{159}{97.79}{2.09}%
+\bandbar{160.5}{100.59}{0.7}%
+}%
+{\color{muted!55}\linethickness{.3pt}\put(0,102){\line(1,0){162}}\put(162,0){\line(0,1){102}}%
+\color{muted}\put(0,0){\line(1,0){162}}\put(0,0){\line(0,1){102}}}%
+\put(-4,0){\makebox(0,0)[r]{$0$}}\put(-4,102){\makebox(0,0)[r]{$1$}}\put(162,-9){\makebox(0,0){$1$}}%
+\put(81,-18){\makebox(0,0){$x$}}\put(-10,51){\makebox(0,0){$y$}}%
+{\color{sea}\linethickness{.95pt}%
+\qbezier(0,0)(2.43,0.11)(4.86,0.53)%
+\qbezier(4.86,0.53)(14.58,2.28)(24.3,5.93)%
+\qbezier(24.3,5.93)(44.55,13.55)(64.8,25.8)%
+\qbezier(64.8,25.8)(89.1,40.44)(113.4,59.74)%
+\qbezier(113.4,59.74)(137.7,79)(162,102)%
+}%
+{\color{ink}\linethickness{.95pt}%
+\qbezier(0,0)(40.5,0)(81,0)%
+\qbezier(81,0)(94.5,12.99)(108,22.67)%
+\qbezier(108,22.67)(114.75,31.29)(121.5,38.25)%
+\qbezier(121.5,38.25)(125.55,44.05)(129.6,48.96)%
+\qbezier(129.6,48.96)(132.3,53.08)(135,56.67)%
+\qbezier(135,56.67)(136.93,59.73)(138.86,62.45)%
+\qbezier(138.86,62.45)(140.3,64.81)(141.75,66.94)%
+\qbezier(141.75,66.94)(142.88,68.81)(144,70.52)%
+\qbezier(144,70.52)(144.9,72.04)(145.8,73.44)%
+\qbezier(145.8,73.44)(146.54,74.7)(147.27,75.87)%
+\qbezier(147.27,75.87)(150.59,81.38)(153.9,87.21)%
+\qbezier(153.9,87.21)(156.33,91.5)(158.76,95.96)%
+\qbezier(158.76,95.96)(160.38,98.94)(162,102)%
+}%
+\put(81,0){\color{ink}\circle*{2.8}}%
+\put(108,22.67){\color{ink}\circle*{2.8}}%
+\put(121.5,38.25){\color{ink}\circle*{2.8}}%
+\put(81,-8){\makebox(0,0){$1/2$}}%
+\put(68,39){\color{sea}\makebox(0,0){$x^{3/2}$}}%
+\put(136,18){\makebox(0,0){$g_3(x)$}}%
+\end{picture}\hspace{9pt}
+\begin{picture}(192,142)(-16,-20)%
+\put(81,115){\makebox(0,0){\small $d=4\qquad A_4\approx 0.214697$}}%
+{\color{sea!16}%
+\bandbar{3}{0}{0.05}%
+\bandbar{4.5}{0}{0.11}%
+\bandbar{6}{0}{0.18}%
+\bandbar{7.5}{0}{0.26}%
+\bandbar{9}{0}{0.37}%
+\bandbar{10.5}{0}{0.49}%
+\bandbar{12}{0}{0.63}%
+\bandbar{13.5}{0}{0.79}%
+\bandbar{15}{0}{0.96}%
+\bandbar{16.5}{0}{1.16}%
+\bandbar{18}{0}{1.37}%
+\bandbar{19.5}{0}{1.59}%
+\bandbar{21}{0}{1.84}%
+\bandbar{22.5}{0}{2.1}%
+\bandbar{24}{0}{2.38}%
+\bandbar{25.5}{0}{2.68}%
+\bandbar{27}{0}{2.99}%
+\bandbar{28.5}{0}{3.33}%
+\bandbar{30}{0}{3.68}%
+\bandbar{31.5}{0}{4.04}%
+\bandbar{33}{0}{4.43}%
+\bandbar{34.5}{0}{4.83}%
+\bandbar{36}{0}{5.25}%
+\bandbar{37.5}{0}{5.69}%
+\bandbar{39}{0}{6.14}%
+\bandbar{40.5}{0}{6.61}%
+\bandbar{42}{0}{7.1}%
+\bandbar{43.5}{0}{7.61}%
+\bandbar{45}{0}{8.13}%
+\bandbar{46.5}{0}{8.68}%
+\bandbar{48}{0}{9.24}%
+\bandbar{49.5}{0}{9.81}%
+\bandbar{51}{0}{10.41}%
+\bandbar{52.5}{0}{11.02}%
+\bandbar{54}{0}{11.65}%
+\bandbar{55.5}{0}{12.3}%
+\bandbar{57}{0}{12.96}%
+\bandbar{58.5}{0}{13.64}%
+\bandbar{60}{0}{14.34}%
+\bandbar{61.5}{0}{15.06}%
+\bandbar{63}{0}{15.8}%
+\bandbar{64.5}{0}{16.55}%
+\bandbar{66}{0}{17.32}%
+\bandbar{67.5}{0}{18.1}%
+\bandbar{69}{0}{18.91}%
+\bandbar{70.5}{0}{19.73}%
+\bandbar{72}{0}{20.57}%
+\bandbar{73.5}{0}{21.43}%
+\bandbar{75}{0}{22.3}%
+\bandbar{76.5}{0}{23.19}%
+\bandbar{78}{0}{24.1}%
+\bandbar{79.5}{0}{25.03}%
+\bandbar{81}{0}{25.97}%
+\bandbar{82.5}{0}{26.94}%
+\bandbar{84}{0}{27.92}%
+\bandbar{85.5}{0}{28.91}%
+\bandbar{87}{0}{29.93}%
+\bandbar{88.5}{0}{30.96}%
+\bandbar{90}{0}{32.01}%
+\bandbar{91.5}{0}{33.08}%
+\bandbar{93}{0}{34.16}%
+\bandbar{94.5}{0}{35.26}%
+\bandbar{96}{0}{36.38}%
+\bandbar{97.5}{0}{37.52}%
+\bandbar{99}{0}{38.67}%
+\bandbar{100.5}{0}{39.84}%
+\bandbar{102}{0}{41.03}%
+\bandbar{103.5}{0}{42.24}%
+\bandbar{105}{0}{43.46}%
+\bandbar{106.5}{0}{44.71}%
+\bandbar{108}{0.63}{45.34}%
+\bandbar{109.5}{1.85}{45.39}%
+\bandbar{111}{3.03}{45.5}%
+\bandbar{112.5}{4.18}{45.67}%
+\bandbar{114}{5.28}{45.89}%
+\bandbar{115.5}{6.34}{46.18}%
+\bandbar{117}{7.35}{46.54}%
+\bandbar{118.5}{8.3}{46.97}%
+\bandbar{120}{9.17}{47.5}%
+\bandbar{121.5}{10.62}{47.47}%
+\bandbar{123}{12.66}{46.86}%
+\bandbar{124.5}{14.61}{46.36}%
+\bandbar{126}{16.46}{45.98}%
+\bandbar{127.5}{18.19}{45.74}%
+\bandbar{129}{19.86}{45.58}%
+\bandbar{130.5}{22.5}{44.46}%
+\bandbar{132}{24.99}{43.5}%
+\bandbar{133.5}{27.29}{42.76}%
+\bandbar{135}{29.88}{41.74}%
+\bandbar{136.5}{32.84}{40.38}%
+\bandbar{138}{35.51}{39.31}%
+\bandbar{139.5}{38.8}{37.65}%
+\bandbar{141}{41.84}{36.26}%
+\bandbar{142.5}{45.4}{34.36}%
+\bandbar{144}{48.93}{32.51}%
+\bandbar{145.5}{52.61}{30.52}%
+\bandbar{147}{56.49}{28.35}%
+\bandbar{148.5}{60.53}{26.04}%
+\bandbar{150}{64.74}{23.59}%
+\bandbar{151.5}{69.12}{20.97}%
+\bandbar{153}{73.68}{18.2}%
+\bandbar{154.5}{78.4}{15.27}%
+\bandbar{156}{83.33}{12.17}%
+\bandbar{157.5}{88.43}{8.9}%
+\bandbar{159}{93.71}{5.47}%
+\bandbar{160.5}{99.19}{1.87}%
+}%
+{\color{muted!55}\linethickness{.3pt}\put(0,102){\line(1,0){162}}\put(162,0){\line(0,1){102}}%
+\color{muted}\put(0,0){\line(1,0){162}}\put(0,0){\line(0,1){102}}}%
+\put(-4,0){\makebox(0,0)[r]{$0$}}\put(-4,102){\makebox(0,0)[r]{$1$}}\put(162,-9){\makebox(0,0){$1$}}%
+\put(81,-18){\makebox(0,0){$x$}}\put(-10,51){\makebox(0,0){$y$}}%
+{\color{sea}\linethickness{.95pt}%
+\qbezier(0,0)(2.43,0)(4.86,0.09)%
+\qbezier(4.86,0.09)(14.58,0.46)(24.3,2.29)%
+\qbezier(24.3,2.29)(44.55,6.12)(64.8,16.32)%
+\qbezier(64.8,16.32)(89.1,28.56)(113.4,49.98)%
+\qbezier(113.4,49.98)(137.7,71.4)(162,102)%
+}%
+{\color{ink}\linethickness{.95pt}%
+\qbezier(0,0)(54,0)(108,0)%
+\qbezier(108,0)(114.75,5.79)(121.5,9.56)%
+\qbezier(121.5,9.56)(125.55,15.41)(129.6,19.58)%
+\qbezier(129.6,19.58)(132.3,24.56)(135,28.33)%
+\qbezier(135,28.33)(136.93,32.44)(138.86,35.69)%
+\qbezier(138.86,35.69)(140.3,39.07)(141.75,41.84)%
+\qbezier(141.75,41.84)(142.88,44.66)(144,47.01)%
+\qbezier(144,47.01)(144.9,49.39)(145.8,51.41)%
+\qbezier(145.8,51.41)(146.54,53.43)(147.27,55.18)%
+\qbezier(147.27,55.18)(147.89,56.92)(148.5,58.44)%
+\qbezier(148.5,58.44)(151.2,65.73)(153.9,74.13)%
+\qbezier(153.9,74.13)(156.33,81.7)(158.76,90.2)%
+\qbezier(158.76,90.2)(160.38,95.88)(162,102)%
+}%
+\put(108,0){\color{ink}\circle*{2.8}}%
+\put(121.5,9.56){\color{ink}\circle*{2.8}}%
+\put(129.6,19.58){\color{ink}\circle*{2.8}}%
+\put(108,-8){\makebox(0,0){$2/3$}}%
+\put(68,28){\color{sea}\makebox(0,0){$x^{2}$}}%
+\put(146,11){\makebox(0,0){$g_4(x)$}}%
+\end{picture}
+\caption{Limiting regions in binomial coordinates. The upper curve is
+attained by a clique and isolates. Dots mark the first three knots
+starting at the last zero of the lower boundary. The shaded area
+$A_d=2\,d!\,v_d$ uses the same scales in both panels.}
+\label{fig:area}
+\end{figure}
+
+\paragraph{Relation to the triangle functional.}
+For $d=3$ we derive Proposition~\ref{prop:weighted} from the
+inequality of Hou, Hu and Wang~\cite[Section 3.3, (11)]{HHW}.
+First split the fractional edge weights as above. Divide vertex masses
+by $A$ and rename the scaled remainder $b$, so $A=1$.
+Use the complement with diagonal entries one. Their
+closed-neighbour mass is $r_i=N-D_i$. With $k=s+1$ their parameters are
+\[
+ B=N^2-2E=s+b^2,\quad H=B-2N+k=(1-b)^2,\quad
+ \beta=b,\quad a_i=r_i-\beta=s-D_i .
+\]
+Their independent-triple mass is $C_3$. Thus their inclusion--exclusion
+identity and their periodic function $\rho$ give
+\[
+ \mathcal E=3C_3-N^3/2+3NB/2-2B+N,\qquad
+ \rho(H)=b(1-b)^2 .
+\]
+Substitution yields
+$\mathcal E-\rho(H)=3(C_3-R_3(b))$.
+Their inequality $\mathcal E\ge\rho(H)$ proves~\eqref{eq:affine}
+in this case. At $b=0,1$ the term $\rho(H)$ vanishes but the
+inequality can be strict. Multiplying by the original $A^3$ restores
+the scale.
+
+There is also a precise overlap of directions. In their proof of
+Theorem~3.6 at $\theta=1$, for a pair adjacent in the complement
+with $a_i,a_j>0$, the vector $e_i/a_i-e_j/a_j$ belongs to the kernel
+of the Hessian at equality~\cite[Sections 3.3--3.4]{HHW}.
+It spans the solutions of~\eqref{eq:direction}. Our proof follows
+the full feasible segment with the sign chosen by the slope of
+$C_d-R_d(b)$. It permits $H$ to vary and needs neither an equality
+point nor a Hessian hypothesis.
+
+\paragraph{The analytic identity.}
+The zeta expansion is classical. In the notation of
+Adamchik~\cite[(16) and Lemma 1]{Adamchik}, our sum $S$ is
+$(d-1)!\,\zeta_d(d+1,d-1)$ for the multiple zeta function with unit
+periods. Indeed $P_s/s^2=(d-1)!\binom{s}{d-1}/s^{d+1}$.
+The graph calculation is the telescoping of the lower arcs
+in~\eqref{eq:telescope}. The case $d=3$ also computes the area of
+the feasible region of the permutation patterns $12$ and $123$
+by~\cite[Theorem 15]{KKRW}.
+
+\subsection{Integer rows and their endpoints}\label{sec:finite}
+
+For $0\le E\le\binom q2$, let $L_q(E)$ and $U_q(E)$ be the minimum
+and maximum $K_d$-counts on $q$ vertices with exactly $E$ edges.
+Define
+\[
+ F_d(q)=\sum_{E=0}^{\binom q2}\bigl(U_q(E)-L_q(E)+1\bigr).
+\]
+This counts every integer between the extremes, including gaps.
+
+\begin{proposition}\label{prop:finite}
+For fixed $d\ge3$ and all sufficiently large $n$, there exists
+$m=n-O_d(n^{1-2/d})$ such that
+\begin{equation}\label{eq:finite}
+ F_d(m)\le M_d(n)\le F_d(n).
+\end{equation}
+Moreover $F_d(q)=v_d q^{d+2}+O_d(q^{d+1})$ and
+$F_d(q)\le v_d q^{d+2}+O_d(q^d)$.
+\end{proposition}
+
+\begin{proof}
+The upper bound in~\eqref{eq:finite} follows by definition.
+For the lower bound one can add a fixed number of edges on
+$O_d(n^{1-2/d})$ reserved vertices while adjusting the clique count
+by any integer from $0$ to $2n^{d-2}$. This covers the largest possible
+jump along a path of edge exchanges. The construction and the full
+argument appear in the mathematical supplement, Part~I.
+
+\smallskip\noindent\emph{Estimating the endpoints.}
+Write $x=2E/q^2$, $L_q^*(E)=q^d g_d(x)/d!$ and $U^*(E)=(2E)^{d/2}/d!$.
+An equal independent blow-up preserves $x$ and $d!\,c_{K_d}/q^d$
+exactly, so $L_q^*\le L_q\le U_q\le U^*$. A clique of order
+$r=\floor{\sqrt{2E}}$ plus isolates, augmented to $E$ edges, gives
+\[
+ 0\le U^*(E)-U_q(E)\le U^*(E)-\binom rd
+ \le \frac{d(d+1)}{2d!}q^{d-1}\le\frac{q^{d-1}}{(d-2)!}.
+\]
+Indeed, telescope the $d$ factors, truncating $r-i$ at zero.
+Choose $1\le s\le q-1$ with $1-1/s\le x\le1-1/(s+1)$.
+At the lower endpoint the real sizes $A,\ldots,A,T$ satisfy
+$sA+T=q$, $0\le T\le A$. Write $e_j$ for the elementary symmetric
+polynomial, with $e_0=1$, so $e_2=E$ and $e_d=L_q^*(E)$.
+
+\smallskip\noindent\emph{One rounding rule.}
+Round down all cumulative sizes and take differences. Each part and
+each consecutive block changes by less than one. The last part becomes
+$\ceil T$ and the first $s$ differ by at most one. For each $j\ge2$,
+\[
+ |\Delta e_j|\le q^{j-1}/(j-2)!.
+\]
+Indeed, interpolate linearly with sizes $z_i$ and velocities $v_i$.
+Since $\sum v_i=0$, the derivative is
+$\sum_i v_i(e_{j-1}(z^{(i)})-e_{j-1}(z))
+=-\sum_i v_i z_i e_{j-2}(z^{(i)})$, where $z^{(i)}$ omits entry $i$.
+Use $|v_i|\le1$ and $\sum z_i=q$. Thus at most $q$ edge edits suffice
+to restore the size, each affecting at most $\binom{q-2}{d-2}$ cliques.
+This proves $L_q(E)-L_q^*(E)=O_d(q^{d-1})$ uniformly.
+
+Both limiting curves are nondecreasing. For the lower one, delete
+edges and pass to a limit. Thus summing the continuous widths on the
+mesh $2/q^2$ gives $v_dq^{d+2}+O_d(q^d)$ by~\eqref{eq:area}. Indeed,
+the missing tail $1-1/q<x\le1$ contributes $O_d(q^{-2})$ in density
+units since $1-g_d(x)\le\binom d2(1-x)$ by a union bound on collisions
+in $d$ draws. The two endpoint estimates and the extra point per row
+give both assertions about $F_d$.
+\end{proof}
+
+This gives a direct route to~\eqref{eq:clique-count}. To improve the
+error, we will estimate the interval lengths and the missing integers
+separately.
+
+\paragraph{Finite examples.}
+Table~\ref{tab:finite} compares the number of attainable pairs with the
+sum of the interval lengths. The value $M_3(9)=444$ also appears in
+Fienberg, Rinaldo and Zhou~\cite[Section 3.2]{FRZ}. The supplement
+describes the enumeration and its checks.
+For $q=5,E=6$ the possible triangle counts
+are $0,1,2,4$. Thus $(6,3)$ is a lattice point in the convex hull of
+the count vectors~\cite[Definition 2.2]{EN} that no graph realizes.
+
+\begin{table}[!ht]
+\centering
+\caption{Distinct pairs $M_d$ and integer points between the extremes
+$F_d$. The last two columns count the gaps at each order.}
+\label{tab:finite}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $M_3$ & $F_3$ & $M_4$ & $F_4$ & $F_3-M_3$ & $F_4-M_4$\\
+\midrule
+3&4&4&4&4&0&0\\
+4&9&9&7&7&0&0\\
+5&21&22&14&14&1&0\\
+6&49&55&31&38&6&7\\
+7&110&125&76&109&15&33\\
+8&228&261&182&291&33&109\\
+9&444&502&435&696&58&261\\
+10&798&899&959&1496&101&537\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% The plotted data are column indices for each row, at scales 9 and 10.
+\begin{figure}[!ht]
+\centering
+\begingroup
+\setlength{\unitlength}{0.5pt}
+\definecolor{absent}{HTML}{B23E18}
+\small
+\makeatletter
+\newcommand{\presentmark}{\makebox(0,0){\color{sea}\rule{2.6pt}{2.6pt}}}
+\newcommand{\gapmark}{\makebox(0,0){\color{absent}\rule{3.9pt}{0.88pt}}\makebox(0,0){\color{absent}\rule{0.88pt}{3.9pt}}}
+\newcommand{\gprow}[3]{%
+  \@for\xval:=#2\do{\put(\number\numexpr\xval*9\relax,\number\numexpr#1*10\relax){\presentmark}}%
+  \@for\xval:=#3\do{\put(\number\numexpr\xval*9\relax,\number\numexpr#1*10\relax){\gapmark}}}
+\makeatother
+\begin{picture}(816,456)(-53,-53)
+{\color{muted!25}\multiput(0,0)(108,0){8}{\rule{0.25pt}{183pt}}
+\multiput(0,0)(0,60){7}{\rule{381pt}{0.25pt}}}%
+{\color{muted}\put(-7,-8){\rule{384.5pt}{0.45pt}}\put(-7,-8){\rule{0.45pt}{187pt}}}%
+\color{ink}%
+\put(-24,388){\makebox(0,0){Edges}}
+\put(378,-47){\makebox(0,0){Triangles}}
+\put(0,-21){\makebox(0,0){0}}
+\put(108,-21){\makebox(0,0){12}}
+\put(216,-21){\makebox(0,0){24}}
+\put(324,-21){\makebox(0,0){36}}
+\put(432,-21){\makebox(0,0){48}}
+\put(540,-21){\makebox(0,0){60}}
+\put(648,-21){\makebox(0,0){72}}
+\put(756,-21){\makebox(0,0){84}}
+\put(-30,0){\makebox(0,0){0}}
+\put(-30,60){\makebox(0,0){6}}
+\put(-30,120){\makebox(0,0){12}}
+\put(-30,180){\makebox(0,0){18}}
+\put(-30,240){\makebox(0,0){24}}
+\put(-30,300){\makebox(0,0){30}}
+\put(-30,360){\makebox(0,0){36}}
+\put(468,66){\color{white}\rule{141pt}{31pt}}
+\put(485,110){\presentmark}
+\put(502,110){\makebox(0,0)[l]{Attained (444)}}
+\put(485,81){\gapmark}
+\put(502,81){\makebox(0,0)[l]{Missing within a row (58)}}
+\gprow{0}{0}{}
+\gprow{1}{0}{}
+\gprow{2}{0}{}
+\gprow{3}{0,1}{}
+\gprow{4}{0,1}{}
+\gprow{5}{0,1,2}{}
+\gprow{6}{0,1,2,4}{3}
+\gprow{7}{0,1,2,3,4}{}
+\gprow{8}{0,1,2,3,4,5}{}
+\gprow{9}{0,1,2,3,4,5,7}{6}
+\gprow{10}{0,1,2,3,4,5,6,7,10}{8,9}
+\gprow{11}{0,1,2,3,4,5,6,7,8,10}{9}
+\gprow{12}{0,1,2,3,4,5,6,7,8,9,10,11}{}
+\gprow{13}{0,1,2,3,4,5,6,7,8,9,10,11,12,13}{}
+\gprow{14}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,16}{14,15}
+\gprow{15}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,20}{15,17,18,19}
+\gprow{16}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,20}{18,19}
+\gprow{17}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21}{}
+\gprow{18}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23}{}
+\gprow{19}{0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26}{1,24}
+\gprow{20}{0,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,30}{1,2,27,28,29}
+\gprow{21}{4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,30,35}{28,29,31,32,33,34}
+\gprow{22}{8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,35}{32,33,34}
+\gprow{23}{12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,35,36}{34}
+\gprow{24}{16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38}{37}
+\gprow{25}{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41}{}
+\gprow{26}{24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,44,45}{42,43}
+\gprow{27}{27,29,30,31,32,33,34,35,36,37,38,39,40,41,42,44,45,50}{28,43,46,47,48,49}
+\gprow{28}{33,34,35,36,37,38,39,40,41,42,43,44,45,46,50,56}{47,48,49,51,52,53,54,55}
+\gprow{29}{39,40,41,42,43,44,45,46,47,48,50,51,56}{49,52,53,54,55}
+\gprow{30}{44,45,46,47,48,49,50,51,52,53,57}{54,55,56}
+\gprow{31}{50,51,52,53,54,55,56,59}{57,58}
+\gprow{32}{56,57,58,59,60,62}{61}
+\gprow{33}{63,64,65,66}{}
+\gprow{34}{70,71}{}
+\gprow{35}{77}{}
+\gprow{36}{84}{}
+\end{picture}
+\endgroup
+\caption{All edge and triangle count pairs on nine vertices. Each horizontal
+row has a fixed edge count. Plus signs mark the missing integers strictly
+between that row's minimum and maximum.}
+\label{fig:holes}
+\end{figure}
+
+In Figure~\ref{fig:holes}, $24$ edges allow every triangle count
+from $16$ to $38$ except $37$. With $27$ edges the six missing values
+between the minimum $27$ and maximum $50$ are
+$28,43,46,47,48,49$.
+
+On ten vertices, graphs with $31$ edges realize precisely
+$\{28,29,\ldots,57,59\}$ triangles. Here $31=\binom82+3$. The
+gap at $58$ is predicted by Proposition~\ref{prop:runner}, which
+applies to a family of rows at every sufficiently large order.
+
+\subsection{The sharp order of the deficit}\label{sec:sharp}
+
+Let $S_n(E)$ be the set of attainable $d$-clique counts on $n$ vertices
+with $E$ edges. Then $M_d(n)=\sum_E |S_n(E)|$. We use $L_n^*(E)$ and
+$U^*(E)$ in count units as in Section~\ref{sec:finite}.
+\begin{theorem}[Uniform intervals and sharp deficit]\label{thm:sharp}
+Fix $d\in\Z_{\ge3}$. Set \mbox{$C_d=(2d+4)/(d-2)!$}.
+For all sufficiently large $n$ and every integer $0\le E\le\binom n2$,
+\begin{equation}\label{eq:trimmed}
+ [L_n^*(E)+C_dn^{d-1},\, U^*(E)-C_dn^{d-1}]\cap\Z
+ \ \subseteq\ S_n(E).
+\end{equation}
+An interval with reversed endpoints is empty. Moreover,
+\begin{equation}\label{eq:sharp}
+ v_dn^{d+2}-M_d(n)=\Theta_d(n^{d+1}).
+\end{equation}
+In the coordinates $(E/n^2,c_d/n^d)$ a sufficient interior margin is
+$\max\{1,C_d\}/n$, and no margin $o(1/n)$ suffices uniformly.
+\end{theorem}
+
+Meyerowitz~\cite{Meyerowitz} added three
+pairwise nonadjacent vertices to $K_{n-3}$ to adjust the triangle count
+while allowing the edge count to vary. Frohmader~\cite[Constructions 2.3 and 5.1]{Froh}
+studied prescribed face counts of flag complexes. Blekherman and
+Raymond~\cite[Proposition 2.7]{BR} realize points off the upper boundary
+using vertex weights that need not be multiples of $1/n$. Here we keep
+both $n$ and $E$ fixed throughout an exchange path.
+
+We isolate the part of the proof also needed for the second term.
+\begin{exchange}
+For fixed $d\ge3$ put $\nu=d-2$, $h=2d-1$ and
+$Y=\max\{16(2\nu+1),2(2\nu)^\nu,2^{\nu+2}\}$.
+For $n\ge Y^{4(2\nu+1)}$ and
+$n\le E\le\binom{n-h}2-n$, there are two attainable counts
+$B_{\rm low},B_{\rm high}$ such that every integer between them
+is attainable. They satisfy
+\[
+ B_{\rm low}\le L_n^*(E)+C_dn^{d-1},\qquad
+ 0\le U_n(E)-B_{\rm high}=O_d(n^{d-1-1/(d-1)}).
+\]
+The same two counts also satisfy $B_{\rm high}\ge U^*(E)-3n^{d-1}/(d-2)!$
+and, if $x_m\le 1-1/(d-1)$, $B_{\rm low}=0$.
+Here $m=\min\{n-h,\ceil{3\sqrt E}\}$, $x_m=2E/m^2$ and $x=2E/n^2$.
+Either $x_m\le 2/9$ or $x_m-x\le 2h/n$.
+\end{exchange}
+\begin{proof}
+\emph{One construction for both endpoints.}
+The cliques counted in the linear terms have order $\nu$. Take
+\[
+ m=\min\{n-h,\ceil{3\sqrt E}\},\quad
+ t=\ceil{(2m)^{\nu/(\nu+1)}},\quad b=\ceil{(2\nu)^\nu\sqrt t}.
+\]
+We have $m\ge\sqrt n$ and $m^2/16\le E\le\binom m2-m$.
+In an $m$-vertex core $G$ order each of $\nu+1$ disjoint sets
+$U,A_1,\ldots,A_\nu$ of size $t$. Require every edge between different
+sets. Forbid edges inside the first $2\nu b$ vertices of $U$. All other
+pairs are free. Let $U_z$ denote the first $z$ vertices of $U$.
+Write $Q_j$ for the union of the first $t_j=\ceil{t^{j/(2\nu)}}$
+vertices of each $A_i$, $0\le j\le2\nu$, so $Q_{2\nu}=\bigcup_i A_i$.
+
+Add $h$ mutually nonadjacent vertices with the following neighborhoods,
+leaving all other vertices isolated outside the core and these helpers.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item For $0\le j<2\nu$, give one vertex neighborhood $Q_j\cup U_{z_j}$
+where $0\le z_j\le b$. One common vertex has neighborhood
+$U_{2\nu b-\sigma}$ with $\sigma=\sum_{j<2\nu}z_j$.
+\item Give the last two vertices neighborhoods $Q_{2\nu}\cup U_z$ and
+$U\setminus U_z$, for $0\le z\le t$.
+\end{itemize}
+The number of added edges is always
+$P=\nu\sum_{j=0}^{2\nu}t_j+2\nu b+t$. The common vertex contributes no
+$d$-clique. Every new $d$-clique uses exactly one helper and a
+$(\nu+1)$-clique in its neighborhood. Writing $B(G)$ for the total with
+all parameters zero, the count is
+\begin{equation}\label{eq:digits}
+ B(G)+\sum_{j<2\nu}z_j a_j+f(z),\qquad a_j=c_\nu(G[Q_j]),
+\end{equation}
+where $f(z)$ is the change due to the last two vertices.
+The linear terms follow from independence of $U_b$ and its complete
+adjacency to the $Q_j$.
+
+\smallskip\noindent\emph{A covering rule.}
+Given all integers in $[0,W]$, adding one of $f(0),\ldots,f(t)$
+with $f(0)=0$, $f(t)\ge0$ and steps of magnitude at most $W+1$
+covers $[0,W+f(t)]\cap\Z$. Consecutive translates meet or touch
+on the integer line, even if the steps change sign.
+
+\smallskip\noindent\emph{Width and exchange.}
+We have $a_0=1$ and $t_j^\nu\le a_j\le(\nu t_j)^\nu$ by taking one vertex
+per group for the lower bound. Thus $a_j/a_{j-1}\le(2\nu)^\nu\sqrt t\le b$
+for $1\le j<2\nu$. Applying the covering rule to each linear term
+gives every increment through
+\[
+ W=b\sum_{j<2\nu}a_j\ge b\,t_{2\nu-1}^\nu\ge (2\nu)^\nu t^\nu.
+\]
+In the last pair each step transfers one neighbor. Each of the two
+changes is bounded by $((\nu+1)t)^\nu$, and the signs are opposite.
+Hence $|f(z+1)-f(z)|\le W$. At $z=t$, cliques formerly within $U$
+or $Q_{2\nu}$ cancel from the difference. All mixed cliques contribute
+positively, including every choice of one vertex from each group.
+Thus $f(t)\ge t^{\nu+1}\ge(2m)^\nu$. By the same rule the attained
+interval from $B(G)$ has length at least $(2m)^\nu$.
+
+Use cores with $E-P$ edges on the same labels. Any two can be connected
+by exchanging one free edge at a time. At zero parameters each exchange
+destroys at most $\binom{m+h-2}{\nu}$ cliques and creates at most as many.
+The baseline therefore changes by at most this number, which is at
+most $(2m)^\nu$. The intervals overlap throughout the path, so every
+integer between its endpoint baselines is attained.
+
+\smallskip\noindent\emph{Capacity.}
+The following estimates justify all reservations. Since
+$m\ge Y^{2(2\nu+1)}$ and $m^{\nu/(\nu+1)}\le t\le4m^{\nu/(\nu+1)}$,
+\[
+ \frac tm\le4Y^{-2(2\nu+1)/(\nu+1)}\le4Y^{-3},\qquad
+ 2\nu b\le 2\nu Y\sqrt t\le\sqrt m\le t,\qquad
+ P\le (2\nu+1)^2t\le m/64 .
+\]
+For the middle inequality use $4\nu\le Y^{\nu/(\nu+1)}$, immediate for
+$\nu=1$ and following from $Y\ge8\nu^2$ otherwise. There are fewer than
+$m^2/32$ required edges and at most $m/2$ forbidden ones. Hence any
+core respecting the restrictions can be adjusted to $E-P$ by free
+edits alone.
+
+\smallskip\noindent\emph{Upper endpoint.}
+Put $H_q=q^{d-1}/\nu!$. Start with the colex maximizer for $E$ edges.
+It fits on $m$ vertices. Its clique has order at least
+$\floor{\sqrt{2E}}\ge\floor{m/\sqrt 8}$, enough to hold all
+$(\nu+1)t$ reserved vertices. Remove the
+$D=\binom{2\nu b}2$ forbidden edges, then adjust by free edits. The
+number of edits is
+\[
+ D+|D-P|\le 2D+P\le 2m,\qquad 2D+P=O_d(t).
+\]
+Here $D=O_d(b^2)=O_d(t)$ because only a prefix of $U$ must be
+independent. Each edit affects at most $H_m/m$ cliques. Helpers can only add
+cliques, so the high baseline satisfies both
+\[
+ B_{\rm high}\ge U^*(E)-3H_m,\qquad
+ B_{\rm high}\ge U_n(E)-O_d(n^{d-1-1/(d-1)}).
+\]
+The first bound uses Section~\ref{sec:finite}. The second keeps the
+exact maximum and will be used in Theorem~\ref{thm:second}.
+
+\smallskip\noindent\emph{Lower endpoint.}
+At zero parameters each helper sees at most $\nu t$ vertices, so
+$0\le B(G)-c_d(G)\le h\binom{\nu t}{d-1}\le H_m$ by the capacity
+bounds. Write $\ell=d-1$ and $x_m=2E/m^2$.
+
+If $x_m\le1-1/\ell$, take the balanced complete $\ell$-partite
+graph and place the $\ell$ reserved sets in distinct parts. It has
+at least $(1-1/\ell)m^2/2-\ell/8\ge E-P$ edges. Delete surplus free
+edges. The core is $K_d$-free and every zero-parameter neighborhood
+meets at most $\nu$ parts. In this case $B_{\rm low}=0$.
+
+Otherwise take the multipartite graph from the cumulative rounding
+rule of Section~\ref{sec:finite} at order $m$. There are $s\ge\ell$
+large real parts and a last part. Divide the large parts into $\ell$
+consecutive batches as evenly as possible. Each batch has real size
+at least $m\floor{s/\ell}/(s+1)\ge m/(4\ell)$, and rounding changes
+it by less than one. Place one reserved set in each batch. This
+ensures every required adjacency.
+
+Rounding costs at most $m$ edges and $H_m$ cliques. Removing edges
+inside $U_{2\nu b}$ costs at most $m/2$ more edges and cannot increase
+the count. At most $2m$ free edits now restore $E-P$ edges. Including
+the helpers gives $B_{\rm low}\le L_m^*(E)+4H_m$.
+
+\smallskip\noindent\emph{Changing the order.}
+Put $x=2E/n^2$. If $m<n-h$, both $x_m$ and $x$ are at most $2/9$.
+Otherwise $x_m-x=x_m(1-m^2/n^2)\le2h/n$. The function $g_d$ is
+$\binom d2$-Lipschitz. Indeed, on each open piece of
+Section~\ref{sec:cliques}, differentiation gives
+$g_d'(x)=\binom d2 P_s u^{d-2}$, where $u$ is the total mass of
+the $s$ large parts in the normalized model. The pieces join continuously up to $1$. Thus
+$L_m^*(E)-L_n^*(E)\le hH_n$. Together we have
+\[
+ B_{\rm low}\le L_n^*(E)+(h+4)H_n,\qquad
+ B_{\rm high}\ge U^*(E)-3H_n.
+\]
+These estimates prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Keep $h=2d-1$ and the threshold parameters $Y,\nu$ of the lemma.
+In the range of the lemma, $h+5=2d+4$ gives~\eqref{eq:trimmed}.
+
+\smallskip\noindent\emph{Why the width matters.}
+For illustration only, shrink the parameters to $\nu=1$, $t=3$,
+$b=1$. Keep $A_1$ independent and join the third vertex of $U$ to
+the first two, which are nonadjacent. The sizes $1,2$ give exactly
+the linear increments $[0,3]\cap\Z$. For triangles the last pair adds
+$3z$ cross edges to its two neighborhoods combined and loses the
+edges cut by the split of $U$. Hence
+\[
+ (f(0),f(1),f(2),f(3))=(0,2,4,9).
+\]
+The attainable increments for this fixed core run from $0$ to $7$
+and from $9$ to $12$. The jump of five leaves a gap at eight.
+The prescribed choice of $b$ above rules out such a jump relative to
+the available width.
+
+\smallskip\noindent\emph{The remaining rows and the lower bound.}
+Write $x=2E/n^2$ and $w(x)=x^{d/2}-g_d(x)$. For $E<n$ we have
+$w(x)\le x<2/n$. For $E>\binom{n-h}2-n$ we have
+$1-x<(2h+3)/n$ and $w(x)\le\binom d2(1-x)$.
+In either case $n^dw(x)/d!<2C_dn^{d-1}$, so the interval is empty.
+This completes the proof of~\eqref{eq:trimmed} for $n\ge Y^{4(2\nu+1)}$.
+
+As in Section~\ref{sec:finite}, summing the continuous widths gives
+$v_dn^{d+2}+O_d(n^d)$, since $w(1)=0$ and the mesh is $2/n^2$.
+Trimming and passing to integers loses at most $2C_dn^{d-1}+1$ per row,
+including empty intervals. There are $\binom n2+1$ rows. Hence
+\[
+ M_d(n)\ge v_dn^{d+2}-C_dn^{d+1}-O_d(n^d).
+\]
+
+\smallskip\noindent\emph{The deficit forced by the upper boundary.}
+For $E=\binom a2+r$ with $0\le r<a$, Kruskal--Katona gives the exact
+maximum $U_n(E)=\binom ad+\binom r{d-1}$. A clique with one additional
+vertex of degree $r$ when $r>0$, padded by isolates, attains it.
+Summing the complete blocks $1\le a<n$ and the final row gives
+\begin{align*}
+ \sum_E U_n(E)
+ &=\sum_{a=1}^{n-1}(a+1)\binom ad+\binom nd
+   =(d+1)\binom{n+1}{d+2}+\binom nd\\
+ &=\frac{n^{d+2}}{(d+2)d!}-\frac{d-1}{2d!}n^{d+1}+O_d(n^d).
+\end{align*}
+Here $\sum_{r=0}^{a-1}\binom r{d-1}=\binom ad$. The coefficient in the
+expansion uses $1-d(d+1)/2=-(d+2)(d-1)/2$.
+
+The Riemann sum for $g_d$ stops at $1-1/n$. Now $g_d(1)=1$,
+so the omitted integral is $1/n+O_d(n^{-2})$ by Lipschitz continuity.
+Since $L_n(E)\ge L_n^*(E)$ by independent blow-up,
+\[
+ \sum_E L_n^*(E)=
+ \frac{n^{d+2}}{2d!}\int_0^1g_d(u)\,du-\frac{n^{d+1}}{2d!}+O_d(n^d).
+\]
+Subtracting and allowing one extra point per row gives
+\begin{equation}\label{eq:oneside}
+ M_d(n)\le F_d(n)\le v_dn^{d+2}
+       -\frac{d-2}{2d!}n^{d+1}+O_d(n^d).
+\end{equation}
+The loss coefficient is positive. Combining the two estimates gives
+\[
+ \frac{d-2}{2d!}-O_d(n^{-1})\le
+ \frac{v_dn^{d+2}-M_d(n)}{n^{d+1}}
+ \le C_d+O_d(n^{-1}),
+\]
+which proves~\eqref{eq:sharp}.
+
+\smallskip\noindent\emph{Sharpness of the margin.}
+A cube of radius $\max\{1,C_d\}/n$ contained in $\K_{K_d}$ forces
+$0\le E\le\binom n2$ by its horizontal extent. Its vertical extent
+puts the integer target in~\eqref{eq:trimmed}.
+Conversely, take $a=\floor{n/2}$ and $E=\binom a2$. Then
+\[
+ U^*(E)-U_n(E)=\frac{(a(a-1))^{d/2}}{d!}-\binom ad
+ =\frac{d(d-2)}{2d!}a^{d-1}+O_d(a^{d-2}).
+\]
+Round the midpoint of this gap to the nearest integer. The result
+is unattainable for large $n$.
+Its normalized vertical distance below the upper curve is
+$\delta=\Theta_d(1/n)$. Near $E/n^2\to1/8$ the lower curve is zero
+and the upper curve has slope at most $1/(d-1)!$. Thus a cube of
+radius $\delta/(1+1/(d-1)!)$ fits around the target for large $n$.
+This rules out a uniform sufficient margin $o(1/n)$.
+\end{proof}
+
+\subsection{The sources of the deficit}\label{sec:loss}
+
+Write $H_d(n)=F_d(n)-M_d(n)$ for the number of missing integers
+between the finite extrema, counted separately in each row. The sums
+in the proof of Theorem~\ref{thm:sharp} give the identity
+\begin{equation}\label{eq:loss}
+ v_dn^{d+2}-M_d(n)=\frac{d-2}{2d!}n^{d+1}
+  +\sum_E\bigl(L_n(E)-L_n^*(E)\bigr)+H_d(n)+O_d(n^d).
+\end{equation}
+Both displayed losses after the leading term are nonnegative.
+Only the sum over $E$ concerns the minimum. For $d=3,4$,
+Nikiforov~\cite[Theorem 1.3]{Nik} bounds each summand by
+$n^d/(n^2-2E)$. Liu, Pikhurko and Staden~\cite{LPS} found the exact
+minimum for triangles at large orders away from density one. Hou, Hu
+and Wang~\cite[Theorem 1.2]{HHW} report a solution for triangles at
+all orders and every fixed $d\ge4$ at large orders.
+Proposition~\ref{prop:roundmin} below bounds the sum by $O_d(n^d\log n)$
+using only rounding and the limiting lower curve.
+
+\subsection{The second term}\label{sec:second}
+
+\begin{theorem}[Two-term enumeration and missing counts]\label{thm:second}
+Fix $d\ge3$. Put
+\[
+ \alpha_d=d+1-\min\{1/3,1/(d-1)\},\qquad
+ \kappa_d=\frac{(d-2)(1-2^{-1/(d-2)})}{d!}.
+\]
+Then
+\begin{align}
+ M_d(n)&=v_dn^{d+2}-\frac{d-2}{2\,d!}n^{d+1}
+                   +O_d(n^{\alpha_d}),\label{eq:second}\\
+ H_d(n)&=O_d(n^{\alpha_d}),\qquad
+ \liminf_{n\to\infty}\frac{H_d(n)}{n^d}\ge\kappa_d .\label{eq:holes}
+\end{align}
+For all sufficiently large $n$ we have $F_d(n-1)<M_d(n)<F_d(n)$.
+Thus one is the least nonnegative integer $j$ such that
+$F_d(n-j)\le M_d(n)$ for all sufficiently large $n$.
+\end{theorem}
+
+The exponents for $d=3,4,5$ are $11/3,14/3,23/4$, respectively.
+In particular, at every fixed order
+\[
+ \lim_{n\to\infty}\frac{M_d(n)-v_dn^{d+2}}{n^{d+1}}
+ =-\frac{d-2}{2\,d!}.
+\]
+The term comes from the two finite endpoints, as seen
+in~\eqref{eq:loss}. The proof below bounds holes near both endpoints
+without a logarithmic loss. The thresholds depend on $d$.
+
+\begin{proof}
+\emph{Reduction.}
+Propositions~\ref{prop:runner} and~\ref{prop:roundmin} below are
+independent of this theorem. The former gives the lower bound
+in~\eqref{eq:holes}. The latter gives~\eqref{eq:second} once we
+prove the upper bound in~\eqref{eq:holes}, since $M_d=F_d-H_d$ and
+$n^d\log n=o(n^{\alpha_d})$.
+The strict inequalities follow from the positive lower bound and
+\[
+ M_d(n)-F_d(n-1)=(d+2)v_dn^{d+1}+O_d(n^{\alpha_d})>0.
+\]
+
+\smallskip\noindent\emph{The upper endpoint.}
+Each row misses $O_d(n^{d-1})$ values by~\eqref{eq:trimmed},
+even if the trimmed interval is empty. Exclude the $O_d(n)$ rows
+outside $n\le E\le\binom{n-h}2-n$ where $h=2d-1$.
+In this range use the exchange path lemma with
+$m=\min\{n-h,\ceil{3\sqrt E}\}$ and $x_m=2E/m^2$.
+It supplies an attainable interval between two baselines with
+\begin{equation}\label{eq:upperpath}
+ B_{\rm low}\le L_n^*(E)+C_dn^{d-1},\qquad
+ U_n(E)-B_{\rm high}=O_d(n^{d-1-1/(d-1)}).
+\end{equation}
+The second loss sums to $O_d(n^{d+1-1/(d-1)})$.
+We need an interval reaching the first baseline from near the minimum.
+
+\smallskip\noindent\emph{Uniform exclusions.}
+Put $x=2E/n^2$, $\lambda_s=1-1/s$, $S=\floor{n^{1/3}}$ and
+$\omega_n=n^{4/3}$. Discard $x\ge\lambda_{S+1}$. On each of the first $S$
+intervals $[\lambda_s,\lambda_{s+1}]$ discard densities within
+$K n^{-2/3}$ of either endpoint, with $K=K(d)$ specified below.
+Since the mesh is $2/n^2$, even counting overlaps this discards at most
+\[
+ O\left(n^2/(S+1)+1+S(1+K\omega_n)\right)=O_d(n^{5/3})
+\]
+rows and costs $O_d(n^{d+2/3})$ holes.
+If $x<\lambda_{d-1}$ in a retained row, then the core density
+$x_m$ is at most $2/9$ or exceeds $x$ by at most $2h/n$.
+Hence $x_m\le\lambda_{d-1}$ for large $n$. The existing path has
+$B_{\rm low}=0$, so only the upper loss remains.
+
+\smallskip\noindent\emph{Two flexible parts.}
+In any remaining row $d-1\le s\le S$ and $\lambda_s<x<\lambda_{s+1}$.
+Take the real multipartition $(A,\ldots,A,T)$ of order $n$ giving
+$L_n^*(E)$ and round as in Section~\ref{sec:finite}. Write $a$ for a
+largest rounded large part, $\tau=\ceil T$ for the last part, $u$ for
+the other $s-1$ sizes, $Z_i=e_i(u)$ and $R$ for the excess of the
+rounded edge count over $E$. Use a graph $G_{\circ}$ with $r=a+\tau$ vertices
+and $e=a\tau-R$ edges in place of these two parts, joined completely
+to the outer multipartite graph. This gives exactly $E$ edges.
+Sorting cliques by their intersection with $G_{\circ}$ gives
+\begin{equation}\label{eq:join}
+ c_d=J+\sum_{j=3}^d Z_{d-j} c_j(G_{\circ}),\qquad
+ J=Z_d+rZ_{d-1}+eZ_{d-2}.
+\end{equation}
+Here $J=e_d(u,a,\tau)-RZ_{d-2}=L_n^*(E)+O_d(s n^{d-2})$
+by the algebraic part of Proposition~\ref{prop:roundmin}.
+
+The identities
+\[
+ n^2(x-\lambda_s)=2AT-\frac{s-1}sT^2,\qquad
+ n^2(\lambda_{s+1}-x)=\frac{s}{s+1}(A-T)^2
+\]
+give $AT\ge K\omega_n/2$ and $(A-T)^2/4\ge K\omega_n/4$.
+Since $|R|\le n$, both $e-AT$ and $r^2/4-e-(A-T)^2/4$ are $O(n)$.
+Thus uniformly for large $n$
+\begin{equation}\label{eq:capacity}
+ e\ge K\omega_n/4,\qquad r^2/4-e\ge K\omega_n/8,\qquad r\le n .
+\end{equation}
+Each entry of $u$ is at least $n/(2(s+1))$ for large $n$.
+Consequently $Z_{d-3}\ge c n^{d-3}$ with $c=c(d)>0$,
+since $\binom{s-1}{d-3}/(s+1)^{d-3}$ has positive infimum
+for $s\ge d-1$. Use $Z_0=1$ if $d=3$.
+Fix an integer $\Lambda$ with $(\Lambda-1)c>C_d$.
+
+\smallskip\noindent\emph{A box of simultaneous clique counts.}
+We claim that $G_{\circ}$ of order $r$ and size $e$ realizes every integer
+vector with
+\begin{equation}\label{eq:boxH}
+ n\le c_3(G_{\circ})\le \Lambda n^2,\qquad
+ n\le c_j(G_{\circ})\le2n\quad(4\le j\le d).
+\end{equation}
+Process $j=d,\ldots,4$ in that order. Write the residual target
+in base $2^j$. A digit at position $i$ specifies that many disjoint
+complete $j$-partite graphs with $2^i$ vertices in each part.
+Each gives $2^{ij}$ cliques of order $j$ and no larger ones
+(cf.~\cite[Section 5]{Froh}). The geometric sum bounds the number
+of vertices used at step $j$ by $O_d(n^{1/j})$.
+Pieces already built at orders $i>j$ together contribute
+$O_d(\sum_{i>j}n^{j/i})=o(n)$ cliques of order $j$, also for $j=3$.
+Thus all residuals are nonnegative for sufficiently large $n$.
+These components use $v\le C_*n^{1/4}$ vertices and $f\le v^2$ edges,
+with $C_*=C_*(d)\ge1$. For $d=3$ take $v=f=0$.
+
+For the remaining triangle target $0\le q\le \Lambda n^2$, put
+\[
+ r_0=\floor{\sqrt e/2},\qquad
+ q=zr_0^2+yr_0+x_0,\quad 0\le x_0,y<r_0,\qquad w=z+2 .
+\]
+Reserve $w$ independent vertices. Split the other $r-v-w$ vertices
+as equally as possible into two independent sets and require a complete
+$r_0$ by $r_0$ rectangle between them. The $w$ vertices have
+neighbours only inside this rectangle. Give $z$ vertices all $2r_0$
+neighbours, one vertex $y$ on the left and $r_0$ on the right, and
+the last vertex $x_0$ on the left and one on the right.
+The incident edges number $p_{\rm inc}=2r_0 z+y+r_0+x_0+1\le2r_0 w$.
+Every triangle uses one of these vertices and an edge of the rectangle.
+This gives exactly $q$ triangles. The construction is tripartite,
+so it adds no $K_4$. Further cross edges outside the rectangle
+create no triangle. The earlier components stay disjoint inside $G_{\circ}$.
+
+\smallskip\noindent\emph{Capacity of the rectangle.}
+Set $K_0=C_*+9\Lambda+2$ and now fix $K=1024(K_0+1)^2$. Write $\rho=\sqrt e$
+and $a_0=v+w$. For large $n$, $r_0\ge\rho/3$ and
+\[
+ a_0\le C_*n^{1/4}+9\Lambda n^2/e+2\le K_0n^{2/3},
+ \qquad \rho\ge16(K_0+1)n^{2/3}.
+\]
+Hence $a_0\le\rho/16$, $r-a_0\ge2\rho-a_0\ge2r_0$ and
+$f+p_{\rm inc}+r_0^2\le a_0^2+\rho a_0+e/4\le e$.
+If $r\ge4\rho$ then $r-a_0\ge2\rho$. If $r<4\rho$, use
+$n^{2/3}\le\rho\le n$ and~\eqref{eq:capacity} to get
+\[
+ ra_0/2 \le 2\rho(C_*n^{1/4}+9\Lambda n^2/e+2)
+ \le (2C_*+18\Lambda+4)n^{4/3}\le K\omega_n/8\le r^2/4-e .
+\]
+In either case $e\le(r-a_0)^2/4$. We can therefore choose precisely
+$e-f-p_{\rm inc}$ cross edges including the forced rectangle.
+This proves~\eqref{eq:boxH}. Reusing the vertices of the bipartite
+graph for triangles keeps the additional vertex cost at $O(1+n^2/e)$.
+
+\smallskip\noindent\emph{Joining the intervals.}
+The coefficients $Z_0,\ldots,Z_{d-3}$ start at one and satisfy
+$(i+1)Z_{i+1}\le nZ_i$. Each coordinate range in~\eqref{eq:boxH}
+has length at least $n$. Subtract the minima. After the term of weight
+$Z_i$ the filled interval has length at least $nZ_i$, sufficient to
+bridge consecutive translates by $Z_{i+1}$. By~\eqref{eq:join}
+the resulting interval $[P_0,Q_0]$ starts at
+\[
+ P_0=J+n\sum_{j=3}^d Z_{d-j}=L_n^*(E)+O_d(s n^{d-2})
+\]
+and has length at least $(\Lambda n^2-n)Z_{d-3}>C_dn^{d-1}$.
+Since $P_0$ is attainable, $P_0\ge L_n^*(E)$, so $Q_0\ge B_{\rm low}$.
+Any integer from $P_0$ to $B_{\rm high}$ above $Q_0$ is on the path.
+If $P_0>B_{\rm high}$, the endpoint losses already bound the full
+number of holes. In all cases this number is at most
+$(P_0-L_n(E))+(U_n(E)-B_{\rm high})$.
+There are at most $1+n^2/(2s(s+1))$ rows for a given $s$.
+The first loss therefore costs
+$O_d(n^{d-2}(S^2+n^2\log(S+1)))=O_d(n^d\log n)$.
+Together with the excluded rows and~\eqref{eq:upperpath} this
+proves~\eqref{eq:holes}.
+\end{proof}
+
+For triangles restricted to $E\le n^2/4$ one gets the stronger
+$O(n^{7/2})$ total. Within the path range the lower baseline
+is zero except within $O(n)$ rows of the bipartite threshold,
+by $x_m\le2/9$ or $x_m-x\le2h/n$. The exceptions and rows outside
+the path range cost $O(n^3)$ altogether. For the other rows sum
+the upper loss $O(n^{3/2})$ in~\eqref{eq:upperpath}.
+
+\subsection{The second largest count in a row}\label{sec:runner}
+
+We determine the top gap in every partial row with at least $d-1$
+residual edges and enough vertices. Use the same two clique orders
+as in the endpoint construction. Write $B_j(x)=\binom xj$, with $B_j(x)=0$ for $0\le x<j$.
+
+\begin{proposition}[A gap at the top]\label{prop:runner}
+Let $d\ge3$, $\ell=d-1$, $\nu=d-2$, $E=B_2(a)+r$, $\ell\le r<a$
+and $n\ge a+2$. The two candidate deficits are
+\[
+ A=B_\nu(r-1),\qquad
+ D=\begin{cases}
+ B_\nu(a-2)-B_\nu(r),& r\le a-3,\\
+ B_{\nu-1}(a-3),& r=a-2,\\
+ A,& r=a-1 .
+ \end{cases}
+\]
+The two largest distinct elements of $S_n(E)$ are
+\begin{equation}\label{eq:runner}
+ U=B_{\ell+1}(a)+B_\ell(r),\qquad U-\Delta,\quad \Delta=\min(A,D).
+\end{equation}
+In particular, writing $\Delta=\Delta(a,r)$,
+\begin{equation}\label{eq:gapsum}
+ H_d(n)\ge T_d(n):=\sum_{a=\ell+1}^{n-2}\sum_{r=\ell}^{a-1}
+       (\Delta(a,r)-1)
+   =\kappa_d n^d+O_d(n^{d-1}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The colex graph $K_a$ with an extra vertex of degree $r$ attains $U$.
+Discard isolates in a competing graph. At least $a+1$ vertices
+remain. A vertex $v$ of minimum degree has degree $1\le t\le a-1$,
+since $2E<a(a+1)$. Removing it costs at most $B_\ell(t)$ cliques.
+We use discrete convexity of $B_\ell$, whose first difference is
+$B_{\ell-1}$. Thus $B_\ell(i)+B_\ell(m-i)$ is maximized at an endpoint
+on every integral subinterval of $[0,m]$.
+
+\smallskip\noindent\emph{Bounding the deficit below the maximum.}
+For $t<r$, colex on the remaining graph gives deficit at least
+\[
+ B_\ell(r)-B_\ell(t)-B_\ell(r-t)\ge B_\ell(r)-B_\ell(r-1)=A .
+\]
+For $t=r$, the remaining graph has $B_2(a)$ edges.
+On $a$ vertices it is complete and the original graph attains $U$.
+Otherwise it has no isolates since $t\ge2$, and minimum degree
+$1\le u\le a-2$ by the degree sum. A second deletion and colex
+give deficit at least
+$B_\ell(a-1)-B_\ell(u)-B_\ell(a-1-u)\ge B_\nu(a-2)\ge A$.
+
+If $r<t\le a-2$, we have $r\le a-3$. The remaining graph has
+$B_2(a-1)+(a-1+r-t)$ edges. Its colex bound gives deficit at least
+\[
+ B_\ell(a-1)+B_\ell(r)-B_\ell(t)-B_\ell(a-1+r-t)
+ \ge B_\nu(a-2)-B_\nu(r)=D ,
+\]
+using the endpoints $r+1,a-2$.
+
+Finally suppose $r<t=a-1$. There are exactly $a+1$ nonisolated
+vertices, since $(a+2)(a-1)>2E$. The unique nonneighbour $z$ of
+$v$ among the other vertices has degree $a-1$ by minimality.
+Deleting $v,z$ leaves the neighbourhood of $v$ with
+$E-2(a-1)=B_2(a-2)+(r-1)$ edges.
+Bound the cliques avoiding $v$ and those containing $v$ separately.
+Their sum is at most
+\[
+ B_{\ell+1}(a-1)+B_\ell(r)+B_\ell(a-2)+B_\nu(r-1).
+\]
+The deficit is at least $B_\nu(a-2)-B_\nu(r-1)$, which dominates $D$
+for $r\le a-3$ and equals $D$ for $r=a-2$.
+
+\smallskip\noindent\emph{Attainment.}
+Use $K_a$ with two nonadjacent extra vertices of degrees $r-1,1$
+to get $U-A$. For $r\le a-3$, use $K_{a-1}$ with two nonadjacent
+extra vertices of degrees $a-2,r+1$. This gives
+$B_{\ell+1}(a-1)+B_\ell(a-2)+B_\ell(r+1)=U-D$.
+For $r=a-2$, delete two disjoint edges from $K_{a+1}$.
+The colex maximum deletes two incident edges. By inclusion--exclusion
+the difference in surviving counts for $d\ge4$ is
+$B_{d-3}(a-2)-B_{d-4}(a-3)=B_{d-3}(a-3)$.
+For triangles the difference is one. For $r=a-1$ the first
+construction suffices. Pad with isolates. Both candidate deficits
+are positive, proving~\eqref{eq:runner}.
+
+\smallskip\noindent\emph{Summing the gaps.}
+Each selected row contributes at least $\Delta-1$ holes.
+For $\ell\le r\le a-3$ and fixed $\nu$, put
+$\phi(x)=\min(x^\nu,1-x^\nu)$. Uniformly in this range,
+\[
+ \Delta-1=\frac{a^\nu}{\nu!}\phi(r/a)+O_d(a^{\nu-1}).
+\]
+Expand the two binomial polynomials and use that the minimum is
+$1$-Lipschitz in the maximum norm. The terminal rows and the finitely
+many omitted endpoints cost $O_d(a^\nu)$ per block. The Lipschitz
+Riemann sum therefore gives the block contribution
+\[
+ \frac{a^{\nu+1}}{\nu!}\int_0^1\phi(x)\,dx+O_d(a^\nu),\qquad
+ \int_0^1\phi(x)\,dx=\frac{\nu}{\nu+1}(1-2^{-1/\nu}).
+\]
+The integral splits at $2^{-1/\nu}$. Summing powers of $a$ proves
+\eqref{eq:gapsum}.
+\end{proof}
+
+For $2r\le a-1$ the two disjoint sets of sizes $r$ and $r-1$
+fit in $a-2$ points, so $\Delta=A$.
+For $a=8,r=4,d=3$ and $n\ge10$, the two largest counts are $62,60$.
+The first candidate alone gives $59$ and misses the runner-up.
+In particular $\kappa_3=1/12$ and $\kappa_4=(2-\sqrt2)/24$.
+Equation~\eqref{eq:gapsum} evaluates just the top gaps in the specified
+rows. Additional holes may occur lower down.
+
+A useful finite consequence is
+$2(n-2d-2)^d\le 2^{d-1}d!\,[H_d(n)+n^2]$ for $n\ge2d+2$.
+Indeed pair each $\ell\le r\le R_a=\floor{(a-2)/2}$ with $a-1-r$.
+These rows are disjoint, and both gaps are at least $B_\nu(r-1)$
+by counting subsets of two disjoint sets of sizes $a-1-r,r-1$.
+Thus $H_d(n)+n^2\ge2\sum_{a=2\ell+2}^{n-2}B_\ell(R_a)$.
+For these $a$, $B_\ell(R_a)\ge(a-2\ell-1)^\ell/(2^\ell \ell!)$.
+Summing and bounding by the integral of $t^\ell$ proves the claim.
+
+\subsection{The contribution of the finite minimum}\label{sec:roundmin}
+
+The second term for the interval lengths can be obtained independently
+of exact realization in their interior. The following rounding argument
+is related to the multipartite constructions in Nikiforov~\cite[Section 3]{Nik}
+and Hou, Hu and Wang~\cite[Section 1]{HHW}. We include it to isolate
+precisely what is needed from the count of missing integers.
+
+\begin{proposition}[Sum of interval lengths]\label{prop:roundmin}
+Round the multipartite sizes at order $n$ by the rule of
+Section~\ref{sec:finite}. Denote by $a$ a largest of the first $s$
+rounded sizes, by $b$ the last size and by $u$ the other $s-1$ sizes.
+Put $R=e_2(u,a,b)-E$. For every fixed $d\ge3$, uniformly in $E$,
+\[
+ e_d(u,a,b)-R e_{d-2}(u)=L_n^*(E)+O_d(s n^{d-2}).
+\]
+Moreover,
+\begin{equation}\label{eq:finite2}
+ F_d(n)=v_dn^{d+2}-\frac{d-2}{2d!}n^{d+1}+O_d(n^d\log n).
+\end{equation}
+For $d=3$ the error in~\eqref{eq:finite2} improves to $O(n^3)$.
+\end{proposition}
+
+\begin{proof}
+For $x=2E/n^2$ choose $1\le s\le n-1$ with
+$1-1/s\le x\le 1-1/(s+1)$. Write $A,\ldots,A,T$ for the real part
+sizes giving $L_n^*(E)$, where $sA+T=n$ and $0\le T\le A$. The
+elementary symmetric polynomial $e_j$ in the part sizes counts
+$j$-cliques for integral sizes. At our real vector, $e_2=E$ and
+$e_d=L_n^*(E)$. We show uniformly that
+\[
+ 0\le L_n(E)-L_n^*(E)=O_d(s n^{d-2}).
+\]
+The lower bound follows by independent blow-up.
+
+Put $\tau=\ceil T$, $\delta=\tau-T$ and $D=\binom{s-1}{d-2}A^{d-2}$.
+Transfer mass $\delta$ from one large part to the last part.
+For two entries of fixed sum, the change in $e_j$ is the change
+in their product times $e_{j-2}$ of the remaining entries. Hence
+$e_2$ changes by $\delta(A-T-\delta)$, and $e_d$ changes by
+$D\delta(A-T-\delta)$.
+
+Adjust the first $s$ parts to the cumulative rounding targets. Match
+excesses to deficits relative to these targets.
+At most $s$ transfers suffice since each finishes at least one entry.
+Throughout, all first $s$ sizes lie within two units of $A$, so each
+transfer changes the product of its two entries by $O(1)$ and $e_d$
+by $O_d(n^{d-2})$. Write $E+R$ for the resulting edge count and
+$\Delta_i$ for the total changes from the original real sizes. Thus
+\[
+ e_d=L_n^*(E)+RD+O_d(s n^{d-2}),\qquad
+ R=\delta(A-T)-\tfrac12\sum_i\Delta_i^2 .
+\]
+The second identity follows by expanding $2e_2=n^2-\sum_i a_i^2$
+for sizes $a_i$. In particular $-O(s)\le R\le A$ since $|\Delta_i|\le2$.
+
+Changing the $s-1$ entries of $u$ one at a time from $A$ by $O(1)$
+gives $e_{d-2}(u)=D+O_d(s n^{d-3})$. Since $|R|\le n$, this proves
+the first assertion. It is an algebraic estimate even if $a\tau-R$ is
+outside the capacity of the last two parts.
+
+If $R\le0$, add $-R=O(s)$ missing edges arbitrarily at a cost of
+$O_d(s n^{d-2})$ cliques including the term $RD$. If $R>0$ then
+$\tau\ge1$ and $a=\ceil{A-\delta/s}\ge\floor A\ge R$. Delete $R$ edges
+between these two parts. Each clique contains at most one deleted edge,
+so the resulting count is exactly $e_d(u,a,\tau)-R e_{d-2}(u)$.
+
+Finally $s\le n^2/(n^2-2E)$, so summing the errors gives
+$O_d(n^d\log n)$. Insert this bound in~\eqref{eq:loss} and cancel
+$M_d(n)$ on both sides to obtain~\eqref{eq:finite2}.
+
+For triangles we can sharpen this estimate by one logarithm.
+Let $y_i=\alpha_i+\Delta_i$ be the rounded sizes, where $\alpha$
+is the vector of real sizes. At fixed total size $n$ we have
+$e_3=n e_2-n^3/3+\sum_i y_i^3/3$. Taylor expansion and $|\Delta_i|<1$
+give
+\[
+ e_3(y)-L_n^*(E)=nR-\delta(A^2-T^2)+O(n).
+\]
+Indeed the linear term in the sum of cubes divided by three is
+$\sum_i\alpha_i^2\Delta_i=\delta(T^2-A^2)$, and the second derivative
+along the segment is bounded by $2n$. If $R\le0$, adding $-R$ edges
+creates at most $-nR$ triangles. Otherwise deleting the specified
+$R$ edges destroys exactly $R(n-a-\tau)$ triangles. Since
+$a+\tau=A+T+O(1)$ and $R\le\delta(A-T)$, the remaining excess is
+$O(n)$ in this case too. Thus the total error from rounding is
+$O(n^3)$, proving the sharper bound.
+\end{proof}
+
+Combining~\eqref{eq:finite2} with $M_d=F_d-H_d$ exhibits the
+effect of the missing counts explicitly,
+\[
+ M_d(n)=v_dn^{d+2}-\frac{d-2}{2\,d!}n^{d+1}-H_d(n)
+ +\begin{cases}O(n^3),&d=3,\\ O_d(n^d\log n),&d\ge4.\end{cases}
+\]
+In particular a logarithm remains in this finer estimate for general
+$d$. It is absorbed in the error term of~\eqref{eq:second}.
+
+\section{A uniform triangle interval}\label{sec:triint}
+
+The triangle case admits smaller constants and no lower threshold
+on the order. The endpoint construction here uses four additional
+vertices. We retain the sharper upper-end estimate~\eqref{eq:upperpath}
+from the general construction when summing holes.
+
+\begin{theorem}\label{thm:triint}
+For $d=3$, $n\ge1$ and $0\le E\le\binom n2$,
+\begin{equation}\label{eq:three}
+ [L_n^*(E)+3n^2,\,U^*(E)-3n^2]\cap\Z\subseteq S_n(E).
+\end{equation}
+\end{theorem}
+
+The proof uses a separate four-vertex adjustment and is given in
+Part~II of the mathematical supplement. None of the preceding estimates
+depends on this refinement.
+
+\section{How much can a common neighbourhood vary?}\label{sec:components}
+
+Almost every graph, counted up to isomorphism, has a nonisomorphic mate with the same
+clique polynomial~\cite[Theorem~2]{MR}. Here each attainable pair
+has equal weight. For instance, an isolated vertex occurs in a proportion
+at most $n2^{1-n}$ of labelled graphs. Up to isomorphism the
+proportion is $g_{n-1}/g_n\sim n2^{1-n}$, where $g_n$ counts unlabelled
+graphs. Indeed, removing one isolate gives a bijection on isomorphism
+classes with all graphs of order $n-1$, and $g_n\sim 2^{\binom n2}/n!$
+by the enumeration estimate discussed by Cameron~\cite{Cam}. Yet
+almost every pair admits such a realization by Proposition~\ref{prop:blockloss} below with
+$Q=K_1$. Artes, Langamin and Calib-og~\cite[Definition~3.2 and
+Section~4(1)]{ALC} record common-neighbourhood sizes in a polynomial
+and propose studying independent common neighbourhoods. We vary
+the size through a whole interval while preserving every clique count.
+
+\begin{proposition}\label{prop:blockloss}
+Write $P_d(G)=(e(G),c_d(G))$ and let $\mathcal P_d(n)$ be its range
+on graphs of order $n$. For a graph $Q$ of order $b\le n$, let
+$\mathcal P_d^Q(n)$ be the range on $Q\sqcup A$ with $|A|=n-b$.
+For $d\ge3$,
+\[
+ \mathcal P_d^Q(n)=P_d(Q)+\mathcal P_d(n-b),\qquad
+ |\mathcal P_d^Q(n)|=M_d(n-b).
+\]
+For fixed $d\ge3$ and any sequence of blocks with $1\le b=o(n)$,
+\[
+ \frac{|\mathcal P_d^Q(n)|}{M_d(n)}\longrightarrow1,\qquad
+ \frac{M_d(n)-|\mathcal P_d^Q(n)|}{b\,n^{d+1}}
+       \longrightarrow(d+2)v_d .
+\]
+\end{proposition}
+
+\begin{proof}
+Positive-order clique counts add under disjoint union
+\cite[Theorem 2.3(a)]{HL}, and translation is injective.
+Set $\xi=d+2$, $m=n-b$, $x=m/n$ and write
+$M_d(n)=v_dn^\xi+e_n n^{\xi-1}$.
+By Theorem~\ref{thm:second}, $e_n\to-(d-2)/(2\,d!)$.
+The share follows already from~\eqref{eq:clique-count} and $x\to1$.
+The normalized loss is
+\[
+ v_d\sum_{i=0}^{\xi-1}x^i+\frac{e_n-e_m x^{\xi-1}}{b}.
+\]
+The second term tends to zero even for bounded $b\ge1$.
+\end{proof}
+
+For a nonempty clique $U$ of $G$, write $C_G(U)$ for the set of vertices
+adjacent to every member of $U$. For integers $r\ge1$ and $T\ge0$, let
+$\mathcal W_d(n;r,T)$ consist of those pairs in $\mathcal P_d(n)$ for
+which there are graphs $G_0,\ldots,G_T$ of order $n$ satisfying all of
+the following conditions:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item All $G_t$ realize the pair and have the same number of $j$-cliques
+for every $j\ge1$.
+\item In $G_t$ there is an $r$-clique $U_t$ for which $C_{G_t}(U_t)$
+is independent and has exactly $t$ vertices.
+\item The graphs are pairwise nonisomorphic even after the marks are forgotten.
+\end{itemize}
+The full vector of clique counts may depend on the pair.
+
+\begin{theorem}[Range of independent common neighbourhoods]\label{thm:window}
+Fix $d\ge3$. For integer sequences $r=r(n)\ge1$ and $T=T(n)\ge0$,
+\[
+ \frac{|\mathcal W_d(n;r,T)|}{M_d(n)}\longrightarrow1
+ \quad\Longleftrightarrow\quad r+T=o(n).
+\]
+In fact, if $c=r+T+3\le n$, then
+$|\mathcal W_d(n;r,T)|\ge M_d(n-c)$.
+Here $M_d(0)=1$, since the empty graph realizes just $(0,0)$.
+
+For fixed integers $r\ge1$ and $T\ge0$, the least order at which
+the class is nonempty is $c_*=r+T+\delta$,
+where
+\[
+\begin{array}{c|rrrrrr}
+ T &0&1&2&3&4&\ge5\\ \hline
+ \delta\ (r=1)&0&2&2&1&1&0\\
+ \delta\ (r\ge2)&0&2&1&1&0&0
+\end{array}
+\]
+For every $n\ge c_*$ we have
+$|\mathcal W_d(n;r,T)|\ge M_d(n-c_*)$.
+If $\delta=0$, the class at $n=r+T$ consists of a single pair.
+\end{theorem}
+
+\begin{proof}[Proof of the limit and the bound with $c=r+T+3$]
+\emph{Construction.}
+Let $F_t$ have two components. One is a star with $t$ leaves, allowing
+an isolated centre for $t=0$. The other is a triangle with $T-t$ leaves
+attached to one vertex. Form $B_t$ by adding a clique $J$ of order
+$r-1$ and joining it to every vertex of $F_t$. Mark $J$ together with
+the star centre. Its common neighbours are precisely the $t$ leaves
+of that star.
+
+The graph $F_t$ has $T+4$ vertices, $T+3$ edges, one triangle and
+no larger clique. Including the empty clique, the clique polynomial is
+\[
+ P_{B_t}(z)=(1+z)^{r-1}\bigl(1+(T+4)z+(T+3)z^2+z^3\bigr),
+\]
+since a clique chooses an arbitrary subset of $J$ and a clique in
+$F_t$. The universal vertices of $B_t$ are exactly $J$. After deleting
+them, the unique component without a triangle has order $t+1$.
+Thus the unmarked graph determines $t$, including when $J$ is empty.
+
+For each pair on $n-c$ vertices fix one realizing graph $A$. Take
+$G_t=B_t\sqcup A$ for every $t$. Adding the same graph $A$ preserves
+nonisomorphism by cancellation of the multiset of connected components.
+The pair contributed by $B_t$ is constant, so translation is injective.
+This proves the finite bound. If $r+T=o(n)$,
+the leading term in~\eqref{eq:clique-count} gives the required proportion.
+
+\emph{Necessity.}
+The case $r+T>n$ gives an empty class. Otherwise suppose first that
+$r\ge\varepsilon n$ on a subsequence, for fixed $0<\varepsilon<1$.
+Take $m=\floor{\varepsilon n/2}$. Arbitrary graphs on $m$ vertices
+padded with isolates give $M_d(m)$ pairs with too few edges to contain
+an $r$-clique. Their proportion tends to $(\varepsilon/2)^{d+2}>0$.
+
+If $T\ge\varepsilon n$ on a subsequence, every eligible pair has at most
+$\binom n2-\binom T2$ edges, by independence at $t=T$.
+Put $\eta=\varepsilon^2/4$ and $m=\floor{\eta n}$.
+The disjoint union of $K_{n-m}$ with any graph on $m$ vertices has
+more edges than this for large $n$, since $(1-\eta)^2>1-\varepsilon^2$.
+These $M_d(m)$ excluded pairs have limiting proportion $\eta^{d+2}>0$.
+Both proportions follow from~\eqref{eq:clique-count}.
+If $r+T$ fails to be $o(n)$, at least one of the obstructions occurs
+on an infinite subsequence.
+\end{proof}
+
+For $r=2$ and $T=4$ the five blocks have nine vertices, 15 edges,
+eight triangles, one four-clique and no larger cliques. The marked
+edge lies in exactly $t$ triangles. This illustrates the uniform construction.
+
+\begin{proof}[Proof of the minimum order and the bound with $c_*$]
+\emph{Minimum order for $T\ge5$.}
+We prove the stronger finite bound in Theorem~\ref{thm:window}.
+Replace the graphs $F_t$ by the following triangle-free graphs, each
+with $T+1$ vertices and $T$ edges.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item For $t=0$ take a five-cycle, add $T-5$ leaves at one vertex,
+and add an isolated vertex. Mark the isolate.
+\item For $t=1$ use a four-cycle with $T-4$ leaves at one vertex
+and an isolate. Mark one of the leaves.
+\item For $2\le t\le T$ attach $t-1$ leaves to one endpoint of a
+path of length $T-t+1$. Mark that endpoint.
+\end{itemize}
+The mark has degree $t$ and its neighbours are independent.
+The first two graphs have an isolate and respective maximum degrees
+$T-3$ and $T-2$. All remaining graphs have no isolate and maximum
+degree $t$. Thus the degree multisets distinguish the graphs.
+
+Join each graph to $K_{r-1}$. The resulting blocks have order $r+T$
+and common clique polynomial
+\[
+  (1+z)^{r-1}\bigl(1+(T+1)z+Tz^2\bigr).
+\]
+Here we use the join and disjoint union identities of
+Hoede and Li~\cite[Theorem~2.3]{HL}. The new universal vertices
+add the same degrees to every multiset and shift each old degree
+by $r-1$. Adjoining the same free graph preserves the distinction by
+multiset cancellation, even if an old vertex is universal.
+The translation argument gives $|\mathcal W_d(n;r,T)|\ge M_d(n-r-T)$
+for every $n\ge r+T$.
+
+For $T\ge5$ this is optimal. The mark and its common neighbours
+already require $r+T$ vertices in $G_T$. At equality $G_T$ is
+the join of $K_r$ and an independent set of order $T$, so only
+one pair is possible. For $T=0$ the same conclusion follows
+from $K_r$ itself, with the same translation argument for $n>r$.
+
+For $1\le T\le4$, Part~III of the supplement gives the six
+families of marked graphs that attain the orders in the table.
+Joining each family to a fixed clique and adjoining a free graph
+gives the bound for $n\ge c_*$. Part~III also rules out all
+smaller orders. Whenever $\delta=0$, the preceding description
+of $G_T$ gives the singleton assertion.
+\end{proof}
+
+The exact size of the class remains open in general above the threshold.
+
+\section{Formal verification and open questions}\label{sec:scope}
+
+\paragraph{Scope of the formal proofs.}
+For each fixed $d\ge3$, the Lean formalization identifies the
+limiting region of edge and clique densities and proves the area
+formula in Theorem~\ref{thm:clique}. It also proves the two-term
+estimate~\eqref{eq:second} for the number of distinct pairs on ordinary
+simple graphs, with leading coefficient
+$\operatorname{area}(\Omega_d)/(2\,d!)$. The proof covers all edge
+densities. It uses the weighted bound in
+Proposition~\ref{prop:weighted}. For related work on the graphon
+form of the Moon--Moser recurrence, see Kim~\cite[Lemmas 2.2--2.3]{Kim}.
+
+The formal proof of Proposition~\ref{prop:blockloss} allows an
+arbitrary prescribed graph. Lean also verifies both directions of
+Theorem~\ref{thm:window}, including the minimum order, both finite lower bounds and the singleton assertion. It
+distinguishes unmarked realizations by counting vertices with each
+degree and number of incident triangles. The finite computations in
+the supplement check examples of this construction.
+
+For general connected families the formalization gives exact realization
+at any fixed positive interior margin. The quantitative rounding
+argument in Lemma~\ref{lem:round} and the resulting rate in
+Theorem~\ref{thm:main} are proved in the text. The supplement contains the remaining mathematical proofs,
+the precise Lean statements and a description of their verification.
+
+\paragraph{Open questions.}
+What is the order of $H_d(n)$ between the bounds in~\eqref{eq:holes}?
+How many missing values occur deeper in a row than the gap closest
+to its maximum? Sharper estimates for $H_d(n)$ and for the displacement
+of the minimum would refine~\eqref{eq:second}. Beyond cliques, what
+margin suffices for several simultaneous counts? Which projections
+onto disconnected induced counts admit a sufficient integral completion
+condition? An interior point of a projection may lack an interior lift.
+
+\paragraph{Use of AI.}
+OpenAI Codex assisted with mathematical arguments, the search for
+finite examples, Lean proofs, computational checks and drafting.
+Anthropic Claude assisted with critical reading and independent
+checks of the computations. It proposed the sharp order for
+$T\ge5$. The supplement distinguishes the results
+verified in Lean from the arguments in the paper.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2.25pt}
+\setlength{\parskip}{0.25pt}
+\setlength{\baselineskip}{13pt}
+
+\bibitem{Adamchik}
+V.~S.~Adamchik. Multiple gamma function and its application to computation
+of series. \href{https://arxiv.org/abs/math/0308074}{arXiv:math/0308074}, 2003.
+
+\bibitem{ALC}
+R.~G.~Artes, Jr., M.~A.~Langamin and A.~B.~Calib-og.
+Clique common neighborhood polynomial of graphs.
+\emph{Adv. Appl. Discrete Math.} \textbf{35} (2022), 77--85.
+\href{https://doi.org/10.17654/0974165822053}{doi:10.17654/0974165822053}.
+
+\bibitem{BR}
+G.~Blekherman and A.~Raymond.
+The lower boundary of the $\{K_2,K_p,K_q\}$-profile.
+\href{https://arxiv.org/abs/2611.16140}{arXiv:2611.16140}, 2026.
+
+\bibitem{Cam}
+P.~J.~Cameron. Automorphisms of graphs. In L.~W.~Beineke and
+R.~J.~Wilson (eds.), \emph{Topics in Algebraic Graph Theory},
+Cambridge University Press, 2004, 137--155.
+\href{https://doi.org/10.1017/CBO9780511529993.008}{doi:10.1017/CBO9780511529993.008}.
+See also the \href{https://vlsicad.eecs.umich.edu/BK/SAUCY/papers/Cameron2001.pdf#page=5}{author's draft},
+p.~5, Theorem~3.1 and the discussion following it.
+
+\bibitem{CT}
+G.~Chauvet and Y.~Till\'e.
+A fast algorithm for balanced sampling.
+\emph{Computational Statistics} \textbf{21} (2006), 53--62.
+\href{https://doi.org/10.1007/s00180-006-0250-2}{doi:10.1007/s00180-006-0250-2}.
+
+\bibitem{DT}
+J.-C.~Deville and Y.~Till\'e.
+Efficient balanced sampling: The cube method.
+\emph{Biometrika} \textbf{91} (2004), 893--912.
+\href{https://doi.org/10.1093/biomet/91.4.893}{doi:10.1093/biomet/91.4.893}.
+
+\bibitem{EN}
+A.~Engstr\"om and P.~Nor\'en.
+Polytopes from subgraph statistics.
+\href{https://arxiv.org/abs/1011.3552}{arXiv:1011.3552}, 2010.
+
+\bibitem{ELS}
+P.~Erd\H{o}s, L.~Lov\'asz and J.~Spencer.
+\href{https://www.renyi.hu/~p_erdos/1979-24.pdf}{Strong independence of graphcopy functions}.
+In \emph{Graph Theory and Related Topics}, Academic Press, 1979, 165--172.
+
+\bibitem{FRZ}
+S.~E.~Fienberg, A.~Rinaldo and Y.~Zhou.
+On the geometry of discrete exponential families with application to exponential random graph models.
+\href{https://arxiv.org/abs/0901.0026}{arXiv:0901.0026}, 2008.
+Journal version by A.~Rinaldo, S.~E.~Fienberg and Y.~Zhou,
+\emph{Electronic Journal of Statistics} \textbf{3} (2009), 446--484.
+\href{https://doi.org/10.1214/08-EJS350}{doi:10.1214/08-EJS350}.
+
+\bibitem{Froh}
+A.~Frohmader. How to construct a flag complex with a given face vector.
+\href{https://arxiv.org/abs/1112.6061}{arXiv:1112.6061}, 2011.
+
+\bibitem{FM}
+Z.~F\"uredi and Z.~Maleki. The minimum number of triangular edges and a
+symmetrization method for multiple graphs.
+\emph{Combinatorics, Probability and Computing} \textbf{26} (2017),
+525--535. \href{https://doi.org/10.1017/S0963548316000407}{doi:10.1017/S0963548316000407}.
+\href{https://arxiv.org/abs/1411.0771}{Preprint}.
+
+\bibitem{HN}
+H.~Hatami and S.~Norin. On the boundary of the region defined by
+homomorphism densities. \emph{Journal of Combinatorics} \textbf{10} (2019), 203--219.
+\href{https://doi.org/10.4310/JOC.2019.v10.n2.a1}{doi:10.4310/JOC.2019.v10.n2.a1}.
+
+\bibitem{HL}
+C.~Hoede and X.~Li. Clique polynomials and independent set polynomials of graphs.
+\emph{Discrete Mathematics} \textbf{125} (1994), 219--228.
+
+\bibitem{HHW}
+J.~Hou, C.~Hu and H.~Wang.
+A proof of the Lov\'asz--Simonovits conjecture.
+\href{https://arxiv.org/abs/2612.39264v1}{arXiv:2612.39264v1}, 2026.
+
+\bibitem{Katona}
+G.~Katona. A theorem of finite sets.
+In \emph{Theory of Graphs}, Academic Press, 1968, 187--207.
+
+\bibitem{KKRW}
+R.~Kenyon, D.~Kr\'al', C.~Radin and P.~Winkler.
+Permutations with fixed pattern densities.
+\emph{Random Structures \& Algorithms} \textbf{56} (2020), 220--250.
+\href{https://doi.org/10.1002/rsa.20882}{doi:10.1002/rsa.20882}.
+Numbering follows \href{https://arxiv.org/pdf/1506.02340v2}{arXiv:1506.02340v2}.
+
+\bibitem{Kim}
+T.~Kim. Goodman-type lower bounds for graph homomorphism densities.
+\href{https://arxiv.org/abs/2611.17885}{arXiv:2611.17885}, 2026.
+\href{https://github.com/mekty2012/GoodmanTypeBound}{Lean development}.
+
+\bibitem{KP}
+T.~Kittipassorn and K.~Popielarz.
+How many triangles can a graph have?
+\emph{Bulletin of the Australian Mathematical Society} \textbf{111}
+(2025), 405--415.
+\href{https://doi.org/10.1017/S0004972724000972}{doi:10.1017/S0004972724000972}.
+
+\bibitem{Kruskal}
+J.~B.~Kruskal. The number of simplices in a complex.
+In \emph{Mathematical Optimization Techniques}, University of California Press,
+1963, 251--278.
+
+\pagebreak
+\bibitem{LLZ}
+H.~Li, H.~Liu and Y.~Zhang. A higher-order clique density theorem.
+\href{https://arxiv.org/abs/2607.06545}{arXiv:2607.06545}, 2026.
+
+\bibitem{LMR}
+X.~Liu, D.~Mubayi and C.~Reiher.
+The feasible region of induced graphs.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{158}
+(2023), 105--135.
+\href{https://arxiv.org/abs/2106.16203v2}{arXiv:2106.16203v2}.
+
+\bibitem{LPS}
+H.~Liu, O.~Pikhurko and K.~Staden.
+The exact minimum number of triangles in graphs with given order and size.
+\emph{Forum of Mathematics, Pi} \textbf{8} (2020), e8.
+\href{https://doi.org/10.1017/fmp.2020.7}{doi:10.1017/fmp.2020.7}.
+
+\bibitem{MWZ}
+J.~Ma, T.~Wang and T.~Zhu. On clique-to-clique densities.
+\href{https://arxiv.org/abs/2606.31967}{arXiv:2606.31967}, 2026.
+
+\bibitem{MR}
+J.~A.~Makowsky and V.~Rakita. On weakly distinguishing graph polynomials.
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{21} (2019), no.~1, article~4.
+\href{https://doi.org/10.23638/DMTCS-21-1-4}{doi:10.23638/DMTCS-21-1-4}.
+
+\bibitem{Meyerowitz}
+A.~Meyerowitz. Answer to \emph{Is it possible to have $t$ triangles in some
+graph on $n$ vertices?} MathOverflow, 26 September 2012.
+\href{https://mathoverflow.net/a/108136}{Answer 108136}.
+
+\bibitem{MM}
+J.~W.~Moon and L.~Moser. On a problem of Tur\'an.
+\emph{Publ. Math. Inst. Hungarian Acad. Sci.} \textbf{7} (1962), 283--286.
+
+\bibitem{NPS}
+H.~Naves, O.~Pikhurko and A.~Scott.
+How unproportional must a graph be?
+\emph{European Journal of Combinatorics} \textbf{73} (2018), 138--152.
+\href{https://arxiv.org/abs/1404.1206}{arXiv:1404.1206}.
+
+\bibitem{Nik}
+V.~Nikiforov. The number of cliques in graphs of given order and size.
+\emph{Transactions of the American Mathematical Society}
+\textbf{363} (2011), 1599--1618.
+\href{https://doi.org/10.1090/S0002-9947-2010-05189-X}{doi:10.1090/S0002-9947-2010-05189-X}.
+Numbering follows \href{https://arxiv.org/pdf/0710.2305v2}{arXiv:0710.2305v2}.
+
+\bibitem{Raz}
+A.~A.~Razborov. On the minimal density of triangles in graphs.
+\emph{Combinatorics, Probability and Computing} \textbf{17} (2008), 603--618.
+
+\bibitem{Reiher}
+C.~Reiher. The clique density theorem.
+\emph{Annals of Mathematics} \textbf{184} (2016), 683--707.
+\href{https://doi.org/10.4007/annals.2016.184.3.1}{doi:10.4007/annals.2016.184.3.1}.
+
+\bibitem{SSZ}
+A.~Sah, M.~Sawhney and D.~G.~Zhu.
+Local limit theorem for joint subgraph counts.
+\href{https://arxiv.org/abs/2412.09535}{arXiv:2412.09535}, 2024.
+
+\bibitem{Schein}
+H.~Schein.
+Exact realization of edge and induced three-vertex subgraph counts.
+\href{https://arxiv.org/abs/2610.30166v2}{arXiv:2610.30166v2}, 2026.
+
+\bibitem{Zheng}
+Y.~Zheng.
+Leading constants for the number of distinct subsequence decks.
+Zenodo preprint, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25117946}{doi:10.5281/zenodo.25117946}.
+\end{thebibliography}
+\end{document}
