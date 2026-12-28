@@ -1,0 +1,3 @@
+Article.minimumOrder
+Article.reservation
+Article.single

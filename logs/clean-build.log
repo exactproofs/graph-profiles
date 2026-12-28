@@ -1,0 +1,206 @@
+Lean (version 4.14.0, x86_64-apple-darwin22.6.0, commit 410fab728470, Release)
+1/184 Algebra
+2/184 Ray
+3/184 RowArithmetic
+4/184 Shift
+5/184 Statements
+6/184 Scope
+7/184 GraphCounts
+8/184 Fans
+9/184 Edit
+10/184 Four
+11/184 Connect
+12/184 BProfiles
+13/184 QBase
+14/184 BLink
+15/184 QChord
+16/184 WeightedCliques
+17/184 FiniteGaps
+18/184 AllRows
+19/184 QCurve
+20/184 QCost
+21/184 DSmooth
+22/184 DCurve
+23/184 QMom
+24/184 BSmall
+25/184 DSec
+26/184 QPack
+27/184 DGlobal
+28/184 QKnot
+29/184 QSum
+30/184 QComplete
+31/184 QSec
+32/184 QEnds
+33/184 QRay
+34/184 QForm
+35/184 QGlobal
+36/184 Repair
+37/184 QZeta
+38/184 QLine
+39/184 Tile
+40/184 Fit
+41/184 QTail
+42/184 WIso
+43/184 Budget
+44/184 Higher
+45/184 Strips
+46/184 Ends
+47/184 WCone
+48/184 Rounding
+49/184 NoLog
+50/184 Cubes
+51/184 Parts
+52/184 Rate
+53/184 WBlock
+54/184 Extremes
+55/184 Delete
+56/184 LowerB
+57/184 LeafDegrees
+58/184 Scaled
+59/184 Weights
+60/184 Sectors
+61/184 WObstruction
+62/184 Bridge
+63/184 SharpFamily
+64/184 Counting
+65/184 Stages
+66/184 Knot
+67/184 WLimit
+68/184 Floor
+69/184 Schedule
+70/184 Width
+71/184 Motion
+72/184 Goodman
+73/184 EditCore
+74/184 Triangle
+75/184 Sizes
+76/184 Checks
+77/184 Place
+78/184 ScalarBounds
+79/184 Peak
+80/184 Batch
+81/184 Ground
+82/184 Audit
+83/184 Marker
+84/184 ProfileRegion
+85/184 LowEnd
+86/184 Short
+87/184 ProfileBridge
+88/184 OrdinaryCounts
+89/184 DRound
+90/184 Result
+91/184 RegionBridge
+92/184 TStack
+93/184 DSpot
+94/184 ProfileChecks
+95/184 TTower
+96/184 Band
+97/184 TBatch
+98/184 TSize
+99/184 TMotion
+100/184 Interior
+101/184 Thin
+102/184 TPlace
+103/184 NoFactor
+104/184 Checks34
+105/184 TPeak
+106/184 TGround
+107/184 Comparison
+108/184 Sharper
+109/184 Index
+110/184 Source
+111/184 TLow
+112/184 Positive
+113/184 Blow
+114/184 AuditNext
+115/184 Multipart
+116/184 Transfer
+117/184 Envelope
+118/184 Anchor
+119/184 Remainder
+120/184 Near
+121/184 Triangles
+122/184 Minimum
+123/184 Roof
+124/184 Dilation
+125/184 DRoof
+126/184 Density
+127/184 Lengths
+128/184 Grid
+129/184 Polynomial
+130/184 Volume
+131/184 DPoly
+132/184 SecondTerm
+133/184 ExamplesTri
+134/184 QLift
+135/184 AuditTri
+136/184 QHarm
+137/184 QRoof
+138/184 QFlat
+139/184 QSpot
+140/184 QMove
+141/184 QBalance
+142/184 DFit
+143/184 DRows
+144/184 QFit
+145/184 QRow
+146/184 QHoles
+147/184 DHull
+148/184 DReal
+149/184 QGrid
+150/184 DHoles
+151/184 QCoeff
+152/184 DResult
+153/184 QTri
+154/184 QPoly
+155/184 QResult
+156/184 DExtra
+157/184 QReal
+158/184 QStatements
+159/184 DAudit
+160/184 QCheck
+161/184 QAudit
+162/184 AreaCounts
+163/184 PaperTargets
+164/184 CountBridge
+165/184 BLimit
+166/184 FiniteTargets
+167/184 OrderTargets
+168/184 BResult
+169/184 Window17
+170/184 PaperBridge
+171/184 StatementsAudit
+172/184 SharpWindow
+173/184 FiniteBridge
+174/184 Seeds
+175/184 ListModels
+176/184 AtCapacity
+177/184 AlmostFull
+178/184 ThreeOutside
+179/184 SeedCases
+180/184 Tiny4
+181/184 Reservation
+182/184 Tiny5
+183/184 OrderBridge
+184/184 Claims
+PASS 184 modules, 1016 axiom queries, 774.0 seconds
+real 774.50
+user 1620.20
+sys 198.41
+          4669849600  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            50370191  page reclaims
+              337020  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                8797  voluntary context switches
+              949266  involuntary context switches
+          3246853432  instructions retired
+          3689679473  cycles elapsed
+            14520320  peak memory footprint

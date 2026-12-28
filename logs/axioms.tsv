@@ -1,0 +1,1017 @@
+module	declaration	axioms
+AllRows	GP.Gaps.finiteAll	Classical.choice, Quot.sound, propext
+AllRows	GP.Gaps.prefix_bound	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.area_count	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.coefficient_eq	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.exponent_large	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.fourth	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.leading_limit	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.pairs	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.rate_small	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.second_limit	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.third	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.v3_eq	Classical.choice, Quot.sound, propext
+AreaCounts	GP.Joint.v4_eq	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.A34	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.Change.effect	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.Change.gain	propext
+Audit	GP.Digits.Change.keep	propext
+Audit	GP.Digits.Change.le	-
+Audit	GP.Digits.Change.ne	-
+Audit	GP.Digits.Change.onSub	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.Change.replace	-
+Audit	GP.Digits.Fans.build	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.Fit.reduce	propext
+Audit	GP.Digits.adjust	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.allSame	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.allTargets	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.allowedCut	-
+Audit	GP.Digits.allowedPut	-
+Audit	GP.Digits.applyRate	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.baseEffect	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.batch	Quot.sound, propext
+Audit	GP.Digits.binDiff	Quot.sound, propext
+Audit	GP.Digits.binThree	Quot.sound, propext
+Audit	GP.Digits.budget	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.canSelect	Quot.sound, propext
+Audit	GP.Digits.cancelPos	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.catTotal	Quot.sound, propext
+Audit	GP.Digits.cauchy	Quot.sound, propext
+Audit	GP.Digits.charge	Quot.sound, propext
+Audit	GP.Digits.clearPart	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.cliqueCnt	Quot.sound, propext
+Audit	GP.Digits.cliqueEnd	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.closeSquare	Quot.sound, propext
+Audit	GP.Digits.colCount	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.colLength	propext
+Audit	GP.Digits.colSmall	Quot.sound, propext
+Audit	GP.Digits.commonLeft	propext
+Audit	GP.Digits.commonRight	propext
+Audit	GP.Digits.connect	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.core650	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.coreRange	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.coreSchedule	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.costStrip	Quot.sound, propext
+Audit	GP.Digits.crossBig	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.crossSmall	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.cubeBalance	Quot.sound, propext
+Audit	GP.Digits.cubeShift	Quot.sound, propext
+Audit	GP.Digits.cutEdge	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.cutFraction	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.cutGoodman	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.cutSorted	Quot.sound, propext
+Audit	GP.Digits.defFilter	Quot.sound, propext
+Audit	GP.Digits.defStep	Quot.sound, propext
+Audit	GP.Digits.deletePrice	Quot.sound, propext
+Audit	GP.Digits.denseCost	Quot.sound, propext
+Audit	GP.Digits.denseExample	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.denseMax	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.densityWidth	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.descMem	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.descSplit	propext
+Audit	GP.Digits.digitsPair	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.discardedA	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.distinctDesc	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.down	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.elemPerm	Quot.sound, propext
+Audit	GP.Digits.expand	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.fanBlock	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.fanStep	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.finish	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.first	-
+Audit	GP.Digits.forLarge	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.fromRowInputs	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.fromStrips	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.getSpace	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.goodScale	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.holesRate	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.independentOfZero	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.inequality	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.innerA	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.innerEdges	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.interior	Quot.sound, propext
+Audit	GP.Digits.knotExample	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.largeBox	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.largest	Quot.sound, propext
+Audit	GP.Digits.layout	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.leftComparison	Quot.sound, propext
+Audit	GP.Digits.leftFree	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.localFour	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.logTiny	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.lowOfRound	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.lowOrders	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.lowerEnd	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.matchLabels	Quot.sound, propext
+Audit	GP.Digits.missingFromRows	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.moments	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.move	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.narrow	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.nearTangent	Quot.sound, propext
+Audit	GP.Digits.newton	Quot.sound, propext
+Audit	GP.Digits.noLog	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.oneStrip	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.orderPower	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.orderRoot	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.ordered	Quot.sound, propext
+Audit	GP.Digits.outskirts	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.overhead	Quot.sound, propext
+Audit	GP.Digits.pairsRate	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.partsId	Quot.sound, propext
+Audit	GP.Digits.place	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.powerCut	Quot.sound, propext
+Audit	GP.Digits.prune	Quot.sound, propext
+Audit	GP.Digits.putEdge	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.reach	Quot.sound, propext
+Audit	GP.Digits.reduce26	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.repTotal	propext
+Audit	GP.Digits.retained	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.rightComparison	Quot.sound, propext
+Audit	GP.Digits.rightFree	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.rootBounds	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.rootExists	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.rootSpec	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.roundCube	Quot.sound, propext
+Audit	GP.Digits.roundEdges	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.roundExact	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.roundMake	propext
+Audit	GP.Digits.roundMax	Quot.sound, propext
+Audit	GP.Digits.roundSq	Quot.sound, propext
+Audit	GP.Digits.roundSum	Quot.sound, propext
+Audit	GP.Digits.roundedCore	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.roundedWitness	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.saturated	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.scheduleFromOrder	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.sector	Quot.sound, propext
+Audit	GP.Digits.segMem	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.select	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.sides	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.sizeFacts	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.sparseCost	Quot.sound, propext
+Audit	GP.Digits.sparseEnd	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.sparseExample	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.sqCap	propext
+Audit	GP.Digits.sqShift	Quot.sound, propext
+Audit	GP.Digits.sqrtExists	Quot.sound, propext
+Audit	GP.Digits.squareAM	Quot.sound, propext
+Audit	GP.Digits.squareLoss	Quot.sound, propext
+Audit	GP.Digits.squared	Quot.sound, propext
+Audit	GP.Digits.squares	Quot.sound, propext
+Audit	GP.Digits.subCount	propext
+Audit	GP.Digits.tangent	Quot.sound, propext
+Audit	GP.Digits.tile	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.tol	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.topCount	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.triangleB	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.triangleInterval	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.trim	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.twoTermsFromRows	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.uniformInner	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.unionUniform	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.upperA	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.upperEnd	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.weightData	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.weightPower	Quot.sound, propext
+Audit	GP.Digits.weightStep	Quot.sound, propext
+Audit	GP.Digits.whole	Classical.choice, Quot.sound, propext
+Audit	GP.Digits.witnessEdge	Classical.choice, Quot.sound, propext
+Audit	RowBounds.Digits.balanced	Quot.sound, propext
+Audit	RowBounds.Digits.bridge	Quot.sound, propext
+Audit	RowBounds.Digits.digits	Quot.sound, propext
+Audit	RowBounds.Digits.exact_tile	Quot.sound, propext
+Audit	RowBounds.Digits.fails649	-
+Audit	RowBounds.Digits.fill	Classical.choice, Quot.sound, propext
+Audit	RowBounds.Digits.four	Quot.sound, propext
+Audit	RowBounds.Digits.four_count	Quot.sound, propext
+Audit	RowBounds.Digits.helper_bound	Quot.sound, propext
+Audit	RowBounds.Digits.no_four	Quot.sound, propext
+Audit	RowBounds.Digits.overlap	Classical.choice, Quot.sound, propext
+Audit	RowBounds.Digits.rectangle	Quot.sound, propext
+Audit	RowBounds.Digits.room	Quot.sound, propext
+Audit	RowBounds.Digits.spoke_bound	Quot.sound, propext
+Audit	RowBounds.Digits.threshold	Classical.choice, Quot.sound, propext
+Audit	RowBounds.Digits.tile_cost	Quot.sound, propext
+Audit	RowBounds.Digits.uniform	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.apart	propext
+AuditNext	GP.Digits.Next.Layout.budgetEq	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.charge	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.clear	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.concreteExists	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.core	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.crossBlock	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.digitOK	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.effect	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.enough	propext
+AuditNext	GP.Digits.Next.Layout.equalBase	propext
+AuditNext	GP.Digits.Next.Layout.firstSub	propext
+AuditNext	GP.Digits.Next.Layout.fixCost	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.increase	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.initialBound	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.keepCut	-
+AuditNext	GP.Digits.Next.Layout.keepPut	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.maximum	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.minimum	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.ndq	-
+AuditNext	GP.Digits.Next.Layout.noBase	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.origin	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.palette	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.pathOf	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.plant	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.reduce	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.regular	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.roomOK	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.space	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.step	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.subLe	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.subPre	-
+AuditNext	GP.Digits.Next.Layout.subQ	-
+AuditNext	GP.Digits.Next.Layout.subU	-
+AuditNext	GP.Digits.Next.Layout.three	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.toward	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.tune	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.values	Quot.sound, propext
+AuditNext	GP.Digits.Next.Layout.wideOK	Quot.sound, propext
+AuditNext	GP.Digits.Next.Stage.advance	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.Stage.mass	Quot.sound, propext
+AuditNext	GP.Digits.Next.allRows	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.atLeast	Quot.sound, propext
+AuditNext	GP.Digits.Next.balancedLevel	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.balancedMax	Quot.sound, propext
+AuditNext	GP.Digits.Next.bandFine	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.batches	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.beyondTop	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.census	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.changedSub	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.coarse	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.compareMarker	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.counts34	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.denseFour	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.denseThree	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.deriveInputs	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.detach	-
+AuditNext	GP.Digits.Next.distribute	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.divide	Quot.sound, propext
+AuditNext	GP.Digits.Next.elemUpper	Quot.sound, propext
+AuditNext	GP.Digits.Next.emptyCore	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.enoughVertices	Quot.sound, propext
+AuditNext	GP.Digits.Next.equalHoles	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.equivalent	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.extendLevel	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.fewEnd	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.firstMin	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.firstThreshold	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.flatCost	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.fourHoles	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.fourLower	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.fours	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.fromNamed	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.fullFromMinimum	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.headCost	Quot.sound, propext
+AuditNext	GP.Digits.Next.holes34	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.initialStage	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.inside34	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.insideFours	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.insideTriangles	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.intSharp	Quot.sound, propext
+AuditNext	GP.Digits.Next.intTangent	Quot.sound, propext
+AuditNext	GP.Digits.Next.lawEquivalent	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.linkBox	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.lowUnconditional	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.lowerFormula	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.lowerSweep	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.lowerZone	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.markerExists	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.measure	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.onePair	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.partCount	Quot.sound, propext
+AuditNext	GP.Digits.Next.pointExists	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.pointFour	Quot.sound, propext
+AuditNext	GP.Digits.Next.pointIdentity	Quot.sound, propext
+AuditNext	GP.Digits.Next.pointPositive	Quot.sound, propext
+AuditNext	GP.Digits.Next.pointRow	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.pointThree	Quot.sound, propext
+AuditNext	GP.Digits.Next.reachLevel	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.recoverAll	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.removeEmpty	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.rowDown	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.shortPath	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.sidePos	Quot.sound, propext
+AuditNext	GP.Digits.Next.sparseRow	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.sparseSharp	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.splitEdges	Quot.sound, propext
+AuditNext	GP.Digits.Next.strictlyAboveTuran	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.strongerLow	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.subHoles	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.sumBands	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.sweep	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.toCores	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.toNamed	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.toRound	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.totalInterior	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.totalSharp	Quot.sound, propext
+AuditNext	GP.Digits.Next.totalTangent	Quot.sound, propext
+AuditNext	GP.Digits.Next.triangleHole	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.triangleLower	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.triangles	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.trianglesSevenHalves	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.unitLoss	Quot.sound, propext
+AuditNext	GP.Digits.Next.upperRow	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.upperSize	Quot.sound, propext
+AuditNext	GP.Digits.Next.upperTuran	Classical.choice, Quot.sound, propext
+AuditNext	GP.Digits.Next.vanish	Quot.sound, propext
+AuditTri	GP.Tri.across	Quot.sound, propext
+AuditTri	GP.Tri.addCopies	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.affine	Quot.sound, propext
+AuditTri	GP.Tri.allTrianglePairs	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.allTriangles	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.area100	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.areaComparison	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.areaIdentity	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.atScale	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.balanced100	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.between	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.bin3	Quot.sound, propext
+AuditTri	GP.Tri.bin4	Quot.sound, propext
+AuditTri	GP.Tri.bin5	Quot.sound, propext
+AuditTri	GP.Tri.bipartite100	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.block	Quot.sound, propext
+AuditTri	GP.Tri.blowRow	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.cap3	Quot.sound, propext
+AuditTri	GP.Tri.closeMass	Quot.sound, propext
+AuditTri	GP.Tri.coefficient	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.compareCost	Quot.sound, propext
+AuditTri	GP.Tri.compareSums	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.compressed	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.constant	Quot.sound, propext
+AuditTri	GP.Tri.contract	Quot.sound, propext
+AuditTri	GP.Tri.cores3	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.correct	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.dyadic	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.envelope	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.errorTerms	Quot.sound, propext
+AuditTri	GP.Tri.exitRay	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.expandP	propext
+AuditTri	GP.Tri.finalLength	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.findPoint	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.floorExists	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.formula3	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.grow	propext
+AuditTri	GP.Tri.growCount	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.growFilter	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.homogen	propext
+AuditTri	GP.Tri.hullError	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.increase	Quot.sound, propext
+AuditTri	GP.Tri.inventory	Quot.sound, propext
+AuditTri	GP.Tri.labels	propext
+AuditTri	GP.Tri.lastSlack	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.lengthAt	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.limitRay	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.matched	Quot.sound, propext
+AuditTri	GP.Tri.minMono	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.minScale	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.minSpec	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.move	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.multiplyGrid	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.natPow	-
+AuditTri	GP.Tri.nearMarker	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.nn	Quot.sound, propext
+AuditTri	GP.Tri.onBorder	Quot.sound, propext
+AuditTri	GP.Tri.oneBlock	Quot.sound, propext
+AuditTri	GP.Tri.onePow	-
+AuditTri	GP.Tri.ones	-
+AuditTri	GP.Tri.orient	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.pairReduce	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.plainScale	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.plusPos	Quot.sound, propext
+AuditTri	GP.Tri.pointBound	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.pointCost	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.pointLower	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.polynomial	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.positive	Quot.sound, propext
+AuditTri	GP.Tri.powerSmall	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.rep	propext
+AuditTri	GP.Tri.rescaleForm	Quot.sound, propext
+AuditTri	GP.Tri.roofAt	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.roofG	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.roofSpec	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.roofSum	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.rounding3	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.rowEnvelope	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.scaleRow	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.separated	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.slackEq	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.slackMono	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.slackScale	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.smallest	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.squaresNonneg	Quot.sound, propext
+AuditTri	GP.Tri.triangleCount	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.triangleHulls	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.triangleInputs	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.uniqueBlock	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.volumeSpec	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.volumeTest	Classical.choice, Quot.sound, propext
+AuditTri	GP.Tri.wedges	Quot.sound, propext
+AuditTri	GP.Tri.within	Quot.sound, propext
+Claims	Article.attainedOrder	Classical.choice, Quot.sound, propext
+Claims	Article.minimumOrder	Classical.choice, Quot.sound, propext
+Claims	Article.reservation	Classical.choice, Quot.sound, propext
+Claims	Article.sharp	Classical.choice, Quot.sound, propext
+Claims	Article.single	Classical.choice, Quot.sound, propext
+Claims	Article.window	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.bounds	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.countBlock	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.countFree	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.fixedLoss	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.fixedShare	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.leading	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.loss	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.profileJoin	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.second	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.share	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.translated	Classical.choice, Quot.sound, propext
+Claims	GP.Marked.volumePositive	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.addRow	propext
+Claims	GP.Minimum.aligned	Quot.sound, propext
+Claims	GP.Minimum.alignedC	propext
+Claims	GP.Minimum.atCapacity	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.bookPositive	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.completeC	Quot.sound, propext
+Claims	GP.Minimum.completeEq	Quot.sound, propext
+Claims	GP.Minimum.constantRow	propext
+Claims	GP.Minimum.countTable	Quot.sound, propext
+Claims	GP.Minimum.iso	Quot.sound, propext
+Claims	GP.Minimum.kit10	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.kit11	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.kit12	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.kit13	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.kit14	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.kit22	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.kit24	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.large	Quot.sound, propext
+Claims	GP.Minimum.liftPerm	propext
+Claims	GP.Minimum.liftSeed	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.limited	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.maximal	Quot.sound, propext
+Claims	GP.Minimum.noMark	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.obstruction12	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.obstruction3	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.oneOut	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.overlap	Quot.sound, propext
+Claims	GP.Minimum.peel	Quot.sound, propext
+Claims	GP.Minimum.reshuffle	Quot.sound, propext
+Claims	GP.Minimum.sameAlmost	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.seed	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.sorted	Quot.sound, propext
+Claims	GP.Minimum.splitMark	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.tiny4	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.tiny5	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.validated4	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.validated5	Classical.choice, Quot.sound, propext
+Claims	GP.Minimum.zipEq	Quot.sound, propext
+Claims	GP.PaperTargets.article17	Classical.choice, Quot.sound, propext
+Claims	GP.PaperTargets.window_eq	Classical.choice, Quot.sound, propext
+Claims	GP.Window.addLeaf	Classical.choice, Quot.sound, propext
+Claims	GP.Window.baseEdges	Classical.choice, Quot.sound, propext
+Claims	GP.Window.baseSame	Classical.choice, Quot.sound, propext
+Claims	GP.Window.baseSize	Quot.sound, propext
+Claims	GP.Window.blankBook	Classical.choice, Quot.sound, propext
+Claims	GP.Window.blankSize	propext
+Claims	GP.Window.blankZero	Classical.choice, Quot.sound, propext
+Claims	GP.Window.blockBook	Classical.choice, Quot.sound, propext
+Claims	GP.Window.blockSize	Quot.sound, propext
+Claims	GP.Window.branches	Classical.choice, Quot.sound, propext
+Claims	GP.Window.buildSig	Classical.choice, Quot.sound, propext
+Claims	GP.Window.cancel	Classical.choice, Quot.sound, propext
+Claims	GP.Window.coneBook	Classical.choice, Quot.sound, propext
+Claims	GP.Window.coneC	Quot.sound, propext
+Claims	GP.Window.coneHist	Quot.sound, propext
+Claims	GP.Window.coneSize	propext
+Claims	GP.Window.descend	Classical.choice, Quot.sound, propext
+Claims	GP.Window.distAdd	Quot.sound, propext
+Claims	GP.Window.distinguish	Classical.choice, Quot.sound, propext
+Claims	GP.Window.edgesEq	propext
+Claims	GP.Window.enoughSpace	Classical.choice, Quot.sound, propext
+Claims	GP.Window.extract	Classical.choice, Quot.sound, propext
+Claims	GP.Window.force	Classical.choice, Quot.sound, propext
+Claims	GP.Window.fullEdges	Quot.sound, propext
+Claims	GP.Window.isoDist	Quot.sound, propext
+Claims	GP.Window.joinBook	Classical.choice, Quot.sound, propext
+Claims	GP.Window.kept	-
+Claims	GP.Window.leafSparse	Quot.sound, propext
+Claims	GP.Window.lift0	-
+Claims	GP.Window.lift1	-
+Claims	GP.Window.liftEq	-
+Claims	GP.Window.ll	Quot.sound, propext
+Claims	GP.Window.lower	Classical.choice, Quot.sound, propext
+Claims	GP.Window.lr	Quot.sound, propext
+Claims	GP.Window.mask	propext
+Claims	GP.Window.maskCols	propext
+Claims	GP.Window.maskRows	propext
+Claims	GP.Window.missing	Classical.choice, Quot.sound, propext
+Claims	GP.Window.necessary	Classical.choice, Quot.sound, propext
+Claims	GP.Window.newCount	Classical.choice, Quot.sound, propext
+Claims	GP.Window.noHigh	Classical.choice, Quot.sound, propext
+Claims	GP.Window.obstruction	Classical.choice, Quot.sound, propext
+Claims	GP.Window.obstructionPair	Classical.choice, Quot.sound, propext
+Claims	GP.Window.old	-
+Claims	GP.Window.oldCount	propext
+Claims	GP.Window.oneBook	Classical.choice, Quot.sound, propext
+Claims	GP.Window.portion	Classical.choice, Quot.sound, propext
+Claims	GP.Window.pressure	Classical.choice, Quot.sound, propext
+Claims	GP.Window.reserveSmall	Classical.choice, Quot.sound, propext
+Claims	GP.Window.rl	Quot.sound, propext
+Claims	GP.Window.rr	Quot.sound, propext
+Claims	GP.Window.score	Classical.choice, Quot.sound, propext
+Claims	GP.Window.seeds	Classical.choice, Quot.sound, propext
+Claims	GP.Window.sharpLower	Classical.choice, Quot.sound, propext
+Claims	GP.Window.sigCancel	Classical.choice, Quot.sound, propext
+Claims	GP.Window.sigFacts	Classical.choice, Quot.sound, propext
+Claims	GP.Window.solidEdges	Quot.sound, propext
+Claims	GP.Window.solidSize	propext
+Claims	GP.Window.stalk	Classical.choice, Quot.sound, propext
+Claims	GP.Window.starEdges	Classical.choice, Quot.sound, propext
+Claims	GP.Window.starZero	Classical.choice, Quot.sound, propext
+Claims	GP.Window.tailEq	propext
+Claims	GP.Window.tallSame	Quot.sound, propext
+Claims	GP.Window.tallSize	propext
+Claims	GP.Window.theorem17	Classical.choice, Quot.sound, propext
+Claims	GP.Window.young	-
+DAudit	GP.Affine.density	Classical.choice, Quot.sound, propext
+DAudit	GP.Affine.volumeFinite	Classical.choice, Quot.sound, propext
+DAudit	GP.All.allCores	Classical.choice, Quot.sound, propext
+DAudit	GP.All.allHoles	Classical.choice, Quot.sound, propext
+DAudit	GP.All.averageMax	Classical.choice, Quot.sound, propext
+DAudit	GP.All.graphLow	Classical.choice, Quot.sound, propext
+DAudit	GP.All.holes	Classical.choice, Quot.sound, propext
+DAudit	GP.All.hullError	Classical.choice, Quot.sound, propext
+DAudit	GP.All.hulls	Classical.choice, Quot.sound, propext
+DAudit	GP.All.integralError	Classical.choice, Quot.sound, propext
+DAudit	GP.All.pairs	Classical.choice, Quot.sound, propext
+DAudit	GP.All.pointFit	Classical.choice, Quot.sound, propext
+DAudit	GP.All.pointLower	Classical.choice, Quot.sound, propext
+DAudit	GP.All.rateReal	Classical.choice, Quot.sound, propext
+DAudit	GP.All.rounding	Classical.choice, Quot.sound, propext
+DAudit	GP.All.rowInputs	Classical.choice, Quot.sound, propext
+DAudit	GP.All.slopeAt	Classical.choice, Quot.sound, propext
+DAudit	GP.All.widths	Classical.choice, Quot.sound, propext
+DAudit	GP.Digits.Tall.Tower.core	Classical.choice, Quot.sound, propext
+DAudit	GP.Digits.Tall.Tower.maximum	Classical.choice, Quot.sound, propext
+DAudit	GP.Digits.Tall.Tower.minimum	Classical.choice, Quot.sound, propext
+DAudit	GP.Digits.Tall.Tower.pathOf	Classical.choice, Quot.sound, propext
+DAudit	GP.Digits.Tall.measureAll	Classical.choice, Quot.sound, propext
+DAudit	GP.Digits.Tall.short	Classical.choice, Quot.sound, propext
+DAudit	GP.Digits.missingFromRows	Classical.choice, Quot.sound, propext
+DAudit	GP.Rows.exactCount	Classical.choice, Quot.sound, propext
+DExtra	GP.All.formula26	Classical.choice, Quot.sound, propext
+DExtra	GP.All.integerPairs	Classical.choice, Quot.sound, propext
+DExtra	GP.All.powerSmall	Classical.choice, Quot.sound, propext
+DExtra	GP.All.secondLimit	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.denseSize	Quot.sound, propext
+FiniteGaps	GP.Gaps.double25	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.doubleBlock	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.doubled19	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.example32	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.extendedGap	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.finiteExtended	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.firstReal	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.fullRunner	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.high	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.leftSum	Quot.sound, propext
+FiniteGaps	GP.Gaps.loseAtMostOne	propext
+FiniteGaps	GP.Gaps.oneMissing	Quot.sound, propext
+FiniteGaps	GP.Gaps.otherReal	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.positive	Quot.sound, propext
+FiniteGaps	GP.Gaps.predPascal	propext
+FiniteGaps	GP.Gaps.reflected	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.removeLeast	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.reversed	Quot.sound, propext
+FiniteGaps	GP.Gaps.rowLower	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.triangles	Classical.choice, Quot.sound, propext
+FiniteGaps	GP.Gaps.twinCount	Quot.sound, propext
+FiniteGaps	GP.Gaps.twoRemoved	Quot.sound, propext
+GraphCounts	GP.Family.box	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.effective	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.exactCorrection	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.exactTransfer	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.iffLimit	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.interpolate	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.lattice	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.layers	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.maximum	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.nonvacuous	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.padCount	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.padLen	propext
+GraphCounts	GP.Family.rationalCube	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.realization	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Family.uniform	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.additive	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.bounded	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.cloneCount	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.cloneLen	propext
+GraphCounts	GP.Graph.dotsNotConnected	propext
+GraphCounts	GP.Graph.edgeExample	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.eval	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.inner	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.isoLength	propext
+GraphCounts	GP.Graph.miss	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.pairConnected	Quot.sound, propext
+GraphCounts	GP.Graph.self	-
+GraphCounts	GP.Graph.single	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Graph.splitHit	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Model.absorb	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Model.dial	Quot.sound, propext
+GraphCounts	GP.Model.gather	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Model.isolate	Quot.sound, propext
+GraphCounts	GP.Model.many	Quot.sound, propext
+GraphCounts	GP.Model.mask	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Model.reservoir	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Model.shrink	-
+GraphCounts	GP.Model.tickAdd	propext
+GraphCounts	GP.Model.transfer	-
+GraphCounts	GP.Model.widen	Quot.sound, propext
+GraphCounts	GP.Model.zeroDial	Quot.sound, propext
+GraphCounts	GP.Rows.Adds.effect	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.Bank.read	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.Certified.window	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.CoreAt.covers	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.Examples.allowed	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.av	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.bPow	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.comp	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.concrete	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.cross	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.d1	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.d3	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.data	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.ind	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.pairOfTargets	Quot.sound, propext
+GraphCounts	GP.Rows.Examples.simultaneous	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.Examples.triangleInterval	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.Groups.many	Quot.sound, propext
+GraphCounts	GP.Rows.Helpers.build	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.Helpers.combine	-
+GraphCounts	GP.Rows.Helpers.row	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.Pick.edgeBound	-
+GraphCounts	GP.Rows.Ratios.valid	Quot.sound, propext
+GraphCounts	GP.Rows.addNext	Quot.sound, propext
+GraphCounts	GP.Rows.addOuter	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.addPart	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.bStep	propext
+GraphCounts	GP.Rows.balance	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.block	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.blocks	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.box	Quot.sound, propext
+GraphCounts	GP.Rows.boxInterval	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.cap	Quot.sound, propext
+GraphCounts	GP.Rows.colex	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.complete	Quot.sound, propext
+GraphCounts	GP.Rows.cons	-
+GraphCounts	GP.Rows.convAdd	Quot.sound, propext
+GraphCounts	GP.Rows.convBase	propext
+GraphCounts	GP.Rows.convEq	Quot.sound, propext
+GraphCounts	GP.Rows.convExt	Quot.sound, propext
+GraphCounts	GP.Rows.convShift	Quot.sound, propext
+GraphCounts	GP.Rows.convStep	-
+GraphCounts	GP.Rows.convex	Quot.sound, propext
+GraphCounts	GP.Rows.copies	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.coreInterval	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.crossing	Quot.sound, propext
+GraphCounts	GP.Rows.cut	Quot.sound, propext
+GraphCounts	GP.Rows.decode	Quot.sound, propext
+GraphCounts	GP.Rows.degHead	propext
+GraphCounts	GP.Rows.derivative	Quot.sound, propext
+GraphCounts	GP.Rows.descend	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.diag	Quot.sound, propext
+GraphCounts	GP.Rows.digits	Quot.sound, propext
+GraphCounts	GP.Rows.discarded	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.disjoint	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.eStep	propext
+GraphCounts	GP.Rows.edgeCons	-
+GraphCounts	GP.Rows.elemNext	-
+GraphCounts	GP.Rows.elemRatio	Quot.sound, propext
+GraphCounts	GP.Rows.elemStep	-
+GraphCounts	GP.Rows.exactCount	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.exchange11	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.falling	Quot.sound, propext
+GraphCounts	GP.Rows.filler	Quot.sound, propext
+GraphCounts	GP.Rows.finite25	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.fixedEdges	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.full	Quot.sound, propext
+GraphCounts	GP.Rows.gap	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.graphExchange	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.gridFit	Quot.sound, propext
+GraphCounts	GP.Rows.gridSpan	propext
+GraphCounts	GP.Rows.gridWidth	propext
+GraphCounts	GP.Rows.hand	Quot.sound, propext
+GraphCounts	GP.Rows.harmonic	Quot.sound, propext
+GraphCounts	GP.Rows.inc	Quot.sound, propext
+GraphCounts	GP.Rows.independentZero	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.inner23	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.isolated	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.join21	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.jump	Quot.sound, propext
+GraphCounts	GP.Rows.least	Quot.sound, propext
+GraphCounts	GP.Rows.linearCount	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.lowerJoin	Quot.sound, propext
+GraphCounts	GP.Rows.meet	Quot.sound, propext
+GraphCounts	GP.Rows.merge12	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.minBound	Quot.sound, propext
+GraphCounts	GP.Rows.mixed	Quot.sound, propext
+GraphCounts	GP.Rows.mono	Quot.sound, propext
+GraphCounts	GP.Rows.move	Quot.sound, propext
+GraphCounts	GP.Rows.no	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.noEdges	Quot.sound, propext
+GraphCounts	GP.Rows.noLeft	Quot.sound, propext
+GraphCounts	GP.Rows.nonlinear	Quot.sound, propext
+GraphCounts	GP.Rows.offset14	Quot.sound, propext
+GraphCounts	GP.Rows.orderMin	Quot.sound, propext
+GraphCounts	GP.Rows.outside	Quot.sound, propext
+GraphCounts	GP.Rows.partition	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.pas2	-
+GraphCounts	GP.Rows.pascal	-
+GraphCounts	GP.Rows.path	Quot.sound, propext
+GraphCounts	GP.Rows.perm	Quot.sound, propext
+GraphCounts	GP.Rows.piece	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.point	Quot.sound, propext
+GraphCounts	GP.Rows.powers	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.proposition13	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.quantitative19	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.realize	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.rectangleCount	Quot.sound, propext
+GraphCounts	GP.Rows.relabel	Quot.sound, propext
+GraphCounts	GP.Rows.removeMin	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.rightMono	Quot.sound, propext
+GraphCounts	GP.Rows.rotate	Quot.sound, propext
+GraphCounts	GP.Rows.rowCap	Quot.sound, propext
+GraphCounts	GP.Rows.rowHoles	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.same	propext
+GraphCounts	GP.Rows.scales12	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.second18	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.separate	Quot.sound, propext
+GraphCounts	GP.Rows.shiftExt	-
+GraphCounts	GP.Rows.small	Quot.sound, propext
+GraphCounts	GP.Rows.strict12	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.strictMin	Quot.sound, propext
+GraphCounts	GP.Rows.sumAdd	Quot.sound, propext
+GraphCounts	GP.Rows.sumConst	propext
+GraphCounts	GP.Rows.sumEq	Quot.sound
+GraphCounts	GP.Rows.sumLe	Quot.sound, propext
+GraphCounts	GP.Rows.sumMono	Quot.sound, propext
+GraphCounts	GP.Rows.sumSingle	Quot.sound, propext
+GraphCounts	GP.Rows.sumSpan	-
+GraphCounts	GP.Rows.swapBound	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.totalLower	propext
+GraphCounts	GP.Rows.transfer	Quot.sound, propext
+GraphCounts	GP.Rows.tri	Quot.sound, propext
+GraphCounts	GP.Rows.triGap	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.triangular	Quot.sound, propext
+GraphCounts	GP.Rows.twice	Quot.sound, propext
+GraphCounts	GP.Rows.twiceBlocks	Quot.sound, propext
+GraphCounts	GP.Rows.union	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.unionBound	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.unionSize	propext
+GraphCounts	GP.Rows.upper19	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.windowBound	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.witnessCount	Classical.choice, Quot.sound, propext
+GraphCounts	GP.Rows.yes	Classical.choice, Quot.sound, propext
+GraphCounts	GP.band	Quot.sound, propext
+GraphCounts	GP.bandTransfer	Quot.sound, propext
+GraphCounts	GP.blowLen	propext
+GraphCounts	GP.budget	Quot.sound, propext
+GraphCounts	GP.cancelCube	Quot.sound, propext
+GraphCounts	GP.center	Quot.sound, propext
+GraphCounts	GP.constantZero	Quot.sound, propext
+GraphCounts	GP.countBound	Quot.sound, propext
+GraphCounts	GP.diffPower	Quot.sound, propext
+GraphCounts	GP.errorAbsorb	Quot.sound, propext
+GraphCounts	GP.extend	Quot.sound, propext
+GraphCounts	GP.extraBound	propext
+GraphCounts	GP.extraStep	Quot.sound, propext
+GraphCounts	GP.finiteGrid	Classical.choice, Quot.sound, propext
+GraphCounts	GP.finiteNat	Quot.sound, propext
+GraphCounts	GP.first	Quot.sound, propext
+GraphCounts	GP.fitIndex	Quot.sound, propext
+GraphCounts	GP.floorFit	propext
+GraphCounts	GP.getRaw	Classical.choice, Quot.sound, propext
+GraphCounts	GP.inflate	Quot.sound, propext
+GraphCounts	GP.intSub	-
+GraphCounts	GP.leading	Quot.sound, propext
+GraphCounts	GP.loss	Quot.sound, propext
+GraphCounts	GP.moreBound	Classical.choice, Quot.sound, propext
+GraphCounts	GP.moreMany	Classical.choice, Quot.sound, propext
+GraphCounts	GP.moreOne	Quot.sound, propext
+GraphCounts	GP.moreStep	-
+GraphCounts	GP.nextAt	Quot.sound, propext
+GraphCounts	GP.nonneg	propext
+GraphCounts	GP.oneMore	-
+GraphCounts	GP.parity	Classical.choice, Quot.sound, propext
+GraphCounts	GP.punctured	Quot.sound, propext
+GraphCounts	GP.recurs	Classical.choice, Quot.sound, propext
+GraphCounts	GP.reindex	propext
+GraphCounts	GP.subBlow	Classical.choice, Quot.sound, propext
+GraphCounts	GP.subBound	Quot.sound, propext
+GraphCounts	GP.subSame	Quot.sound, propext
+GraphCounts	GP.sumCat	-
+GraphCounts	GP.sumDiff	Quot.sound, propext
+GraphCounts	GP.sumZero	Quot.sound, propext
+GraphCounts	GP.tabL	Quot.sound, propext
+GraphCounts	GP.tabMap	Quot.sound, propext
+GraphCounts	GP.tabR	Quot.sound, propext
+GraphCounts	GP.topUp	Classical.choice, Quot.sound, propext
+OrdinaryCounts	GP.Joint.attained_eq	Classical.choice, Quot.sound, propext
+OrdinaryCounts	GP.Joint.count_eq	Classical.choice, Quot.sound, propext
+OrdinaryCounts	GP.Joint.from_simple	Classical.choice, Quot.sound, propext
+OrdinaryCounts	GP.Joint.near_cells	Classical.choice, Quot.sound, propext
+OrdinaryCounts	GP.Joint.row_iff	Classical.choice, Quot.sound, propext
+OrdinaryCounts	GP.Joint.to_simple	Classical.choice, Quot.sound, propext
+OrdinaryCounts	GP.Joint.unit_counts	Classical.choice, Quot.sound, propext
+ProfileChecks	GP.Profiles.extreme_zero	Classical.choice, Quot.sound, propext
+ProfileChecks	GP.Profiles.path_three	Classical.choice, Quot.sound, propext
+ProfileChecks	GP.Profiles.triangle_area	Classical.choice, Quot.sound, propext
+ProfileChecks	GP.Profiles.triangle_forbidden	Classical.choice, Quot.sound, propext
+ProfileChecks	GP.Profiles.triangle_inside	Classical.choice, Quot.sound, propext
+ProfileChecks	GP.Profiles.triangle_knot	Classical.choice, Quot.sound, propext
+ProfileChecks	GP.Profiles.triangle_realizable	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.choose_map	Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.endMem	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.endZero	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.full_lower	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.graphRel_adj	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.inDensities	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.integrable_strip	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.integral_formula	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.invBranch_eq	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.label_inj	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.least_on_strip	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.lower_attained	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.lower_continuous	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.lower_curve	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.lower_fractional	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.lower_nonneg	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.lower_substitution	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.normalized_area	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.num_cliqueFinset	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.num_eq_sum	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.ordered	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.prod_unit	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.region_measure	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.region_stirling	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.reversed	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.scale_prod	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.seriesStirling	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.simple_all	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.simple_density	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.softWt_step	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.soft_eq_sum	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.stirlingExpansion	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.strip_interval	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.subsets	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.subsets_nodup	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.sum_filter	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.sum_indicator	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.two_indices	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.upper_substitution	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.vertices_mass	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.vertices_ok	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.volumeStirling	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Affine.Boundary.weight_unit	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.all_orders	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.all_sizes	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.band_closed	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.band_is_closure	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.band_volume	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.bottom_cont	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.bottom_lt	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.bottom_one	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.bottom_upper	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.ceilingAux	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.clone_profiles	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.clones_limit	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.clones_size	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.clones_step	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.close_one	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.copies_count	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.copies_near	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.correction_tends	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.count_step	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.count_two	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.deficit	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.dilate_mass	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.dilate_ok	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.edges_two	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.end_lt	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.end_tends	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.endsOf_mem	Quot.sound, propext
+ProfileRegion	GP.Profiles.extreme_one	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.factorSum	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.feasible_eq	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.finite_inside	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.finite_model	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.glue	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.identification	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.initial_cont	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.limit_area	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.limits_closed	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.limits_closure	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.limits_inside	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.low_closure	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.mass_nn	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.near_clones	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.near_dilate	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.near_edges	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.normalized	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.num_dilate	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.ordinary_eq	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.padded_graph	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.profile_area	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.profile_volume	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.profile_zeta	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.profiles_band	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.profiles_eq	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.ray	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.ray_lt	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.realize_count	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.realize_list	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.region_measurable	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.slice_closure	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.standard_iff	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.strict_gap	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.upper_cont	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.upper_one	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.usual_equiv	Classical.choice, Quot.sound, propext
+ProfileRegion	GP.Profiles.vertical	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.Pt.compare	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.allFourPairs	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.allFours	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.areaLimit	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.asym4	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.below3	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.boundary	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.boundaryHit	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.chord	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.combined	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.completeBound	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.dataOf	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.delta	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.explicit3	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.explicit4	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.finite4	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.formula4	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.fourCliqueInputs	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.graphLow	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.gridExists	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.integralError	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.lastA	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.line4	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.lowQ	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.lowT	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.moments	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.packed	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.pairStep	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.pointFit	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.pointLower4	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.remSum	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.rowEst	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.stepG	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.stepJ	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.tailBound	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.volume3	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.widths	Classical.choice, Quot.sound, propext
+QAudit	GP.Q.zSeries	Classical.choice, Quot.sound, propext
+QAudit	GP.Tri.allTrianglePairs	Classical.choice, Quot.sound, propext
+QAudit	GP.Tri.triangleHulls	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.cubeScale	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.holes3	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.holes4	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.hulls3	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.hulls4	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.pairs3	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.pairs4	Classical.choice, Quot.sound, propext
+QCheck	GP.Q.radical	Classical.choice, Quot.sound, propext
+StatementsAudit	Audit.allOrders	Classical.choice, Quot.sound, propext
+StatementsAudit	Audit.count	Classical.choice, Quot.sound, propext
+StatementsAudit	Audit.leading	Classical.choice, Quot.sound, propext
+StatementsAudit	Audit.region	Classical.choice, Quot.sound, propext
+StatementsAudit	Audit.second	Classical.choice, Quot.sound, propext
+StatementsAudit	Audit.zeta	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.allDensities	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.allFractional	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.density	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.densityFractional	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.fractionalRepresentation	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.improve	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.linearMM	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.normalizedCurve	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.pairStep	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.polynomialCoeff	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.sharp	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.sharpAtDensity	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.stripEndpoints	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.stripStrict	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.volume3	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.volume4	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.volume5	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.volume6	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.volumeFinite	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.volumeFromCurves	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.volumeSeries	Classical.choice, Quot.sound, propext
+WeightedCliques	GP.Affine.zetaProduct	Classical.choice, Quot.sound, propext

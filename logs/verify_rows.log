@@ -1,0 +1,7 @@
+Table 2 matches for 3 <= n <= 9
+Proposition 13, tested rows counting each (n,d,E) once: 69
+n=7, d=5, E=18 [0, 2, 3, 6]
+Figure 3 matches all 37 rows: 444 realized and 58 missing
+n=10: tested 55 additional rows. E=31 and 32 verified
+Totals: 124 triples and 65537440 extensions at order 10
+Table 2 matches at n=10. All six holes at n=9, E=27 verified.

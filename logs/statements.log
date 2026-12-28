@@ -1,0 +1,49 @@
+CODE Statements Paper.signedStirling._cstage1
+CODE Statements Paper.signedStirling._unsafe_rec
+CODE Statements Paper.signedStirling._closed_2._cstage2
+CODE Statements Paper.signedStirling._closed_1._cstage2
+CODE Statements Paper.signedStirling.match_1._cstage1
+CODE Statements Paper.signedStirling._cstage2
+BEGIN Statements 18
+PASS Statements 18 13
+CODE Scope Paper.falling._unsafe_rec
+CODE Scope Paper.falling._cstage1
+CODE Scope Paper.falling.match_1._cstage1
+CODE Scope Paper.falling._cstage2
+BEGIN Scope 8
+PASS Scope 8 3
+CODE ProfileBridge _private.ProfileBridge.0.Paper.signedStirling.match_1.splitter._cstage1
+CODE ProfileBridge _private.ProfileBridge.0.Paper.signedStirling.match_1.splitter._rarg._cstage2
+CODE ProfileBridge _private.ProfileBridge.0.Paper.signedStirling.match_1.splitter._cstage2
+BEGIN ProfileBridge 12
+PASS ProfileBridge 12 20
+CODE RegionBridge _private.RegionBridge.0.Paper.falling.match_1.splitter._cstage2
+CODE RegionBridge _private.RegionBridge.0.Paper.falling.match_1.splitter._cstage1
+CODE RegionBridge _private.RegionBridge.0.Paper.falling.match_1.splitter._rarg._cstage2
+BEGIN RegionBridge 9
+PASS RegionBridge 9 117
+BEGIN CountBridge 3
+PASS CountBridge 3 9
+BEGIN StatementsAudit 0
+PASS StatementsAudit 0 0
+PASS batch 50 declarations
+real 3.52
+user 2.07
+sys 1.05
+          1301843968  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              362969  page reclaims
+                5902  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 273  voluntary context switches
+                3527  involuntary context switches
+         10021407607  instructions retired
+          9917526322  cycles elapsed
+           170905600  peak memory footprint

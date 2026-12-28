@@ -1,0 +1,9 @@
+order 0 isomorphism classes 1 clique vectors 1
+order 1 isomorphism classes 1 clique vectors 1
+order 2 isomorphism classes 2 clique vectors 2
+order 3 isomorphism classes 4 clique vectors 4
+order 4 isomorphism classes 11 clique vectors 9
+order 5 isomorphism classes 34 clique vectors 21
+order 6 isomorphism classes 156 clique vectors 54
+order 7 isomorphism classes 1044 clique vectors 152
+PASS threshold 3456 lower bound 372 singleton 72

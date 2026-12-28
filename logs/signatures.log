@@ -1,0 +1,21 @@
+PASS 42 theorems, 28 primitive targets, 6340 reference and 13754 solution declarations
+real 8.32
+user 7.34
+sys 0.32
+           146763776  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               33867  page reclaims
+                6381  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  21  voluntary context switches
+               12033  involuntary context switches
+         35844853776  instructions retired
+         25930829583  cycles elapsed
+           124080128  peak memory footprint
